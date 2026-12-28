@@ -1,3 +1,4 @@
+import {card as acct_} from './gate.js';
 // The dashboard (home): one calm place to work from. Today, three things, the compass, the week, what is growing, and fitting days.
 // What a person chose for a day is kept in the practice store as 'plan-YYYY-MM-DD' {kind:'plan', items:[{t, done, area, seed}]}. Nothing is counted or scored.
 import * as K from './sky.js';
@@ -31,7 +32,7 @@ const fitting=()=>card('c6','Find a fitting day',`<p>Choose a part of life, and 
 function moon(){const c=$('hmoon');if(!c)return;const d=Dy.disc0(((+c.dataset.a%360)+360)%360);if(!d)return setTimeout(moon,300);c.getContext('2d').drawImage(d,0,0,c.width,c.height);c.classList.add('in')}
 // one place to add anything
 const adds=own=>`<details class="addr"><summary>Add</summary><div class="acts">${see('li:add','A moment in my story')}${own?'<button class="lk" data-hm="note">A note for today</button>':''}${see('vis:intent','An intention')}${see('ph','A photo')}</div></details>`;
-function view(){const h=new Date().getHours(),own=Rd.get().own;setTimeout(moon);return`<div class="dsh"><div class="hi"><p>${D(Date.now(),{weekday:'long',day:'numeric',month:'long'})}</p><h2>Good ${h<12?'morning':h<18?'afternoon':'evening'}</h2>${Cm.vision()?`<button class="nth" data-k="vis:vision">${esc(Cm.vision())}</button>`:''}</div>${adds(own)}${own?'':`<section class="cd c7"><h3>Welcome</h3><p>Soul Atlas sets your own life beside the real sky. What you see here is a sample until you add your birth.</p><button class="big" data-k="birth">Add your birth</button></section>`}${todayCard()}${three()}${compass()}${week()}${growing()}${Bk.card()}${fitting()}</div>`}
+function view(){const h=new Date().getHours(),own=Rd.get().own;setTimeout(moon);return`<div class="dsh"><div class="hi"><p>${D(Date.now(),{weekday:'long',day:'numeric',month:'long'})}</p><h2>Good ${h<12?'morning':h<18?'afternoon':'evening'}</h2>${Cm.vision()?`<button class="nth" data-k="vis:vision">${esc(Cm.vision())}</button>`:''}</div>${adds(own)}${own?'':`<section class="cd c7"><h3>Welcome</h3><p>Soul Atlas sets your own life beside the real sky. What you see here is a sample until you add your birth.</p><button class="big" data-k="birth">Add your birth</button></section>`}${acct_()}${todayCard()}${three()}${compass()}${week()}${growing()}${Bk.card()}${fitting()}</div>`}
 export function init(c){c.V.home=view;Rd.HOME.home='home';const lib=$('lib'),re=q=>{const s=$('ltext').scrollTop;Rd.show('home',1);$('ltext').scrollTop=s;if(q)lib.querySelector(q)?.focus({preventScroll:true})};
   lib.addEventListener('click',e=>{const b=e.target.closest('[data-hm]');if(!b)return;const [a,x,...y]=b.dataset.hm.split('|'),k=day(0),L=get(k).map(i=>({...i}));
     if(a==='day')return c.day(x);

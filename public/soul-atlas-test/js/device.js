@@ -7,4 +7,4 @@ export const get = async (d, k) => wait((await open()).transaction(d).objectStor
 export const drop = async (d, k) => wait((await open()).transaction(d, 'readwrite').objectStore(d).delete(k));
 const mine = uid => IDBKeyRange.bound(uid + '/', uid + '/\uffff');
 export const under = async (d, uid) => { const s = (await open()).transaction(d).objectStore(d), [K, V] = await Promise.all([wait(s.getAllKeys(mine(uid))), wait(s.getAll(mine(uid)))]); return K.map((k, i) => [k.slice(uid.length + 1), V[i]]); };
-export const clear = async uid => { await drop('waiting', uid); await drop('open', uid); await wait((await open()).transaction('pics', 'readwrite').objectStore('pics').delete(mine(uid))); };
+export const clear = async uid => { await drop('waiting', uid); await drop('waiting', uid + '/3'); await drop('open', uid); await wait((await open()).transaction('pics', 'readwrite').objectStore('pics').delete(mine(uid))); };

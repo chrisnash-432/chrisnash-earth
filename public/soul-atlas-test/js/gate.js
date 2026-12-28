@@ -1,19 +1,19 @@
 // Soul Atlas opens without an account, and nothing is asked of any server. Whoever wants to keep their words in an account comes through here:
-// sign in with an emailed code, agree, choose a passphrase, keep a recovery code.
+// sign in with Google or by email, agree, begin. There is no password, so there is none to forget.
 import * as C from './crypt.js'; import { makeStore } from './store.js'; import * as Dv from './device.js'; import { start, now, changed, guest, isGuest } from './session.js';
 const X = window.SOUL_ATLAS, G = document.getElementById('gate'), $ = s => G.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const VERSION = 'test-2026-12-28';
-const SESSION = 'soul-atlas-accounts-session', HAD = 'soul-atlas-had-account', WANT = 'soul-atlas-want', LOOK = 'soul-atlas-look-around';
+const VERSION = 'test-2026-12-28-b';
+const SESSION = 'soul-atlas-accounts-session', HAD = 'soul-atlas-had-account', WANT = 'soul-atlas-want', ASKED = 'soul-atlas-asked', LOOK = 'soul-atlas-look-around';
 let sb = null;
 // Supabase's own emails carry a link, not a code. The link comes back here with the sign in after the #, which is taken out of the address at once
-const LINK = X?.emailed === 'link', back_ = /(^#|&)(access_token|error_code)=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
+const LINK = X?.emailed === 'link', back_ = /(^#|&)(access_token|error|error_code)=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
 if (back_) { history.replaceState(null, '', location.pathname + location.search); if (X?.url) sessionStorage.setItem(WANT, '1'); }
 // the account library is only fetched when someone wants an account
 async function connect() {
   await new Promise((y, n) => { const s = Object.assign(document.createElement('script'), { src: 'vendor/supabase.js', onload: y, onerror: () => n(Error('network')) }); document.head.append(s); });
   sb = window.supabase.createClient(X.url, X.key, { auth: { storageKey: SESSION, detectSessionInUrl: false, persistSession: true, autoRefreshToken: true } });
 }
-let who = null, lock = null, email = '';
+let who = null, email = '';
 
 /* one screen at a time */
 const testing = X?.test ? '<p class="gt">Private test. Use invented people only.</p>' : '';
@@ -26,15 +26,15 @@ function screen(html, on) {
 }
 const say = t => { const e = $('.say'); if (e) e.textContent = t; };
 const plainly = x => /fetch|network|load failed/i.test(x?.message || '') ? 'There was no answer. Check your connection and try again.' : x?.status === 429 ? 'Too many tries. Wait a minute, then try again.' : 'That did not work. Try again in a moment.';
-const eye = '<label class="ck"><input type="checkbox" data-eye>Show what I type</label>';
-G.addEventListener('change', e => { if ('eye' in e.target.dataset) G.querySelectorAll('[data-p]').forEach(i => i.type = e.target.checked ? 'text' : 'password'); });
 const field = (n, l, h, a) => `<label for="g-${n}">${l}</label>${h ? `<small id="h-${n}">${h}</small>` : ''}<input id="g-${n}" name="${n}" ${h ? `aria-describedby="h-${n}"` : ''} ${a}>`;
 const must = r => { if (r.error) throw r.error; return r.data; };
 
 /* 1. sign in */
 function hello(note = '') {
-  screen(`<h1>Soul Atlas</h1><p>Travel the sky, and see your own life inside it. What you write is locked on your own device before it is saved, so only you can read it.</p>
-    <form>${field('email', 'Your email', LINK ? 'We send a link that signs you in. There is no password for this step.' : 'We send a six number code. There is no password for this step.', `type="email" autocomplete="email" required value="${esc(email)}"`)}<button class="big" type="submit" data-busy="Sending">${LINK ? 'Send me a link' : 'Send me a code'}</button></form><p class="note">${esc(note) || 'Soul Atlas accounts are by invitation for now.'}</p><p><button class="lk" data-g="look">Go on without an account</button></p>`, { look,
+  const had = localStorage.getItem(HAD);
+  screen(`<h1>${had ? 'Sign in' : 'Create your account'}</h1><p>${had ? 'Your words are kept in your account.' : 'It keeps what you write, so you can come back to it, here or on another device.'} Nobody else using Soul Atlas can see it.</p>
+    ${X?.google ? `<button class="big goo" data-g="google"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button><p class="or">or</p>` : ''}<form>${field('email', 'Your email', LINK ? 'We send a link that signs you in. There is no password.' : 'We send a six number code. There is no password.', `type="email" autocomplete="email" required value="${esc(email)}"`)}<button class="big" type="submit" data-busy="Sending">${LINK ? 'Send me a link' : 'Send me a code'}</button></form><p class="note">${esc(note) || (had ? '' : 'Have an account already? The same step signs you in. ') + 'Accounts are by invitation for now.'}</p><p><button class="lk" data-g="look">Go on without an account</button></p>`, { look,
+    async google(b) { b.disabled = true; const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) { b.disabled = false; say('Google did not answer. Try again, or use your email.'); } },
     async submit(d) {
       email = d.email.trim().toLowerCase();
       const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
@@ -60,70 +60,23 @@ function code() {
 /* 2. where this person is */
 async function arrive() {
   screen('<h1>Soul Atlas</h1><p>One moment.</p>');
-  lock = must(await sb.from('locks').select('rev,salt,rounds,by_pass,by_code').maybeSingle());
-  if (!lock) return agree();
-  const k = await Dv.get('open', who.id).catch(() => null);
-  if (k) return enter(k); locked();
+  const k = must(await sb.rpc('my_key')); if (!k) return agree();
+  await enter(await C.keys(k));
 }
 function agree() {
   screen(`<h1>Before you begin</h1>
-    <ul><li><b>Your words are locked on this device</b> before they are saved. The person who runs Soul Atlas cannot read them, and neither can the company that stores them.</li>
-    <li><b>They can see</b> your email address, when you signed in and saved, how many pages you have and roughly how large they are.</li>
-    <li><b>If you lose both your passphrase and your recovery code, your story cannot be opened again.</b> Nobody can reset them for you, because nobody else has them.</li>
-    <li><b>Photos stay on this device</b>, locked. They do not travel to your other devices.</li>
+    <ul><li><b>What you write is kept in your account</b>, so you can come back to it here or on another device. Nobody else using Soul Atlas can see it.</li>
+    <li><b>The person who runs Soul Atlas holds the key</b>, so they could technically open what is saved. They will not read it unless you choose to share it with them.</li>
+    <li><b>They can see</b> your email address, when you signed in and saved, and how many pages you have.</li>
+    <li><b>There is no password to forget.</b> Signing in again with the same email opens your words.</li>
+    <li><b>Photos stay on this device.</b> They do not travel to your other devices.</li>
     <li>You can download everything, or delete your account and all that is in it, at any time in Settings.</li></ul>
-    <form><label class="ck"><input type="checkbox" name="age" required>I am 18 or older.</label><label class="ck"><input type="checkbox" name="yes" required>I have read this, and I agree that what I write is kept, locked, in my account.</label><button class="big" type="submit">Go on</button></form><p><button class="lk" data-g="out">Not now, sign me out</button></p>`, { submit: () => choose(), out: () => leave() });
+    <form><label class="ck"><input type="checkbox" name="age" required>I am 18 or older.</label><label class="ck"><input type="checkbox" name="yes" required>I have read this, and I agree that what I write is kept in my account.</label><button class="big" type="submit">Go on</button></form><p><button class="lk" data-g="out">Not now, sign me out</button></p>`, { out: () => leave(), async submit() { await enter(await C.keys(must(await sb.rpc('join_in', { p_agreed: VERSION, p_key: C.newKey() })))); } });
 }
 
-/* 3. the passphrase and the recovery code */
-const COMMON = /^(.)\1+$|^(password|passphrase|soul ?atlas|1234567|qwerty|abcdef|letmein|iloveyou)/i;
-export function weak(p) {
-  p = C.tidy(p); const w = p.toLowerCase(), name = (email || who?.email || '').split('@')[0].toLowerCase();
-  if ([...p].length < C.LEAST) return `Make it at least ${C.LEAST} letters long. Four or five words that do not belong together work well.`;
-  if (COMMON.test(p) || new Set(w).size < 7 || (name.length > 3 && w.replace(/\W/g, '').startsWith(name.replace(/\W/g, '')) && p.length < name.length + 10) || new Set(w.split(' ')).size < w.split(' ').length / 2) return 'That one is easy to guess. Try four or five words that do not belong together.';
-  return '';
-}
-const two = lbl => `<input type="email" name="u" value="${esc(who?.email)}" autocomplete="username" hidden>${field('p1', lbl, 'At least 14 letters. Four or five words that do not belong together are easy to remember and hard to guess.', 'data-p type="password" autocomplete="new-password" required')}${field('p2', 'The same again', '', 'data-p type="password" autocomplete="new-password" required')}${eye}`;
-const pair = d => weak(d.p1) || (C.tidy(d.p1) !== C.tidy(d.p2) ? 'The two are not the same. Show what you type to check them.' : '');
-function choose() {
-  screen(`<h1>Choose a passphrase</h1><p>This is the key to your words. You type it when you open Soul Atlas. It never leaves this device, so nobody can send it to you or reset it.</p><form>${two('Your passphrase')}<button class="big" type="submit">Go on</button></form>`, {
-    async submit(d) { const w = pair(d); if (w) return say(w);
-      const rc = C.newCode(), m = await C.make(who.id, d.p1, rc);
-      show(rc, async () => { if (!await save(1, m.lock)) { lock = null; return arrive(); } await enter(m.keys); }); }
-  });
-}
-async function save(rev, l) { const ok = must(await sb.rpc('save_lock', { p_rev: rev, p_agreed: VERSION, p_salt: l.salt, p_rounds: l.rounds, p_by_pass: l.by_pass, p_by_code: l.by_code })); if (ok) lock = { ...l, rev }; return ok; }
-function show(rc, then, title = 'Keep your recovery code') {
-  const last = rc.slice(-9);
-  screen(`<h1>${title}</h1><p>If you forget your passphrase, this code is the only other way in. Write it on paper, or keep it in a password manager. It is shown only now.</p><p class="rc" aria-label="Your recovery code">${rc.split('-').map(q => `<span>${q}</span>`).join(' ')}</p>
-    <p><button class="lk" data-g="copy">Copy it</button> <button class="lk" data-g="file">Save it as a file</button></p>
-    <form>${field('end', 'Type the last eight letters and numbers', 'This checks that your copy is right.', 'autocomplete="off" autocapitalize="characters" spellcheck="false" required')}<button class="big" type="submit">I have kept it safe</button></form>`, {
-    copy: async b => { try { await navigator.clipboard.writeText(rc); b.textContent = 'Copied'; } catch { say('Copying is blocked here. Write it down instead.'); } },
-    file: () => give('soul-atlas-recovery-code.txt', `Soul Atlas recovery code\n\n${rc}\n\nThis opens your words if you forget your passphrase. Keep it somewhere safe, and do not send it to anyone.\n`),
-    async submit(d) { const t = d.end.toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1'); if (!t.endsWith(last.replace('-', ''))) return say('That does not match the end of the code. Check your copy.'); await then(); }
-  });
-}
 function give(name, text, type = 'text/plain') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 
-/* 4. coming back */
-function locked() {
-  screen(`<h1>Welcome back</h1><p>Your words are locked. Type your passphrase to open them.</p><form><input type="email" name="u" value="${esc(who.email)}" autocomplete="username" hidden>${field('p', 'Your passphrase', '', 'data-p type="password" autocomplete="current-password" required')}${eye}<label class="ck"><input type="checkbox" name="stay">Keep it open on this device. Only for a device that nobody else uses.</label><button class="big" type="submit" data-busy="Opening">Open</button></form>
-    <p><button class="lk" data-g="lost">I forgot my passphrase</button></p><p class="note">Signed in as ${esc(who.email)}. <button class="lk" data-g="out">Sign out</button></p>`, {
-    lost, out: () => leave(),
-    async submit(d) { let k; try { k = await C.open(lock, who.id, d.p); } catch { return say('That passphrase did not open it. Check capitals and spelling, or show what you type.'); }
-      if (d.stay) await Dv.put('open', who.id, k).catch(() => {}); await enter(k); }
-  });
-}
-function lost() {
-  screen(`<h1>Use your recovery code</h1><p>Type the code you kept when you began, and choose a new passphrase. You then get a new code, and the old one stops working.</p><form>${field('code', 'Your recovery code', '', 'autocomplete="off" autocapitalize="characters" spellcheck="false" required')}${two('A new passphrase')}<button class="big" type="submit">Go on</button></form><p><button class="lk" data-g="back">Back</button></p><p class="note">Without the passphrase and without this code, your words cannot be opened by anyone. If both are gone, you can sign out, or <button class="lk" data-g="fresh">delete this account and start again</button>.</p>`, {
-    back: locked, fresh: b => { if (!b.dataset.s) { b.dataset.s = 1; b.textContent = 'press again to delete everything for good'; return; } erase().catch(x => say(plainly(x))); },
-    async submit(d) { if (!C.readCode(d.code)) return say('A recovery code has 32 letters and numbers. Check that none is missing.'); const w = pair(d); if (w) return say(w);
-      const next = C.newCode(); let r; try { r = await C.recover(lock, who.id, d.code, d.p1, next); } catch { return say('That code did not open it. Check each group of four.'); }
-      show(next, async () => { if (!await save(lock.rev + 1, r.lock)) { say('Your account was changed on another device just now. Open it again from the start.'); return; } await Dv.drop('open', who.id).catch(() => {}); await enter(r.keys); }, 'Keep your new recovery code'); }
-  });
-}
-
-/* 5. open */
+/* 3. open */
 // never waits long for an answer: what is written is safe here, and is sent again later
 const brief = q => { if (!navigator.onLine) throw Error('offline'); return q.abortSignal(AbortSignal.timeout(20000)); };
 const net = {
@@ -143,9 +96,10 @@ async function enter(keys) {
 async function go(keys) {
   screen('<h1>Soul Atlas</h1><p>Opening your words.</p>');
   const uid = who.id, pages = C.pages(keys, uid); let st = {};
-  const store = makeStore({ pages, net, disk: { get: () => Dv.get('waiting', uid), set: v => Dv.put('waiting', uid, v) }, onChange: changed, onState: s => { st = s; badge(s); } });
+  await Dv.drop('waiting', uid).catch(() => {});   // what the second version left here opens only with its passphrase
+  const store = makeStore({ pages, net, disk: { get: () => Dv.get('waiting', uid + '/3'), set: v => Dv.put('waiting', uid + '/3', v) }, onChange: changed, onState: s => { st = s; badge(s); } });
   await store.start();
-  if (st.trouble) { await store.close(); return screen(`<h1>No answer</h1><p>${st.trouble === 'signed-out' ? 'Your sign in has run out. Sign in again to go on.' : 'Your account could not be reached, so your words cannot be opened just now.'} Anything not yet saved is still on this device, locked.</p><p><button class="big" data-g="again">${st.trouble === 'signed-out' ? 'Sign in' : 'Try again'}</button></p>`, { again: () => st.trouble === 'signed-out' ? sb.auth.signOut({ scope: 'local' }).finally(() => location.reload()) : go(keys) }); }
+  if (st.trouble) { await store.close(); return screen(`<h1>No answer</h1><p>${st.trouble === 'signed-out' ? 'Your sign in has run out. Sign in again to go on.' : 'Your account could not be reached, so your words cannot be opened just now.'} Anything not yet saved is still on this device.</p><p><button class="big" data-g="again">${st.trouble === 'signed-out' ? 'Sign in' : 'Try again'}</button></p>`, { again: () => st.trouble === 'signed-out' ? sb.auth.signOut({ scope: 'local' }).finally(() => location.reload()) : go(keys) }); }
   start({ store, pages, uid }); sb.auth.onAuthStateChange(e => { if (e === 'SIGNED_OUT' && !leaving) badge({ ...st, trouble: 'signed-out' }); });
   addEventListener('online', store.sync); addEventListener('focus', store.sync); document.addEventListener('visibilitychange', () => document.hidden ? store.persist() : store.sync()); setInterval(() => document.hidden || store.sync(), 15000);
   sessionStorage.removeItem(WANT);
@@ -158,12 +112,12 @@ const P = 'soul-atlas-tryout/', PAGE = /^(life|inner|story|practice|paths|journa
 const count = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 async function moveIn() {
   const g = await import('./local-guest.js'); await g.use('assets'); const box = g.check(g.pack()), W = box.W.filter(([k]) => k.startsWith(P)); if (!W.length && !box.I.length) return;
-  const yes = await new Promise(y => screen(`<h1>Bring in what you wrote?</h1><p>This browser holds ${count(W.length, 'page')} and ${count(box.I.length, 'picture')} written here without an account. They can be locked and kept in yours.</p><p>Only do this if they are your own words. Once they are safely in your account, the unlocked copy in this browser is cleared.</p><p><button class="big" data-g="yes">Bring them in</button></p><p><button class="lk" data-g="no">Leave them where they are</button></p>`, { yes: () => y(true), no: () => y(false) }));
+  const yes = await new Promise(y => screen(`<h1>Bring in what you wrote?</h1><p>This browser holds ${count(W.length, 'page')} and ${count(box.I.length, 'picture')} written here without an account. They can be kept in your account.</p><p>Only do this if they are your own words. Once they are safely in your account, the copy in this browser is cleared.</p><p><button class="big" data-g="yes">Bring them in</button></p><p><button class="lk" data-g="no">Leave them where they are</button></p>`, { yes: () => y(true), no: () => y(false) }));
   if (!yes) return screen('<h1>Soul Atlas</h1><p>One moment.</p>');
-  screen('<h1>Soul Atlas</h1><p>Locking your words.</p>');
+  screen('<h1>Soul Atlas</h1><p>Bringing them in.</p>');
   const r = await takeIn(box), left = await now().store.settle();
   if (!left && !r.differ && !r.odd) { await g.wipe(); return; }
-  await new Promise(y => screen(`<h1>Nearly there</h1><p>${left ? `${count(left, 'page')} could not reach your account yet. They are kept on this device, locked, and will be sent later.` : ''} ${r.differ ? `${count(r.differ, 'page')} already in your account said something else, and your account was left as it was.` : ''} ${r.odd ? `${count(r.odd, 'page')} could not be read.` : ''}</p><p>The copy in this browser has been left where it is, so nothing is lost.</p><p><button class="big" data-g="on">Go on</button></p>`, { on: y }));
+  await new Promise(y => screen(`<h1>Nearly there</h1><p>${left ? `${count(left, 'page')} could not reach your account yet. They are kept on this device, and will be sent later.` : ''} ${r.differ ? `${count(r.differ, 'page')} already in your account said something else, and your account was left as it was.` : ''} ${r.odd ? `${count(r.odd, 'page')} could not be read.` : ''}</p><p>The copy in this browser has been left where it is, so nothing is lost.</p><p><button class="big" data-g="on">Go on</button></p>`, { on: y }));
 }
 // pages already in the account are never written over
 async function takeIn(box) {
@@ -180,42 +134,42 @@ async function takeIn(box) {
 // says so only when something has not reached the account
 let bt = 0, bs = ''; const B = Object.assign(document.createElement('div'), { id: 'badge', popover: 'manual' }); B.setAttribute('role', 'status'); document.body.append(B);
 function badge(s) {
-  const t = s.diskBad ? 'This device could not keep your latest words. Do not close the page yet.' : s.trouble === 'signed-out' ? 'Your sign in has run out. Your words are kept here, locked. Open the page again to sign in.' : s.trouble === 'gone' ? 'This account was deleted on another device. What you see here is no longer saved. You can still download it in Settings.' : s.trouble === 'long' ? 'One page is too long to save to your account. It is kept on this device only.' : s.bad ? 'One saved page could not be opened. It may be damaged. Nothing was written over it.' : s.old ? 'One page in your account is older than the one this device last saw. Nothing was written over it.' : s.trouble ? 'No connection. Your words are kept on this device, locked, and will be saved when you are back.' : '';
+  const t = s.diskBad ? 'This device could not keep your latest words. Do not close the page yet.' : s.trouble === 'signed-out' ? 'Your sign in has run out. Your words are kept here. Open the page again to sign in.' : s.trouble === 'gone' ? 'This account was deleted on another device. What you see here is no longer saved. You can still download it in Settings.' : s.trouble === 'long' ? 'One page is too long to save to your account. It is kept on this device only.' : s.bad ? 'One saved page could not be opened. It may be damaged. Nothing was written over it.' : s.old ? 'One page in your account is older than the one this device last saw. Nothing was written over it.' : s.trouble ? 'No connection. Your words are kept on this device, and will be saved when you are back.' : '';
   if (t === bs) return; bs = t; clearTimeout(bt); if (!t) { if (B.matches(':popover-open')) B.hidePopover(); B.textContent = ''; return; }
   bt = setTimeout(() => { if (B.matches(':popover-open')) B.hidePopover(); B.showPopover(); B.textContent = t; }, now() ? 900 : 0);
 }
 
-/* 6. Settings, Your account */
-export const view = () => !now() ? '' : `<div id="account"><h3>Your account</h3><p>Signed in as ${esc(who?.email)}. Your words are locked on your own device before they are saved. The person who runs Soul Atlas cannot read them.</p>
-  <div class="acc"><button data-acc="lock">Lock it now</button><button data-acc="pass">Change my passphrase</button><button data-acc="code">Get a new recovery code</button><button data-acc="down">Download everything I wrote</button><button data-acc="up">Bring in a download</button><button data-acc="out">Sign out</button><button data-acc="del">Delete my account</button></div><div id="accf"></div><p class="note" id="accs" role="status"></p></div>`;
-// for someone without an account
-export const offer = () => isGuest() && X?.url ? `<p>Or keep it in an account. Your words are locked on your own device first, and they follow you to your other devices.</p><button class="big" data-acc="want">${localStorage.getItem(HAD) ? 'Sign in' : 'Save to an account'}</button>` : '';
+/* 4. Settings, Your account */
+export const view = () => !now() ? '' : `<div id="account"><h3>Your account</h3><p>Signed in as ${esc(who?.email)}. What you write is saved here, and nobody else using Soul Atlas can see it. The person who runs Soul Atlas holds the key, so they could technically open it. They will not read it unless you choose to share it with them.</p>
+  <div class="acc"><button data-acc="down">Download everything I wrote</button><button data-acc="up">Bring in a download</button><button data-acc="out">Sign out</button><button data-acc="del">Delete my account</button></div><div id="accf"></div><p class="note" id="accs" role="status"></p></div>`;
+// for someone without an account: a button on the sky and at the top of every room, a card on Homebase, and a question when they first go to write
+const word = () => localStorage.getItem(HAD) ? 'Sign in' : 'Create account';
+export const card = () => isGuest() && X?.url ? `<section class="cd c7"><h3>Keep your story</h3><p>${localStorage.getItem(HAD) ? 'Sign in to open what you saved in your account.' : 'What you write stays only in this browser. With an account you can come back to it, here or on another device.'}</p><button class="big" data-acc="want">${word()}</button></section>` : '';
+const WRITE = 'textarea,input:not([type=search],[type=range],[type=checkbox],[type=radio],[type=file],[type=button],[type=submit])';
+function invite() {
+  const b = id => Object.assign(document.createElement('button'), { id, type: 'button', textContent: word() }), top = b('acct'), room = b('lacct'); top.dataset.acc = room.dataset.acc = 'want';
+  document.getElementById('more').after(top); document.getElementById('lback').after(room);
+  const D = Object.assign(document.createElement('dialog'), { id: 'ask' }); D.setAttribute('aria-labelledby', 'askh'); document.body.append(D);
+  D.innerHTML = localStorage.getItem(HAD) ? `<h2 id="askh">Sign in before you write?</h2><p>Then it is saved in your account, with the rest of your words. Otherwise it stays only in this browser.</p><button class="big" data-acc="want">Sign in</button><button class="lk" data-ask="no">Go on without signing in</button>`
+    : `<h2 id="askh">Save what you write?</h2><p>Create an account and you can come back to it, here or on another device. Nobody else using Soul Atlas can see it.</p><p>Without one, it stays only in this browser, and a browser can clear it.</p><button class="big" data-acc="want">Create account</button><button class="lk" data-ask="no">Go on without an account</button>`;
+  D.addEventListener('click', e => { if (e.target.closest('[data-ask]')) D.close(); });
+  // once in each visit, before anything is typed. Closing it goes back to the same place
+  document.addEventListener('focusin', e => { if (D.open || sessionStorage.getItem(ASKED) || !e.target.matches?.(WRITE) || e.target.closest('#gate')) return; sessionStorage.setItem(ASKED, '1'); setTimeout(() => { if (!D.open) D.showModal(); }); });
+}
+export const offer = () => isGuest() && X?.url ? `<p>Or keep it in an account. Your words then follow you to your other devices.</p><button class="big" data-acc="want">${word()}</button>` : '';
 document.addEventListener('click', e => { if (e.target.closest?.('[data-acc=want]') && isGuest()) { sessionStorage.removeItem(LOOK); sessionStorage.setItem(WANT, '1'); setTimeout(() => location.reload(), 300); } });
 const A = i => document.getElementById(i), tell = t => { if (A('accs')) A('accs').textContent = t; };
-const NOTE = 'Your photos are not in the file. They stay on this device, locked.';
+const NOTE = 'Your photos are not in the file. They stay on this device.';
 document.addEventListener('click', async e => {
   const b = e.target.closest?.('[data-acc]'); if (!b || !now()) return; const a = b.dataset.acc, st = now().store; tell(''); if (a !== 'gone' && a !== 'outyes') A('accf').innerHTML = '';
   try {
-    if (a === 'lock') { await Dv.drop('open', who.id); await st.persist(); location.reload(); }
-    if (a === 'pass' || a === 'code') A('accf').innerHTML = `<form data-af="${a}">${field('old', 'Your passphrase now', '', 'data-p type="password" autocomplete="current-password" required')}${a === 'pass' ? two('A new passphrase') : ''}<button class="big" type="submit">${a === 'pass' ? 'Change it' : 'Make a new code'}</button></form>`;
-    if (a === 'down') { give('soul-atlas-' + new Date().toLocaleDateString('en-CA') + '.json', JSON.stringify({ soulAtlas: 1, saved: new Date().toISOString(), pages: st.all() }, null, 1), 'application/json'); tell('The file is not locked. Anyone who opens it can read it, so keep it somewhere safe. ' + NOTE); }
+    if (a === 'down') { give('soul-atlas-' + new Date().toLocaleDateString('en-CA') + '.json', JSON.stringify({ soulAtlas: 1, saved: new Date().toISOString(), pages: st.all() }, null, 1), 'application/json'); tell('Anyone who opens the file can read it, so keep it somewhere safe. ' + NOTE); }
     if (a === 'up') { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' }); i.onchange = async () => tell(await bring(i.files[0])); i.click(); }
     if (a === 'out') { tell('Saving what is left.'); const n = await st.settle(); if (n) { A('accf').innerHTML = `<p>${n} ${n === 1 ? 'page has' : 'pages have'} not reached your account yet. If you sign out now, ${n === 1 ? 'that change is' : 'those changes are'} lost.</p><button data-acc="outyes">Sign out and lose ${n === 1 ? 'it' : 'them'}</button>`; return tell(''); } await leave(); }
     if (a === 'outyes') await leave();
     if (a === 'del') { A('accf').innerHTML = `<p>This deletes your account, everything you wrote and the photos on this device. It cannot be undone, and backups are cleared ${X.backupDays ? `within ${X.backupDays} days` : 'in time'}. Download first if you want to keep your words.</p><label for="accw">Type DELETE to go on</label><input id="accw" autocomplete="off"><button data-acc="gone">Delete everything for good</button>`; A('accw').focus(); }
     if (a === 'gone') { if (A('accw').value.trim().toUpperCase() !== 'DELETE') return tell('Type the word DELETE in the box first.'); await erase(); }
   } catch (x) { console.warn(x?.message); tell(plainly(x)); }
-});
-document.addEventListener('change', e => { if ('eye' in e.target.dataset && e.target.closest('#account')) A('account').querySelectorAll('[data-p]').forEach(i => i.type = e.target.checked ? 'text' : 'password'); });
-document.addEventListener('submit', async e => {
-  const f = e.target.closest?.('[data-af]'); if (!f) return; e.preventDefault(); const d = Object.fromEntries(new FormData(f)), pass = f.dataset.af === 'pass', w = pass && pair(d); if (w) return tell(w); tell('One moment.');
-  try {
-    lock = must(await sb.from('locks').select('rev,salt,rounds,by_pass,by_code').single()); const rc = C.newCode(); let l;
-    try { l = await C.again(lock, who.id, d.old, pass ? { pass: d.p1 } : { code: rc }); } catch { return tell('That passphrase did not open it. Nothing was changed.'); }
-    if (!await save(lock.rev + 1, l)) return tell('It was changed on another device just now. Try again.');
-    A('accf').innerHTML = pass ? '' : `<p>Your new recovery code. It is shown only now, and the old one has stopped working. Write it down.</p><p class="rc">${rc.split('-').map(q => `<span>${q}</span>`).join(' ')}</p>`;
-    tell(pass ? 'Your passphrase is changed. Use the new one on all your devices.' : '');
-  } catch (x) { tell(plainly(x)); }
 });
 // a download from here, or from another account of the same person. Pages already here are kept, and joined with nothing
 async function bring(file) {
@@ -225,16 +179,16 @@ async function bring(file) {
   return `${n} ${n === 1 ? 'page' : 'pages'} brought in.${m ? ` ${m} already here, and left as they are.` : ''}`;
 }
 let leaving = false;
-async function leave() { leaving = true; localStorage.setItem(HAD, '1'); sessionStorage.removeItem(LOOK); const uid = who?.id; await now()?.store.close(); if (uid) { await Dv.drop('waiting', uid).catch(() => {}); await Dv.drop('open', uid).catch(() => {}); } await sb.auth.signOut({ scope: 'local' }).catch(() => {}); forget(); location.reload(); }
+async function leave() { leaving = true; localStorage.setItem(HAD, '1'); sessionStorage.removeItem(LOOK); const uid = who?.id; await now()?.store.close(); if (uid) { await Dv.drop('waiting', uid + '/3').catch(() => {}); await Dv.drop('open', uid).catch(() => {}); } await sb.auth.signOut({ scope: 'local' }).catch(() => {}); forget(); location.reload(); }
 async function erase() { must(await sb.rpc('delete_me')); leaving = true; localStorage.removeItem(HAD); await now()?.store.close(); await Dv.clear(who.id); await sb.auth.signOut({ scope: 'local' }).catch(() => {}); forget(); location.reload(); }
 const forget = () => { for (const k of Object.keys(localStorage)) if (k.startsWith('soul-atlas-accounts-')) localStorage.removeItem(k); };
 
 for (const e of document.body.children) if (e !== G && e !== B && !/SCRIPT|NOSCRIPT/.test(e.tagName)) { e.inert = true; e.dataset.wait = ''; }
 (async () => {
   const wants = sessionStorage.getItem(WANT) || !sessionStorage.getItem(LOOK) && (localStorage.getItem(SESSION) || localStorage.getItem(HAD));
-  if (!X?.url || !wants) { guest(); return reveal(); }
-  if (!crypto?.subtle || !window.indexedDB) return screen('<h1>Soul Atlas</h1><p>This browser cannot lock your words, so accounts do not work here. Try a newer browser.</p><p><button class="big" data-g="look">Go on without an account</button></p>', { look });
+  if (!X?.url || !wants) { guest(); if (X?.url) invite(); return reveal(); }
+  if (!crypto?.subtle || !window.indexedDB) return screen('<h1>Soul Atlas</h1><p>Accounts do not work in this browser. Try a newer browser.</p><p><button class="big" data-g="look">Go on without an account</button></p>', { look });
   try { await connect(); if (back_?.get('access_token')) { const { error } = await sb.auth.setSession({ access_token: back_.get('access_token'), refresh_token: back_.get('refresh_token') }); if (error && !error.status) throw error; }
-    const { data } = await sb.auth.getSession(); who = data.session?.user; if (!who) return hello(back_ ? 'That link no longer works. Links work once, for about an hour. Ask for a new one.' : ''); await arrive(); }
+    const { data } = await sb.auth.getSession(); who = data.session?.user; if (!who) return hello(/not_invited|saving new user/i.test(back_?.get('error_description') || '') ? 'That address has no invitation yet.' : back_?.get('error') === 'access_denied' && !back_.get('error_code')?.startsWith('otp') ? 'You did not finish signing in with Google.' : back_ ? 'That link no longer works. Links work once, for about an hour. Ask for a new one.' : ''); await arrive(); }
   catch (x) { console.warn(x?.message); screen('<h1>No answer</h1><p>Your account could not be reached. Check your connection.</p><p><button class="big" data-g="again">Try again</button></p><p><button class="lk" data-g="look">Look around without your words</button></p>', { again: () => location.reload(), look }); }
 })();

@@ -1,15 +1,12 @@
-// The locking. Everything here runs on the person's own device, with the browser's own cryptography (Web Crypto).
+// Turns pages into sealed text before they are saved, with the browser's own cryptography (Web Crypto).
 //
-//   master key   32 random bytes, made once for each person. It never leaves the device unlocked.
-//   passphrase   PBKDF2-SHA256, 600,000 rounds, random salt: makes a key that wraps the master key
-//   recovery     160 random bits, shown once: makes a second key that wraps the same master key
-//   page key     from the master key: locks each saved page with AES-256-GCM
-//   name key     from the master key: turns a page's name into a meaningless id (HMAC-SHA256)
-//   device key   from the master key: locks what waits on this device
+//   account key  32 random bytes for each person, kept by the service and handed only to that person once signed in
+//   page key     from it: seals each saved page with AES-256-GCM.   name key: turns a page's name into a meaningless id
+//   device key   from it: seals what waits on this device
 //
-// Each lock is tied to the person, the page and its count of changes, so a locked page that was moved to another person,
-// put in another place or swapped for an older one does not open.
-export const ROUNDS = 600000, LEAST = 14;
+// So a glance at the table of pages shows nothing, and pages cannot be swapped between people. It is NOT a promise that nobody
+// but the person can read them: whoever runs the service holds the key too. Chris chose this on 28 December 2026, over a
+// passphrase that could be lost.
 const S = crypto.subtle, enc = new TextEncoder(), dec = new TextDecoder();
 export const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 export const un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -27,30 +24,9 @@ async function unlock(key, text, tie) {
 const pad = u => { const n = u.length < 65536 ? 512 : 8192, o = new Uint8Array(Math.ceil((u.length + 4) / n) * n); new DataView(o.buffer).setUint32(0, u.length); o.set(u, 4); return o; };
 const unpad = u => u.subarray(4, 4 + new DataView(u.buffer, u.byteOffset).getUint32(0));
 
-/* the two ways in */
-export const tidy = p => p.normalize('NFKC').trim().replace(/\s+/g, ' ');
-async function fromPassphrase(pass, salt, rounds) {
-  if (!(rounds >= ROUNDS)) throw Error('weak');           // never accept weaker settings than our own, whatever the server says
-  const k = await S.importKey('raw', enc.encode(tidy(pass)), 'PBKDF2', false, ['deriveKey']);
-  return S.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: rounds }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-}
+/* the keys */
 const fromHkdf = async (raw, info, algo, uses) => S.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: enc.encode('soul-atlas/1/' + info) }, await S.importKey('raw', raw, 'HKDF', false, ['deriveKey']), algo, false, uses);
 const AES = { name: 'AES-GCM', length: 256 }, ED = ['encrypt', 'decrypt'];
-
-// letters and numbers that are hard to mix up: no I, L, O or U
-const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-export const newCode = () => [...rand(32)].map(b => ABC[b & 31]).join('').match(/.{4}/g).join('-');
-export function readCode(s) {
-  const t = s.toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
-  return t.length === 32 && [...t].every(c => ABC.includes(c)) ? t : null;
-}
-const fromCode = code => fromHkdf(enc.encode(code), 'recovery', AES, ED);
-const tiePass = (uid, salt, rounds) => `soul-atlas/1/pass/${uid}/${salt}/${rounds}`, tieCode = uid => `soul-atlas/1/code/${uid}`;
-
-const byPass = async (master, uid, pass) => { const s = rand(16), salt = b64(s); return { salt, rounds: ROUNDS, by_pass: await lock(await fromPassphrase(pass, s, ROUNDS), master, tiePass(uid, salt, ROUNDS)) }; };
-const byCode = async (master, uid, code) => ({ by_code: await lock(await fromCode(readCode(code)), master, tieCode(uid)) });
-const withPass = async (v, uid, pass) => unlock(await fromPassphrase(pass, un64(v.salt), v.rounds), v.by_pass, tiePass(uid, v.salt, v.rounds));
-const withCode = async (v, uid, code) => { const c = readCode(code); if (!c) throw Error('code'); return unlock(await fromCode(c), v.by_code, tieCode(uid)); };
 
 async function keysOf(master) {
   return {
@@ -58,12 +34,9 @@ async function keysOf(master) {
     name: await fromHkdf(master, 'name', { name: 'HMAC', hash: 'SHA-256', length: 256 }, ['sign'])
   };
 }
-// make: a new lock. open: with the passphrase. recover: with the code. again: a new passphrase or code for the same words.
-export async function make(uid, pass, code) { const m = rand(32); const out = { lock: { ...await byPass(m, uid, pass), ...await byCode(m, uid, code) }, keys: await keysOf(m) }; m.fill(0); return out; }
-const using = async (m, f) => { try { return await f(m); } finally { m.fill(0); } };
-export const open = async (v, uid, pass) => using(await withPass(v, uid, pass), keysOf);
-export const recover = async (v, uid, code, pass, next) => using(await withCode(v, uid, code), async m => ({ lock: { ...await byPass(m, uid, pass), ...await byCode(m, uid, next) }, keys: await keysOf(m) }));
-export const again = async (v, uid, pass, { pass: p2, code }) => using(await withPass(v, uid, pass), async m => ({ ...v, ...(p2 ? await byPass(m, uid, p2) : {}), ...(code ? await byCode(m, uid, code) : {}) }));
+// the person's key is made on their device when they join, and kept with their account so that signing in is enough to open their words
+export const newKey = () => b64(rand(32));
+export async function keys(text) { const m = un64(text); if (m.length !== 32) throw Error('key'); try { return await keysOf(m); } finally { m.fill(0); } }
 
 /* pages */
 export function pages(keys, uid) {
