@@ -15,5 +15,12 @@ const text=b=>new Promise((y,n)=>{const f=new FileReader;f.onload=()=>y(f.result
 const assets={upload:async b=>{const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),v=await text(b);await wait(shelf().put(v,id));pics.set(id,v);return{id}},delete:async id=>{pics.delete(id);await wait(shelf().delete(id))}};
 export const pic=id=>pics.get(id)||'';
 export const use=async n=>{if(n==='assets'||n==='db')await Promise.race([ready,new Promise(y=>setTimeout(y,3000))]);return n==='db'&&works?db:n==='assets'&&box?assets:null};
+// a copy to keep: everything this app has written, words and pictures, as one plain object. Only our own names are read back in
+const OURS=/^(soul-atlas-gift\/|sag-)[\w\-:.|\/]*$/,PIC=/^data:image\/(jpeg|png|webp|gif|avif);base64,[A-Za-z0-9+\/=]+$/;
+export function pack(){const words={};for(const k of Object.keys(localStorage))if(OURS.test(k))words[k]=localStorage.getItem(k);return{app:'Soul Atlas',kind:'copy',version:1,saved:new Date().toISOString(),words,pictures:Object.fromEntries(pics)}}
+export function check(o){if(!o||o.app!=='Soul Atlas'||o.kind!=='copy'||typeof o.words!=='object'||!o.words)return null;const W=Object.entries(o.words).filter(([k,v])=>{if(!OURS.test(k)||typeof v!=='string')return false;if(!k.startsWith(P))return true;try{const d=JSON.parse(v);return!!d&&typeof d==='object'}catch{return false}}),I=Object.entries(o.pictures||{}).filter(([k,v])=>/^p[a-z0-9]+$/.test(k)&&PIC.test(v));return{saved:o.saved,W,I}}
+// all: what is here now goes first. Otherwise only what is missing here is added, and nothing here is changed
+export async function unpack(c,all){const was=pack();try{if(all)for(const k in was.words)localStorage.removeItem(k);for(const[k,v]of c.W)if(all||localStorage.getItem(k)===null)localStorage.setItem(k,v)}catch(e){for(const k of Object.keys(localStorage))if(OURS.test(k))localStorage.removeItem(k);for(const k in was.words)localStorage.setItem(k,was.words[k]);throw e}
+  let lost=0;if(all&&box)for(const k of pics.keys())if(!c.I.some(q=>q[0]===k))try{await wait(shelf().delete(k))}catch{}for(const[k,v]of c.I)if(all||!pics.has(k))try{await wait(shelf().put(v,k))}catch{lost++}return lost}
 // everything this app has written, and nothing else
 export function wipe(){for(const k of Object.keys(localStorage))if(/^(soul-atlas-gift|sag-)/.test(k))localStorage.removeItem(k);try{shelf().clear()}catch{}}
