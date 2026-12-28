@@ -111,12 +111,12 @@ async function reveal() { await import('./main.js'); for (const e of document.qu
 const P = 'soul-atlas-tryout/', PAGE = /^(life|inner|story|practice|paths|journal|me)\/[A-Za-z0-9_.|:-]{1,120}$/, J = v => JSON.stringify(v);
 const count = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 async function moveIn() {
-  const g = await import('./local-guest.js'); await g.use('assets'); const box = g.check(g.pack()), W = box.W.filter(([k]) => k.startsWith(P)); if (!W.length && !box.I.length) return;
+  const g = await import('./local-guest.js'); await g.use('assets'); const box = g.check(await (g.packed || g.pack)()), W = box.W.filter(([k]) => k.startsWith(P)); if (!W.length && !box.I.length) return;
   const yes = await new Promise(y => screen(`<h1>Bring in what you wrote?</h1><p>This browser holds ${count(W.length, 'page')} and ${count(box.I.length, 'picture')} written here without an account. They can be kept in your account.</p><p>Only do this if they are your own words. Once they are safely in your account, the copy in this browser is cleared.</p><p><button class="big" data-g="yes">Bring them in</button></p><p><button class="lk" data-g="no">Leave them where they are</button></p>`, { yes: () => y(true), no: () => y(false) }));
   if (!yes) return screen('<h1>Soul Atlas</h1><p>One moment.</p>');
   screen('<h1>Soul Atlas</h1><p>Bringing them in.</p>');
   const r = await takeIn(box), left = await now().store.settle(), kept = now().store.safe();
-  if (!left && kept && !r.differ && !r.odd) { await g.wipe(); return; }
+  if (!left && kept && !r.differ && !r.odd) { await (g.moved || g.wipe)(); return; }
   await new Promise(y => screen(`<h1>Nearly there</h1><p>${left ? `${count(left, 'page')} could not reach your account yet. They are kept on this device, and will be sent later.` : ''} ${r.differ ? `${count(r.differ, 'page')} already in your account said something else, and your account was left as it was.` : ''} ${r.odd ? `${count(r.odd, 'page')} could not be read.` : ''} ${kept ? '' : 'This device could not keep your settings and half written answers. It may be full.'}</p><p>The copy in this browser has been left where it is, so nothing is lost.</p><p><button class="big" data-g="on">Go on</button></p>`, { on: y }));
 }
 // pages already in the account are never written over

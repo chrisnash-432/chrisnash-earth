@@ -7,3 +7,4 @@
 #ltext .tu .ask1{margin-top:12px}
 @media(max-width:899px){.tur svg{max-width:300px}}
 .tur-r~.kp,.kp .kps{margin-top:14px}
+.kp.full{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:14px 18px;border:1px solid var(--hot);border-radius:14px;background:var(--bg,#0b1417);color:var(--ink,#f3ece0)}.kp.full p{margin:0 0 10px}.kp.full .kps:empty{display:none}

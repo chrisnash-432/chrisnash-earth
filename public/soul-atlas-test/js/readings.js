@@ -5,6 +5,7 @@ import {use as store_} from './local.js';
 import * as Astronomy from 'astronomy-engine';
 import * as Fr from './frames.js';
 import * as Pr from './practice.js';
+import {keeper,unsaved} from './safe.js';
 import * as Hd from './hard.js';
 import * as Vo from './voice.js';
 import * as Bd from './birthday.js';
@@ -138,7 +139,7 @@ const FK='sat-forms',FORMS=['jm','jf','gf','lf','inf','ina'],KEPT='Not saved yet
 let FD={};try{FD=JSON.parse(kept_.getItem(FK))||{}}catch{}
 // the form for adding to my story moved to a page of its own: words waiting under the old one move with it, and stay a chapter if that is what they were
 if(FD['li|lf']){const d=FD['li|lf'];if(!FD['li:add|lf']&&d.v)FD['li:add|lf']={...d,v:{lk:'chapter',...d.v},b:{lk:'event',...d.b}};delete FD['li|lf'];try{kept_.setItem(FK,JSON.stringify(FD))}catch{}}
-const fput=()=>{try{kept_.setItem(FK,JSON.stringify(FD))}catch{}},fkey=f=>f.__k??=trail.at(-1)+'|'+f.id,fname=e=>e.id||e.name||'',fbase=e=>e.tagName==='SELECT'?([...e.options].find(q=>q.defaultSelected)||e.options[0])?.value??'':e.defaultValue,fsay=f=>f.querySelector('[role=status]');
+const hold=keeper(FK),fput=()=>hold(FD),fkey=f=>f.__k??=trail.at(-1)+'|'+f.id,fname=e=>e.id||e.name||'',fbase=e=>e.tagName==='SELECT'?([...e.options].find(q=>q.defaultSelected)||e.options[0])?.value??'':e.defaultValue,fsay=f=>f.querySelector('[role=status]');
 const picks=f=>[[...f.querySelectorAll('[data-ar][aria-pressed=true]')].map(b=>b.dataset.ar),f.querySelector('[data-to][aria-pressed=true]')?.dataset.to||''];
 const fend=(k,f)=>{const d=FD[k];if(d&&!Object.keys(d.v).length&&!d.p){delete FD[k];const s=f&&fsay(f);if(s&&[KEPT,TWO,TWO1].includes(s.textContent))s.textContent=''}fput()};
 function fnote(e){const t=e.target,f=t?.form;if(!f||!f.isConnected||!FORMS.includes(f.id)||t.dataset.pf||/^(file|checkbox|radio)$/.test(t.type))return;const n=fname(t);if(!n)return;const k=fkey(f),d=FD[k]??={v:{},b:{}};if(!(n in d.b))d.b[n]=fbase(t);d.v[n]=t.value;if(d.v[n]===d.b[n]){delete d.v[n];delete d.b[n]}fend(k,f)}
@@ -153,7 +154,7 @@ function fback(){for(const f of $('ltext').querySelectorAll('form[id]')){if(!FOR
       if(cur!==d.b[n]&&cur!==d.v[n]&&e.tagName!=='SELECT'){if(e.tagName==='TEXTAREA'){const m=Pr.both(d.v[n],cur);if(m!==d.v[n]){d.v[n]=m;two=TWO}}else two||=TWO1;d.b[n]=cur}
       e.value=d.v[n]}
     if(d.p){f.querySelectorAll('[data-ar]').forEach(b=>b.setAttribute('aria-pressed',d.p[0].includes(b.dataset.ar)));f.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===d.p[1]))}
-    fend(k,f);const s=fsay(f);if(s&&FD[k]&&(two||!s.textContent.trim()))s.textContent=two||KEPT}}
+    fend(k,f);const s=fsay(f);if(s&&FD[k]&&(two||!s.textContent.trim()))s.textContent=two||(unsaved.has(FK)?'':KEPT)}}
 // the box that still holds the cursor is left first: leaving it is what tells the page its last change, and that must come before the draft is cleared, not after
 const formDone=id=>{const f=$(id),a=document.activeElement;if(a&&f?.contains(a))a.blur();delete FD[f?.__k||trail.at(-1)+'|'+id];fput()};
 // how far down each page you were is kept, so going back lands where you left
