@@ -182,7 +182,7 @@ const EC={};function ecl(y){if(EC[y])return EC[y];const o=[],a=new Date(Date.UTC
 const name=h=>`${SKY[h.i].name} ${h.e?'comes close to '+Vo.verb(h.an,3):VT[h.an]} your birth ${SKY[h.j].name}`,moms=()=>Object.values(J).filter(e=>e.kind==='moment'&&String(e.date).startsWith(year+'-')).sort((a,b)=>a.date<b.date?-1:1);
 function score(){const m=moms(),H=hits(year);if(m.length<3||!H.length)return`<p class="note">After three moments, this compares them with chance.</p>`;const near=t=>H.some(h=>Math.abs(h.t-t)<=5*DAY),t0=+new Date(year,0,1,12);let c=0;for(let d=0;d<365;d++)c+=near(t0+d*DAY);const x=m.filter(e=>near(+new Date(e.date+'T12:00'))).length,z=m.length*c/365;
   return`<p><b>${x} of your ${m.length} moments fell within five days of a date below.</b> By chance alone it would be about ${z.toFixed(1)}. ${m.length<12?'That is too few to say much yet.':''}</p>`}
-V.yr=()=>{year=YRS.yr;if(!own)return`<h2>Year journal</h2><p>Add your birth details, and this lists the dates of your year with room to write.</p><button class="big" data-k="birth">Add birth details</button>`;
+V.yr=()=>{year=YRS.yr;if(!own)return`<h2>Year journal</h2><p>Add your birth details, and this lists the dates of your year with room to write. To write without them, open <button class="lk" data-k="jn">My journal</button>.</p><button class="big" data-k="birth">Add birth details</button>`;
   const H=hits(year),T=Date.now();let mo=-1;
   return`<div class="yh"><button data-j="-1" aria-label="Year before">‹</button><h2>${year}</h2><button data-j="1" aria-label="Year after">›</button></div>
   <p class="note">Write down what happens, then see whether the sky had anything to do with it. It stays in this browser, or in your account if you have one.</p>
