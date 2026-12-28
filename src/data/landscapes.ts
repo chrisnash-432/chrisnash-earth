@@ -5,11 +5,11 @@ import lily from '../assets/reels/kra-lily.jpg';
 import pool from '../assets/photos/mulanje-pool.jpg';
 import range from '../assets/photos/mulanje-range.jpg';
 import view from '../assets/reels/ffl-mistbelt-view.jpg';
-import round from '../assets/reels/lit-circular-garden.jpg';
-import young from '../assets/reels/kra-young-trees.jpg';
+import round from '../assets/reels/hgz-philippi-above.jpg';
+import planting from '../assets/reels/kra-planting-day.jpg';
 import tallTree from '../assets/reels/ffl-tall-tree.jpg';
 import compostBeds from '../assets/reels/kra-beds-ready.jpg';
-import regrowth from '../assets/reels/kra-flower.jpg';
+import regrowth from '../assets/reels/uil-regrowth.jpg';
 import type { Picture } from './work';
 
 // A longer strand on a landscape page. Each one stands alone, so any of them can be deleted.
@@ -81,7 +81,7 @@ export const landscapes: Landscape[] = [
           },
           {
             id: 'healing', step: 'Tend what was hurt', title: 'Personal, collective and ancestral healing',
-            photo: { img: regrowth, alt: 'A yellow and white daisy with a dark centre, close up', caption: 'Kraaibosch, nearly four years after the fire, August 2022.' },
+            photo: { img: regrowth, alt: 'Yellow flowers and thick new shrubs in full sun', caption: 'Regrowth after fire and clearing, Uilenkraal, October 2026.' },
             body: [
               'Thomas Hübl, a teacher and the author of Healing Collective Trauma, works with trauma on three levels: what happened to us, what happened to our families before us, and what happened to whole peoples. Much of it, Hübl suggests, needs to be met together, by people who are willing to stay present with one another.',
               'I find this a helpful way to look at restoration, because land has a history too. People were moved off it, or made to work it. A planting day does not repair that. It can be a place where the history is spoken about, if the people it belongs to want to speak.',
@@ -123,7 +123,7 @@ export const landscapes: Landscape[] = [
     slug: 'regenerative-culture', href: '/landscapes/regenerative-culture/', tone: 'olive', no: 'III. Culture', icon: 'sprout', title: 'Regenerative culture',
     text: 'The provocation: what systems we want to grow, and what the shift asks of organisations, economies and us.',
     page: {
-      photo: { img: round, alt: 'Round vegetable beds edged in stone, with woodchip paths between them and tall pines behind' },
+      photo: { img: round, alt: 'A round community garden seen from the air, planted in rings around a brightly painted centre, with people gathered at its edge', credit: 'Philippi Village, Cape Town. Greenpop' },
       lead: 'When people tend their land and one another for long enough, something larger begins to grow between them. I call that a regenerative culture.',
       body: [
         'For the last twelve years I have described my work in one sentence: to seed a regenerative culture, through the restoration of inner and outer landscapes. The first two are things we can go out and do. This third one is what we hope will grow from them, in the way we decide, share, work and celebrate.',
@@ -138,7 +138,7 @@ export const landscapes: Landscape[] = [
         { title: 'Can money belong to a place?', text: 'Restoration takes decades, and most grants last two or three years. What would funding look like if it moved at the speed of a forest?', link: ['Bioregional Strategy', '/threads/bioregional-strategy/'] },
         { title: 'What do we celebrate?', text: 'Planting days, harvests, a tree that made it through its fifth summer. A culture is partly the things it stops work for.' }
       ],
-      second: { img: young, alt: 'Fresh green growth and small trees filling a clearing edged with logs', caption: 'Grass and young trees at Kraaibosch, October 2022.' },
+      second: { img: planting, alt: 'Many people planting young trees on a mulched slope below tall gum trees', caption: 'A planting day at Kraaibosch, October 2022.' },
       tryTitle: 'One thing to try', tryText: 'Ask someone you work with: would we still be doing this together if the money stopped? See where the conversation goes.',
       threads: ['regenerative-leadership', 'ecovillage-design', 'bioregional-strategy'], more: ['See how we could work together', '/work-with-me/']
     }

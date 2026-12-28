@@ -1,10 +1,11 @@
-// The three ways to work with Chris: one entry makes a card on Home, a card on Work with me and a page of its own.
+// The four ways to work with Chris: one entry makes a card on Home, a card on Work with me and a page of its own.
 // No prices, client names or results:
 // add those only when Chris gives them. Restoration work is contracted by Greenpop, not by Chris.
 import type { Picture } from './work';
-import speaking from '../assets/photos/drakensberg-dusk.jpg';
-import writing from '../assets/reels/ffl-mistbelt-view.jpg';
-import valley from '../assets/photos/mulanje-range.jpg';
+import speaking from '../assets/photos/saca-facilitating.jpg';
+import writing from '../assets/photos/saca-flipchart.jpg';
+import valley from '../assets/photos/uilenkraal-aerial.jpg';
+import light from '../assets/photos/escarpment-light-rays.jpg';
 
 export interface Service { title: string; text: string; leave: string; format: string }
 export interface Offer {
@@ -17,9 +18,50 @@ export interface Offer {
 
 export const offers: Offer[] = [
   {
+    slug: 'ai-operating-systems', icon: 'network', title: 'AI operating systems for impact organisations',
+    text: 'Institutional knowledge management systems, live data dashboards and AI workflows, joined into one system that gives your team shared intelligence.',
+    photo: { img: light, alt: 'Light breaking through cloud over open grassland below the Drakensberg' },
+    lead: 'One place where your team’s knowledge, numbers and daily work meet, and that you own and can run without me.',
+    facts: [
+      ['For', 'Small and medium-sized teams doing work that matters, with knowledge in too many places'],
+      ['Where', 'Online anywhere, and in person in Cape Town'],
+      ['Tools', 'I start with what you already have'],
+      ['Fees', 'A fixed scope and a fixed price, agreed in writing first']
+    ],
+    body: [
+      'In many organisations the real knowledge sits in one person’s head, an old folder and a message thread. When that person leaves, the team starts again.',
+      'An AI operating system is a plain idea with a grand name. Your key documents go into one well-kept knowledge base. Your important numbers go onto one live page. A few repeated tasks are done with the help of AI, with a person checking. Because the three are joined, each one makes the others better.',
+      'I am a restoration practitioner who builds these systems because I needed one. I use mine every day, and I know where they break.'
+    ],
+    servicesTitle: 'Four ways in',
+    services: [
+      { title: 'Team workshop', text: 'Your team learns to use AI well on its own real work, and starts a shared knowledge base. We meet again twice, because one session is soon forgotten.', leave: 'A starter knowledge base, a one-page AI policy, and a task your team can now do better.', format: 'Half a day, and two one-hour follow-ups. Up to 12 people' },
+      { title: 'Systems health check', text: 'I look at what you already run: tools, folders, automations and habits. We time a few real tasks, so that any later gain can be measured.', leave: 'What to keep, fix, replace or retire, a 90-day path, and quick fixes for this week.', format: 'Two weeks' },
+      { title: 'Build it with your team', text: 'We set up the knowledge base, bring in your core documents, build three working AI workflows and one live dashboard, and train the people who will run it.', leave: 'A working system, a simple manual, and a second person who knows how to run it.', format: 'Four to six weeks' },
+      { title: 'Ongoing care', text: 'A regular check, repairs, office hours for questions, and one new workflow each quarter.', leave: 'A system that stays true as your work changes.', format: 'One or two days a month, after a build' }
+    ],
+    stepsTitle: 'What I promise',
+    steps: [
+      { title: 'You own it', text: 'Your knowledge stays in plain files that you can open, move and keep.' },
+      { title: 'Your material stays with you', text: 'I work from what you choose to show me, and we agree who may see what before anything is built.' },
+      { title: 'Some things stay human', text: 'We write that list together at the start: the decisions, relationships and words that AI should not touch.' },
+      { title: 'Measured, not guessed', text: 'We time the work before and after. If something does not help, we take it out.' },
+      { title: 'It must work without me', text: 'Every routine has an owner in your team and a day in the week.' }
+    ],
+    ground: {
+      title: 'The thinking behind it',
+      body: [
+        'I came to this through the land. Restoration takes decades, and people move on, so the work needs a memory that can be checked and handed over. The same is true of most organisations that serve something larger than themselves.'
+      ],
+      links: [['Nature tech', '/threads/nature-tech/']]
+    },
+    send: ['What your organisation does, and how many people', 'Where your knowledge lives today', 'One task that takes far too long', 'What worries you about AI'],
+    subject: 'AI operating system', button: 'Tell me where it hurts'
+  },
+  {
     slug: 'consulting-with-greenpop', icon: 'handshake', title: 'Consulting with Greenpop',
     text: 'Tell me what you want to see change and what you have to work with. I design the strategy and the programme, from bioregional assessments to restoration, urban greening and agroforestry, and we deliver it with Greenpop’s team and partners.',
-    photo: { img: valley, alt: 'Mulanje Mountain in blue haze, with cloud on its shoulder and green bush in front', focus: '40% 50%' },
+    photo: { img: valley, alt: 'The Uilenkraal valley from the air, with young forest and fynbos spreading across a slope', credit: 'Photo: Greenpop' },
     lead: 'From reading a whole landscape to planting and caring for it, with a team that has done the work.',
     facts: [
       ['For', 'Landowners, companies, funders, developers and public bodies'],
@@ -59,7 +101,7 @@ export const offers: Offer[] = [
   {
     slug: 'facilitation', icon: 'lightbulb', title: 'Facilitation',
     text: 'Workshops and design processes for teams, communities and ecovillages, helping groups listen deeply, find shared purpose and shape the path forward together.',
-    photo: { img: writing, alt: 'A wooden deck looking across forest to a mountain in evening sun, Hogsback' },
+    photo: { img: writing, alt: 'Chris Nash writing the words Research and Data at the centre of a flip chart', focus: '50% 30%' },
     lead: 'I hold the room while your group finds the future it wants, and then works back to the first steps.',
     facts: [
       ['For', 'Teams, partnerships, communities and ecovillages'],
@@ -98,7 +140,7 @@ export const offers: Offer[] = [
   {
     slug: 'speaking', icon: 'mic', title: 'Speaking',
     text: 'Keynotes, courses and hands-on workshops on restoring land and the cultures that tend it, drawn from over a decade in the field.',
-    photo: { img: speaking, alt: 'Grassy slopes and blue mountain ridges under an orange sky at dusk, Drakensberg' },
+    photo: { img: speaking, alt: 'Chris Nash speaking beside a flip chart in a bright wooden room in Limuru, Kenya', focus: '60% 40%' },
     lead: 'Stories and working knowledge from live restoration projects, for people who want to do something with what they hear.',
     facts: [
       ['For', 'Conferences, universities, networks, funders, companies and schools of practice'],

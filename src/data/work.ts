@@ -2,20 +2,24 @@
 // Scale figures belong to Greenpop and its partners, never to Chris.
 import type { ImageMetadata } from 'astro';
 import yellowwood from '../assets/photos/crags-yellowwood.jpg';
-import eyes from '../assets/photos/garden-route-fern.jpg';
-import tea from '../assets/reels/mul-tea.jpg';
+import eyes from '../assets/figures/nature-tech-landscape.jpg';
+import planting from '../assets/photos/planting-day.jpg';
 import forestAbove from '../assets/photos/uilenkraal-forest-from-above.jpg';
-import matampRegion from '../assets/map/west-africa-relief.jpg';
-import catchment from '../assets/photos/mulanje-range.jpg';
+import matampRegion from '../assets/figures/matamp-bioregion.jpg';
+import catchment from '../assets/figures/uilenkraal-3d.jpg';
 import massif from '../assets/photos/mulanje-massif.jpg';
 import channel from '../assets/photos/kraaibosch-channel.jpg';
 import seed from '../assets/photos/kraaibosch-seed.jpg';
-import beds from '../assets/reels/kra-beds-marked.jpg';
+import beds from '../assets/photos/kraaibosch-beds.jpg';
 import rows from '../assets/photos/kiambu-agroforestry.jpg';
 import path from '../assets/photos/kiambu-path.jpg';
-import city from '../assets/photos/cape-town-last-light.jpg';
+import mural from '../assets/photos/urban-mural.jpg';
 import garden from '../assets/photos/lithos-garden.jpg';
-import settlement from '../assets/reels/kra-pond.jpg';
+import facilitating from '../assets/photos/saca-facilitating.jpg';
+import flipchart from '../assets/photos/saca-flipchart.jpg';
+import farmWalk from '../assets/photos/saca-farm-walk.jpg';
+import room from '../assets/photos/saca-room.jpg';
+import settlement from '../assets/photos/kraaibosch-settlement.jpg';
 
 export interface Picture { img: ImageMetadata; alt: string; focus?: string; credit?: string; }
 export interface Thread { slug: string; icon: string; title: string; text: string; photo: Picture; lead: string; body: string[]; how: { title: string; text: string }[]; open: string; projects: string[]; }
@@ -30,7 +34,7 @@ export const threads: Thread[] = [
   {
     slug: 'nature-tech', icon: 'brain-circuit', title: 'Nature Tech',
     text: 'Knowledge and data systems, living maps and dashboards that help people see their land clearly and learn from their own work.',
-    photo: { img: eyes, alt: 'A small fern unfolding on a mossy bank on the Garden Route' },
+    photo: { img: eyes, alt: 'A drawing: a satellite and a drone each scan a strip of ground on Mount Mulanje, shown in three dimensions', credit: 'Drawing over Greenpop’s 3D view of Mount Mulanje. Contains modified Copernicus Sentinel data, May 2026. Heights drawn at twice their true size.' },
     lead: 'Restoration needs a better memory. I build knowledge and data systems that help teams learn from their own work.',
     body: [
       'The land keeps a record of everything we do to it. Organisations often do not. The record sits in a spreadsheet somebody left behind, a message thread and one person’s head, so each new site starts close to zero.',
@@ -47,7 +51,7 @@ export const threads: Thread[] = [
   {
     slug: 'bioregional-strategy', icon: 'map', title: 'Bioregional Strategy',
     text: 'Baseline assessments and strategy that start from understanding the whole place: ecology, culture, economy, governance, infrastructure.',
-    photo: { img: catchment, alt: 'Mulanje Mountain in blue haze, with cloud on its shoulder and green bush in front', focus: '40% 50%' },
+    photo: { img: catchment, alt: 'The Uilenkraal valley in three dimensions, looking inland from the bay past a dam to the mountains and wheat fields beyond', credit: 'The Uilenkraal valley, from the 3D view in Greenpop’s baseline. Contains modified Copernicus Sentinel data, September 2025. Heights drawn at twice their true size.' },
     lead: 'A river does not stop at a project boundary. Bioregional work begins with the whole living place, and asks what it needs.',
     body: [
       'A bioregion is a landscape held together by its water, soils, species and people, more than by lines on an administrative map. Working at that scale changes the first question from “where shall we plant?” to “what is this place, and what is already caring for it?”',
@@ -81,7 +85,7 @@ export const threads: Thread[] = [
   {
     slug: 'ecovillage-design', icon: 'house', title: 'Ecovillage Design',
     text: 'Places designed by the people who live in them, with community, livelihood, land and culture planned together.',
-    photo: { img: settlement, alt: 'A still pond at Kraaibosch with young shrubs around it and forest behind, in early light' },
+    photo: { img: settlement, alt: 'Pachamama at Kraaibosch from the air: a few homes, gardens, a nursery and paths in a clearing, with forest all around', focus: '45% 60%' },
     lead: 'A village is also its agreements, its economy and the story its people share. Those need designing with the same care as the water.',
     body: [
       'An ecovillage is a direction of travel more than a type of village. It is a community that chooses, on purpose, how it wants to live with its land and with one another, and keeps adjusting as it learns.',
@@ -135,7 +139,7 @@ export const threads: Thread[] = [
   {
     slug: 'urban-greening', icon: 'building-2', title: 'Urban Greening',
     text: 'Community-led green zones and rewilding in South Africa’s major cities.',
-    photo: { img: city, alt: 'Last evening light on Table Mountain and Lion’s Head, seen across dark rock and sea', focus: '50% 50%' },
+    photo: { img: mural, alt: 'A bright mural of people carrying harvest baskets, on a wall beside a new green lawn in Lawley, near Johannesburg', focus: '58% 50%' },
     lead: 'A safe, green place to sit, play and grow food should not depend on which suburb you were born in.',
     body: [
       'Urban greening means bringing living, shared green space back into a city: gardens, trees, lawns and places to gather. In South African cities, green space still follows old lines of wealth and exclusion. Urban greening is ecological work, with cooler streets and living soil, and it is also a question of dignity.',
@@ -190,7 +194,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'kraaibosch', trip: 'pachamama', title: 'Pachamama, Kraaibosch', card: 'Kraaibosch: starting with nothing in a burnt forest', tags: ['Garden Route', 'Forest restoration'],
-    photo: { img: beds, alt: 'Dark, freshly dug beds edged with logs at Kraaibosch, with a banana tree beside them', focus: '50% 55%' },
+    photo: { img: beds, alt: 'A young banana beside freshly dug and staked beds at Kraaibosch, with someone standing in the beds beyond', focus: '50% 45%' },
     lead: 'After the 2018 Garden Route fires, we began to help a burnt forest return, and to build a place of learning around it.',
     facts: [['Where', 'Kraaibosch, Garden Route, Western Cape, South Africa'], ['When', '2019 to 2022'], ['My role', 'Initiator and project manager'], ['With', 'The Pachamama Project, Greenpop, and many volunteers']],
     body: [
@@ -211,7 +215,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'green-zones', trip: 'greenZones', title: 'Heineken Green Zones', card: 'Green Zones: ten neighbourhoods, ten community partners', tags: ['Four cities', 'Urban greening'],
-    photo: { img: city, alt: 'Last evening light on Table Mountain and Lion’s Head, seen across dark rock and sea', focus: '50% 50%' },
+    photo: { img: mural, alt: 'A bright mural of people carrying harvest baskets, on a wall beside a new green lawn in Lawley, near Johannesburg', focus: '58% 50%' },
     lead: 'Turning neglected city spaces in Cape Town, Johannesburg, Pretoria and Durban into green community places, with the people who live beside them.',
     facts: [['Where', 'Cape Town, Johannesburg, Pretoria and Durban, South Africa'], ['When', '2023 to 2026'], ['My role', 'Project manager for Greenpop'], ['With', 'Ten community organisations and Heineken Beverages South Africa']],
     body: [
@@ -231,7 +235,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'forests-for-life', trip: 'forests', title: 'Forests for Life', card: 'Forests for Life: four landscapes, one long commitment', tags: ['South Africa & Malawi', 'Forest'],
-    photo: { img: tea, alt: 'Tea fields in soft light with the long wall of Mulanje behind' },
+    photo: { img: planting, alt: 'Dozens of people planting trees together in a mulched clearing, with tall gum trees behind', credit: 'Festival planting day on the Garden Route, October 2022. Greenpop' },
     lead: 'Greenpop’s work with four forests and the people who look after them, moving from single sites to whole landscapes.',
     facts: [['Where', 'Uilenkraal, the Garden Route and Hogsback in South Africa, and Mulanje in Malawi'], ['When', 'Greenpop since 2011. I have led restoration since January 2025'], ['My role', 'Head of Restoration, Greenpop'], ['With', 'Local landowners, conservation groups, nurseries and communities']],
     body: [
@@ -301,8 +305,13 @@ export const projects: Project[] = [
         'Then we walked into the garden, each person alone and in silence, for a quarter of an hour. After that people talked in pairs, and only then as a whole group, about what they had noticed.',
         'The rest of the day went onto flip charts: the demonstration site, research and data, education, markets, and a community of practice. Those charts still shape the work.'
       ],
-      photos: [],
-      credit: 'Limuru, 31 July 2026'
+      photos: [
+        { img: facilitating, alt: 'Chris Nash speaking beside a flip chart with two handwritten lists, in a bright wooden room', caption: 'Two lists side by side: the challenges, and the future people want.' },
+        { img: flipchart, alt: 'Chris Nash writing the words Research and Data at the centre of a flip chart', caption: 'Mapping research and data with the room.' },
+        { img: farmWalk, alt: 'A wide circle of people listening on a red earth path between vegetables and bananas', caption: 'Walking the garden before making a plan.' },
+        { img: room, alt: 'People in conversation around a long wooden table, with trees outside the windows', caption: 'Farmers, foresters, researchers and educators at one table.' }
+      ],
+      credit: 'Photos: Greenpop, 31 July 2026'
     },
     learned: [
       { title: 'Learn from who is already doing it', text: 'There are farmers near Nairobi growing in beautiful layers today. The first job is to listen to them.' },
@@ -314,7 +323,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'matamp', trip: 'matamp', title: 'Matamp City', card: 'Matamp City: reading a whole place before building in it', tags: ['Sierra Leone', 'Baseline'],
-    photo: { img: matampRegion, focus: '50% 50%', alt: 'A relief map of the corner of West Africa where Sierra Leone lies, with green hills, rivers and a dark sea', credit: 'Relief map drawn from open elevation data. Country level only: the site is not marked' },
+    photo: { img: matampRegion, focus: '58% 50%', alt: 'The Matamp bioregion from above, outlined in pale yellow: green lowland and a winding river, with forested hills on its eastern side. The land around it is darkened.', credit: 'The working bioregion, seven watersheds joined, from Greenpop’s baseline. Painted relief from satellite land cover and the Copernicus terrain model. The edge is a first version, for the people there to test' },
     lead: 'A bioregional baseline across seven dimensions, so that a new city can begin by understanding the land it stands on.',
     facts: [['Where', 'Sierra Leone'], ['When', '2026'], ['My role', 'Bioregional baseline, with Greenpop'], ['With', 'The Matamp City team']],
     body: [

@@ -1,0 +1,175 @@
+---
+// "Everything on one wheel": strengths, risks and needs inside, people, policy and funding around them.
+// Drawn at build time as SVG. The lists beside it are the keyboard and phone route to the same thing.
+import { items, pairs } from '../data/wheel';
+
+const kinds = [
+  { k: 'asset', n: 'Assets', say: 'What the valley already has.' },
+  { k: 'risk', n: 'Risks', say: 'What could harm it.' },
+  { k: 'need', n: 'Needs', say: 'What people need in order to live well here.' },
+  { k: 'limit', n: 'Limits', say: 'What the land and water can bear.' },
+  { k: 'who', n: 'Stakeholders', say: 'Who acts here, or is touched by what happens.' },
+  { k: 'policy', n: 'Policy', say: 'The laws and plans that reach the valley.' },
+  { k: 'money', n: 'Funding', say: 'Kinds of funding that reach the work, or could.' },
+  { k: 'work', n: 'Work under way', say: 'What is already being done on the ground.' },
+  { k: 'push', n: 'Places to push', say: 'Where a small effort could move several things.' },
+  { k: 'sign', n: 'Signs to watch', say: 'What satellites can show us as it changes.' }
+];
+const dims = [['land', 'Land and water'], ['life', 'Living things'], ['culture', 'Culture'], ['people', 'Society'], ['economy', 'Economy'], ['built', 'Infrastructure'], ['rules', 'Governance']];
+const TAU = Math.PI * 2, RI = 262, RO = 408, V = 655;
+const at = (a: number, r: number) => ({ x: +(Math.sin(a) * r).toFixed(1), y: +(-Math.cos(a) * r).toFixed(1) });
+
+// Share a full circle between groups, with a gap after each one.
+const ring = (groups: (typeof items)[], gap: number) => {
+  const step = (TAU - gap * groups.length) / groups.reduce((n, g) => n + g.length, 0);
+  let a = gap / 2;
+  return groups.map((g) => {
+    const from = a;
+    const angles = g.map((_, i) => from + step * (i + 0.5));
+    a += step * g.length + gap;
+    return { from, to: from + step * g.length, angles };
+  });
+};
+const inner = dims.map(([d]) => items.filter((i) => i.d === d));
+const outer = kinds.slice(4).map(({ k }) => items.filter((i) => i.k === k));
+const place = new Map<string, { a: number; r: number }>();
+const innerArcs = ring(inner, 0.07), outerArcs = ring(outer, 0.09);
+inner.forEach((g, i) => g.forEach((n, j) => place.set(n.id, { a: innerArcs[i].angles[j], r: RI })));
+outer.forEach((g, i) => g.forEach((n, j) => place.set(n.id, { a: outerArcs[i].angles[j], r: RO })));
+
+const curve = (a: string, b: string) => {
+  const p = place.get(a)!, q = place.get(b)!;
+  const s = at(p.a, p.r), e = at(q.a, q.r);
+  const pull = (o: typeof p, other: typeof p) => at(o.a, o.r === other.r ? o.r * 0.45 : 335);
+  const c1 = pull(p, q), c2 = pull(q, p);
+  return `M${s.x} ${s.y}C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${e.x} ${e.y}`;
+};
+const arc = (from: number, to: number, r: number) => {
+  const s = at(from, r), e = at(to, r);
+  return `M${s.x} ${s.y}A${r} ${r} 0 ${to - from > Math.PI ? 1 : 0} 1 ${e.x} ${e.y}`;
+};
+const kindOf = Object.fromEntries(items.map((i) => [i.id, i.k]));
+const tone = (a: string, b: string) => kinds.findIndex((k) => k.k === kindOf[a]) > kinds.findIndex((k) => k.k === kindOf[b]) ? kindOf[a] : kindOf[b];
+const start = items.find((i) => i.n === 'Fires too close together')!.id;
+const near = new Set(pairs.filter((p) => p.includes(start)).flat());
+---
+<section class="connects wheel" id="wheel" data-wheel data-start={start}>
+  <div class="cn-head">
+    <div>
+      <p class="tag on-dark">How it connects</p>
+      <h2 class="h3">One valley, everything on one wheel.</h2>
+    </div>
+    <p>A baseline puts everything we found about a place side by side: what it has, what could harm it, who is involved, which laws and plans reach it, and what might fund the work. Here are {items.length} of those things in the Uilenkraal valley, and {pairs.length} links between them. Choose a group, or pick any dot to see what it touches.</p>
+  </div>
+
+  <div class="cn-pick" role="group" aria-label="Choose a group">
+    {kinds.map((k) => <button type="button" data-kind={k.k} aria-pressed="false"><i class={`w-${k.k}`}></i>{k.n}</button>)}
+  </div>
+
+  <div class="cn-body">
+    <div class="cn-map">
+      <svg viewBox={`${-V} ${-V} ${V * 2} ${V * 2}`} role="img" aria-label="A wheel. In the middle are the seven dimensions of the valley. Around them are its assets, risks, needs and limits. The outer ring holds stakeholders, policy, funding, work under way, places to push and signs to watch. The buttons and lists give the same information as text.">
+        <g>
+          {pairs.map(([a, b]) => <path d={curve(a, b)} class:list={['wl', `w-${tone(a, b)}`, { on: a === start || b === start }]} data-a={a} data-b={b} />)}
+        </g>
+        {dims.map(([, n], i) => {
+          const { from, to } = innerArcs[i];
+          const m = at((from + to) / 2, 164);
+          return <><path class="w-arc" d={arc(from, to, 238)} /><text class="w-dim" x={m.x} y={m.y}>{n}</text></>;
+        })}
+        {items.map((n) => {
+          const { a, r } = place.get(n.id)!;
+          const p = at(a, r), l = at(a, r + 17);
+          const left = a > Math.PI;
+          const deg = (a * 180) / Math.PI - 90 + (left ? 180 : 0);
+          return (
+            <g class:list={['wn', `w-${n.k}`, { on: near.has(n.id), me: n.id === start }]} data-id={n.id}>
+              <title>{n.n}</title>
+              <circle class="hit" cx={p.x} cy={p.y} r={r === RO ? 17 : 11} />
+              <circle class="dot" cx={p.x} cy={p.y} r={r === RO ? 7 : 6} />
+              {r === RO && <text transform={`translate(${l.x} ${l.y}) rotate(${deg.toFixed(1)})`} text-anchor={left ? 'end' : 'start'}>{n.n}</text>}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+
+    <div class="cn-say">
+      <div data-out aria-live="polite"></div>
+      {kinds.map((k) => (
+        <div data-group={k.k}>
+          <h3>{k.n}</h3>
+          <p>{k.say}</p>
+          <ul>{items.filter((i) => i.k === k.k).map((i) => <li><button type="button" data-item={i.id}>{i.n}</button></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="cn-note">Shortened from a Greenpop desk study of the Uilenkraal catchment, December 2026. A line means that two things touch, and says nothing about cause, blame or duty. Funding is shown by kind, and some of it is only a possibility. The people of the valley have not checked it yet.</p>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wheel]').forEach((root) => {
+    const all = <T extends Element>(q: string) => [...root.querySelectorAll<T>(q)];
+    const dots = all<SVGGElement>('[data-id]');
+    const lines = all<SVGPathElement>('.wl');
+    const picks = all<HTMLButtonElement>('[data-kind]');
+    const groups = all<HTMLElement>('[data-group]');
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const dot = new Map(dots.map((d) => [d.dataset.id!, d]));
+    const label = (id: string) => dot.get(id)!.querySelector('title')!.textContent!;
+    const kind = new Map<string, string>();
+    groups.forEach((g) => g.querySelectorAll<HTMLElement>('[data-item]').forEach((b) => kind.set(b.dataset.item!, g.dataset.group!)));
+
+    const light = (near: Set<string>, live: (l: SVGPathElement) => boolean, me = '') => {
+      lines.forEach((l) => l.classList.toggle('on', live(l)));
+      dots.forEach((d) => { d.classList.toggle('on', near.has(d.dataset.id!)); d.classList.toggle('me', d.dataset.id === me); });
+    };
+    const ends = (l: SVGPathElement) => [l.dataset.a!, l.dataset.b!];
+
+    const pick = (id: string, focus = false) => {
+      const mine = lines.filter((l) => ends(l).includes(id));
+      const near = new Set([id, ...mine.flatMap(ends)]);
+      light(near, (l) => mine.includes(l), id);
+      picks.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      groups.forEach((g) => { g.hidden = true; });
+      const own = picks.find((b) => b.dataset.kind === kind.get(id))!;
+      const tag = document.createElement('p'); tag.className = 'tag on-dark'; tag.textContent = own.textContent;
+      const h = document.createElement('h3'); h.textContent = label(id); h.tabIndex = -1;
+      const p = document.createElement('p'); p.textContent = `Touches ${near.size - 1} other things on this wheel.`;
+      out.replaceChildren(tag, h, p);
+      picks.forEach((b) => {
+        const ids = [...near].filter((n) => n !== id && kind.get(n) === b.dataset.kind);
+        if (!ids.length) return;
+        const s = document.createElement('p'); s.className = 'cn-sub'; s.append(b.querySelector('i')!.cloneNode(), b.textContent!);
+        const ul = document.createElement('ul');
+        ids.forEach((n) => {
+          const li = document.createElement('li'), btn = document.createElement('button');
+          btn.type = 'button'; btn.dataset.item = n; btn.textContent = label(n);
+          li.append(btn); ul.append(li);
+        });
+        out.append(s, ul);
+      });
+      out.hidden = false;
+      if (focus) h.focus({ preventScroll: true });
+    };
+
+    const group = (k: string) => {
+      const mine = new Set([...kind].filter(([, v]) => v === k).map(([id]) => id));
+      light(mine, (l) => ends(l).some((e) => mine.has(e)));
+      picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === k)));
+      groups.forEach((g) => { g.hidden = g.dataset.group !== k; });
+      out.hidden = true;
+    };
+
+    picks.forEach((b) => b.addEventListener('click', () => group(b.dataset.kind!)));
+    root.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      const b = t.closest<HTMLElement>('[data-item]');
+      const d = t.closest<SVGGElement>('[data-id]');
+      if (b) pick(b.dataset.item!, true);
+      else if (d) pick(d.dataset.id!);
+    });
+    pick(root.dataset.start!);
+  });
+</script>

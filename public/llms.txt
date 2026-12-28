@@ -23,7 +23,7 @@ Landscapes is Chris's name for restoring land and tending people as one practice
 
 ## Threads of work
 
-- [Nature tech: maps, data and AI for restoration](https://chrisnash.earth/threads/nature-tech/): What Chris Nash means by nature tech: knowledge systems, maps and AI that help people see their land clearly, and the rules that come before the tools.
+- [Nature tech: maps, data and AI for restoration](https://chrisnash.earth/threads/nature-tech/): What Chris Nash builds and uses to read land: geo AI and QGIS, satellite watching, baselines, a farm simulator, a shared memory and dashboards.
 - [Bioregional strategy and baselines in Africa](https://chrisnash.earth/threads/bioregional-strategy/): Eight steps from the story of a place to its own financing: baseline, convening, knowledge commons, a strategy made together, projects and a BioHub.
 - [Ecological design and permaculture](https://chrisnash.earth/threads/ecological-design/): Designing gardens, farms and food forests so that water, soil, plants and people support one another. The three ethics and twelve principles of permaculture.
 - [Ecovillage design in South Africa](https://chrisnash.earth/threads/ecovillage-design/): What ecovillage design is, seen from four sides: social, economic, ecological and cultural. Lessons from Gaia Ashram and from Pachamama on the Garden Route.
@@ -56,7 +56,8 @@ Landscapes is Chris's name for restoring land and tending people as one practice
 
 ## Ways to work together
 
-- [Work with Chris Nash · Speaking, facilitation, consulting](https://chrisnash.earth/work-with-me/): Three ways to work with Chris Nash, from Cape Town: landscape restoration consulting with Greenpop, facilitation, and speaking.
+- [Work with Chris Nash · Speaking, facilitation, consulting](https://chrisnash.earth/work-with-me/): Four ways to work with Chris Nash, from Cape Town: AI operating systems, landscape restoration consulting with Greenpop, facilitation, and speaking.
+- [AI knowledge systems for nonprofits and impact teams](https://chrisnash.earth/work-with-me/ai-operating-systems/): One place for your team’s knowledge, numbers and daily work, that you own and can run yourselves. Workshops, health checks and builds, by Chris Nash.
 - [Landscape restoration consulting with Greenpop](https://chrisnash.earth/work-with-me/consulting-with-greenpop/): Bioregional assessments, landscape design, forest restoration, urban greening and agroforestry in Southern and East Africa, delivered through Greenpop.
 - [Theory U facilitation, Cape Town and Africa](https://chrisnash.earth/work-with-me/facilitation/): Vision workshops, project openings and community or ecovillage design processes for teams and partners. In person across Africa, or online.
 - [Speaker on restoration and regenerative culture](https://chrisnash.earth/work-with-me/speaking/): Keynotes, teaching and hands-on workshops on landscape restoration, permaculture, agroforestry and bioregions, from over a decade in the field in Africa.

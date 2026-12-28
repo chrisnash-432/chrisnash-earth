@@ -2,15 +2,30 @@
 import type { ImageMetadata } from 'astro';
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/reels/*.jpg', { eager: true });
 export interface Frame { img: ImageMetadata; alt: string; caption: string; }
-const photos = import.meta.glob<{ default: ImageMetadata }>(['../assets/photos/*.jpg'], { eager: true });
+const photos = import.meta.glob<{ default: ImageMetadata }>(['../assets/photos/*.jpg', '../assets/screens/*.png', '../assets/figures/uilenkraal-*.jpg'], { eager: true });
 const f = (name: string, caption: string, alt: string): Frame => {
-  const file = files[`../assets/reels/${name}.jpg`] ?? photos[`../assets/photos/${name}.jpg`];
+  const file = files[`../assets/reels/${name}.jpg`] ?? photos[`../assets/photos/${name}.jpg`] ?? photos[`../assets/screens/${name}.png`] ?? photos[`../assets/figures/${name}.jpg`];
   if (!file) throw new Error(`No reel photo called ${name}`);
   return { img: file.default, caption, alt };
 };
 
 export interface Reel { intro: string; credit: string; frames: Frame[]; }
 export const reels: Record<string, Reel> = {
+  'green-zones': {
+    intro: 'One from each green zone.', credit: 'Photos: Greenpop',
+    frames: [
+      f('hgz-philippi-above', 'Philippi Village, Cape Town', 'A round garden seen from the air, with a painted walkway at its centre and planted beds in rings around it'),
+      f('hgz-lawley', 'Sakhikhaya, Lawley, January 2025', 'An open wooden pavilion beside a green lawn, a paved path and young trees'),
+      f('hgz-eldorado-park', 'Go Green Go Clean, Eldorado Park, January 2025', 'A curving path between dense beds of indigenous plants and a lawn'),
+      f('hgz-durban-farm', 'Sisonke City Farm, Durban, November 2024', 'Rows of young vegetables and papaya trees with city towers behind'),
+      f('hgz-lavender-hill', 'Rise Above Development, Lavender Hill, March 2025', 'Young indigenous plants in a mulched bed beside a round shelter, with mountains in the distance'),
+      f('hgz-soshanguve', 'Speak Life, Soshanguve, December 2025', 'A long bed of ferns, aloes and leafy plants beside a white wall'),
+      f('hgz-ga-rankuwa', 'Faith & Hope, Ga-Rankuwa, June 2026', 'A shaded stage with a bright mural, a lawn and benches on red earth'),
+      f('hgz-suthani', 'Suthani Farm, Alexandra, December 2025', 'Curved stone terraces around a new lawn, with people working in the distance'),
+      f('hgz-indoni', 'Indoni Beautiful Seeds, Alexandra, December 2025', 'Newly planted curving beds of a medicine garden under a clear sky'),
+      f('hgz-inanda', 'eNanda Adventures, Inanda, June 2026', 'Low sun behind a painted container building, with stone-edged steps curving through the grass')
+    ]
+  },
   lithos: {
     intro: 'Building soil, water and gardens on the farm, 2014 to 2016.', credit: 'Photos: Bio-Harmonic Permaculture',
     frames: [
@@ -40,6 +55,21 @@ export const reels: Record<string, Reel> = {
       f('mul-pool', 'Where the water starts', 'A small waterfall dropping into a clear green rock pool')
     ]
   },
+  uilenkraal: {
+    intro: 'Clearing, growth, fire and growth again, 2022 to 2026.', credit: 'Photos: Greenpop',
+    frames: [
+      f('uil-before-2022', 'Cleared ground above the valley, 2022', 'Cut branches on cleared ground, with green thicket and mountains beyond'),
+      f('uil-young-slope', 'Planting among the brushwood', 'Young plants and marker poles on a slope covered in cut branches, with thicket behind'),
+      f('uil-tracks', 'Someone passed this way, June 2023', 'Animal tracks pressed into sandy soil between pieces of mulch'),
+      f('uil-river', 'The river below the dam, July 2024', 'Green wetland and shrubs along the floor of the valley'),
+      f('uil-slope', 'A slope filling in, July 2024', 'Dense young shrubs and grasses under a bright blue sky'),
+      f('uil-evening', 'Evening in the valley, October 2025', 'A narrow path through thick green growth toward a hill, with the sun low behind cloud'),
+      f('uil-gully', 'A gully turning green again, October 2025', 'Tall grasses and trees filling a shaded gully'),
+      f('uil-after-fire', 'After the fire', 'Burnt ground and bare branches below a green hill'),
+      f('uil-replanting', 'Planting again, April 2026', 'Rows of small green seedlings in a mulched, fire-cleared slope'),
+      f('uil-regrowth', 'Regrowth, October 2026', 'Yellow flowers and thick new shrubs in full sun')
+    ]
+  },
   kraaibosch: {
     intro: 'From cleared ground to pond, 2019 to 2025.', credit: 'Photos: Chris Nash',
     frames: [
@@ -48,6 +78,7 @@ export const reels: Record<string, Reel> = {
       f('kra-beds-marked', 'New beds, August 2022', 'Dark, freshly dug soil edged with logs, with a banana tree beside it'),
       f('kra-beds-ready', 'Fed and ready to plant, August 2022', 'Long beds topped with dark compost, running toward the trees'),
       f('kra-flower', 'August 2022', 'A yellow and white daisy with a dark centre, close up'),
+      f('kra-planting-day', 'Planting day, October 2022', 'Many people planting young trees on a mulched slope below tall gum trees'),
       f('kra-young-trees', 'Grass and young trees, October 2022', 'Fresh green growth and small trees filling a clearing edged with logs'),
       f('kra-lily', 'A water lily, October 2022', 'A deep pink water lily, fully open'),
       f('kra-banana', 'First bananas, July 2023', 'A purple banana flower hanging in the sun'),
@@ -64,6 +95,7 @@ export const reels: Record<string, Reel> = {
       f('ffl-tall-tree', 'Garden Route forest, April 2026', 'A very tall old tree with evening light on its trunk and crown'),
       f('ffl-coral-fungus', 'Coral fungus, Garden Route', 'A cream-coloured fungus branching like coral on the forest floor'),
       f('ffl-mushrooms', 'After rain, Garden Route', 'A cluster of small ribbed mushrooms in the leaf litter'),
+      f('ffl-from-above', 'Garden Route planting from above, October 2022', 'A patch of cleared and planted ground surrounded by trees, seen from a drone'),
       f('mul-tea', 'Tea below Mulanje, August 2025', 'Tea fields in soft light with the long wall of Mulanje behind')
     ]
   },
@@ -82,7 +114,7 @@ export const reels: Record<string, Reel> = {
 
 // Home, below "One letter, four landscapes": the work and the land it happens in. No one is recognisable in these.
 export const homeReel: Reel = {
-  intro: 'Gardens, forests and mountains, from the Cape to Kenya.', credit: 'Photos: Chris Nash and Bio-Harmonic Permaculture',
+  intro: 'Gardens, forests and mountains, from the Cape to Kenya.', credit: 'Photos: Chris Nash, Greenpop and Bio-Harmonic Permaculture',
   frames: [
     f('escarpment-light-rays', 'Light through the cloud', 'Light breaking through cloud over a wide green valley, with mountains behind'),
     f('kiambu-agroforestry', 'Every layer at work, Kiambu, Kenya, 2026', 'Rows of kale and leafy crops between bananas and tall young trees'),
@@ -91,10 +123,28 @@ export const homeReel: Reel = {
     f('kraaibosch-seed', 'Mixed seed, Kraaibosch', 'An open hand holding mixed seed for sowing'),
     f('garden-route-pond', 'The pond at Kraaibosch, June 2025', 'A still pond with young shrubs around it and forest behind, in early light'),
     f('nbo-chameleon', 'A neighbour, Limuru, Kenya, 2026', 'A small chameleon walking over red soil'),
+    f('hgz-durban-farm', 'Sisonke City Farm, Durban, November 2024', 'Rows of young vegetables and papaya trees with city towers behind'),
+    f('uil-evening', 'Evening in the Uilenkraal valley, October 2025', 'A narrow path through thick green growth toward a hill, with the sun low behind cloud'),
     f('ffl-mistbelt-view', 'Hogsback, April 2025', 'A wooden deck looking across forest to a mountain in evening sun'),
     f('mulanje-pool', 'Where the water starts, Mulanje', 'A small waterfall dropping into a clear green rock pool'),
     f('kra-food-forest', 'The food forest at Kraaibosch, July 2022', 'Bananas, vegetables and young trees growing together in a sunny clearing'),
     f('crags-yellowwood', 'Garden Route forest, April 2026', 'A very tall old tree with evening light on its trunk and crown'),
     f('cape-town-last-light', 'Last light on the mountain, Cape Town', 'Orange evening light on Table Mountain and Lion’s Head, seen across dark rock and sea')
+  ]
+};
+
+// Bioregional Strategy: screens from the guest edition of the Uilenkraal baseline. Never take them from the team copy.
+export const baselineReel: Reel = {
+  intro: 'Screens from the Uilenkraal baseline, from the first page to the questions it leaves open.', credit: 'Greenpop, December 2026. A desk study that the people of the valley have not checked yet.',
+  frames: [
+    f('baseline-start', 'Start here: the whole valley in a ten-minute walk.', 'The opening page, titled A river, a forest and a fire that comes back too soon, with a five-step walk through the baseline'),
+    f('baseline-shape', 'Seven dimensions: what was found in each, and how sure we are of it.', 'A radar chart of assets and risks in seven dimensions, beside bars that show how confident each finding is'),
+    f('uilenkraal-rivers', 'Rivers and dams: more than half of the valley drains into one dam.', 'Map of the Uilenkraal catchment. About 203 square kilometres, 54 percent, drains to the Kraaibosch Dam and about 174 square kilometres, 46 percent, lies below it'),
+    f('uilenkraal-vegetation', 'What grows here by nature: three kinds of fynbos, each on its own rock.', 'Map of natural vegetation types in the Uilenkraal catchment, with sandstone fynbos in purple, ferricrete fynbos in brown and limestone fynbos in yellow. Source: SANBI National Vegetation Map, 2018'),
+    f('baseline-matrix', 'Assets and risks: what the valley has, and what could harm it.', 'The asset and risk matrix, with green chips for assets and red chips for risks, grouped by dimension'),
+    f('baseline-layers', 'Maps in layers: lay fire over rare fynbos and see where they meet.', 'A map of the catchment with three rare kinds of fynbos in colour and the burnt area hatched over them'),
+    f('baseline-now', 'How it is now: new readings, set beside the baseline as the place changes.', 'A page of recent readings, including dam level and the share of the catchment that burnt'),
+    f('baseline-conclusion', 'The conclusion: a place to start the conversation.', 'The conclusion page, titled A baseline, not a plan'),
+    f('baseline-field', 'Questions to take outside: what a desk cannot answer, and who might know.', 'A numbered list of open questions, each with the people to ask')
   ]
 };

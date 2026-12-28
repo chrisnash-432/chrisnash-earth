@@ -1,0 +1,57 @@
+---
+// Home: a small row of things Chris has built. Each picture opens its place on the Nature Tech page.
+import { Image } from 'astro:assets';
+import baseline from '../assets/figures/baseline-screen-uilenkraal.png';
+import wheel from '../assets/figures/uilenkraal-wheel.jpg';
+import farm from '../assets/figures/cairnbrogie-water.jpg';
+import portfolio from '../assets/figures/portfolio-home.jpg';
+import network from '../assets/figures/knowledge-network.jpg';
+import valley from '../assets/figures/uilenkraal-landscape.jpg';
+
+const built = [
+  { to: 'baseline', img: baseline, title: 'A bioregional baseline', text: 'Seven dimensions of the Uilenkraal valley, with maps you can stack.' },
+  { to: 'wheel', img: wheel, title: 'Everything on one wheel', text: 'Assets, risks, stakeholders, policy and funding in one valley, and how they touch.' },
+  { to: 'simulator', img: farm, title: 'The Cairnbrogie simulator', text: 'A farm in 3D. Send a storm or a dry year across it and watch the water.' },
+  { to: 'dashboard', img: portfolio, title: 'The Greenpop Portfolio', text: 'From the whole organisation down to a single site.' },
+  { to: 'land', img: valley, title: 'A valley in 3D', text: 'A whole catchment you can turn in a web browser.' },
+  { to: 'memory', img: network, title: 'A shared memory', text: 'Notes a team can question, each with its source.' }
+];
+---
+<div class="built">
+  <div class="row">
+    <h3 class="h5">Some of what I have built</h3>
+    <div class="row-side">
+      <button type="button" class="round" data-built="-1" aria-label="Previous screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+      <button type="button" class="round" data-built="1" aria-label="More screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+    </div>
+  </div>
+  <ul class="built-track" tabindex="0" aria-label="Things I have built">
+    {built.map((b) => (
+      <li>
+        <a href={`/threads/nature-tech/#${b.to}`}>
+          <Image src={b.img} alt="" widths={[420, 840]} sizes="(max-width: 560px) 80vw, 420px" quality={82} />
+          <h4>{b.title}</h4>
+          <p>{b.text}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p><a class="btn dark" href="/threads/nature-tech/">See them full size →</a></p>
+</div>
+<script>
+  const track = document.querySelector<HTMLElement>('.built-track');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-built]');
+  if (track) {
+    const update = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      buttons.forEach((b) => { b.disabled = b.dataset.built === '-1' ? track.scrollLeft < 4 : track.scrollLeft > end - 4; });
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({ left: Number(b.dataset.built) * ((track.querySelector('li')?.offsetWidth ?? 400) + 16), behavior: calm ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>

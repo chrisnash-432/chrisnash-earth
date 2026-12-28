@@ -1,0 +1,171 @@
+---
+// "How it connects": an interactive map of what pushes on what in one valley.
+// Drawn at build time as SVG; the script only switches which part is lit.
+import { nodes, links, loops } from '../data/connects';
+
+const W = 1100, H = 820, CX = 550, CY = 410, R = 362, SPAN = 338;
+const right = Math.ceil(nodes.length / 2);
+const at = Object.fromEntries(nodes.map((n, i) => {
+  const onRight = i < right;
+  const count = onRight ? right : nodes.length - right;
+  const step = onRight ? i : nodes.length - 1 - i;
+  const y = CY - SPAN + (step * 2 * SPAN) / (count - 1);
+  const x = CX + (onRight ? 1 : -1) * Math.sqrt(R * R - (y - CY) ** 2);
+  return [n.id, { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, onRight }];
+}));
+
+// Curve each link towards the centre, and stop it short of the dot so the arrow shows.
+function curve(a: string, b: string) {
+  const p = at[a], q = at[b];
+  const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+  const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy);
+  const near = d < 130 ? 0.3 : 0.42;
+  // Two links between the same pair bow to different sides.
+  const c = { x: mx + (CX - mx) * near - (dy / d) * 26, y: my + (CY - my) * near + (dx / d) * 26 };
+  const cut = (s: { x: number; y: number }, r: number) => {
+    const l = Math.hypot(c.x - s.x, c.y - s.y) || 1;
+    return `${(s.x + ((c.x - s.x) / l) * r).toFixed(1)} ${(s.y + ((c.y - s.y) / l) * r).toFixed(1)}`;
+  };
+  return `M${cut(p, 14)} Q${c.x.toFixed(1)} ${c.y.toFixed(1)} ${cut(q, 21)}`;
+}
+
+const name = Object.fromEntries(nodes.map((n) => [n.id, n.n]));
+const steps = loops.map((l) => l.path.map((from, i) => {
+  const to = l.path[(i + 1) % l.path.length];
+  const link = links.find((k) => k.from === from && k.to === to);
+  if (!link?.say) throw new Error(`Connects: no sentence for ${from} to ${to}`);
+  return { ...link, no: i + 1 };
+}));
+const first = loops[0];
+const lit = (a: string, b: string) => steps[0].some((s) => s.from === a && s.to === b);
+---
+<section class="connects" data-connects data-loops={JSON.stringify(loops.map((l) => l.path))}>
+  <div class="cn-head">
+    <div>
+      <p class="tag on-dark">How it connects</p>
+      <h2 class="h3">One valley, seen as a living system.</h2>
+    </div>
+    <p>A baseline is most useful when it shows what pushes on what. These are {nodes.length} things that rise and fall in the Uilenkraal valley, and {links.length} links between them. Choose a circle to see it light up, or pick any dot to see what it touches.</p>
+  </div>
+
+  <div class="cn-pick" role="group" aria-label="Choose a circle">
+    {loops.map((l, i) => <button type="button" data-loop={i} aria-pressed={i === 0 ? 'true' : 'false'}>{l.n}</button>)}
+  </div>
+
+  <div class="cn-body">
+    <div class="cn-map">
+      <svg viewBox={`-130 0 ${W + 260} ${H}`} role="group" aria-label={`Map of ${nodes.length} things in the valley and the links between them`}>
+        <defs>
+          <marker id="cn-more" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="cn-a-more" /></marker>
+          <marker id="cn-less" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="cn-a-less" /></marker>
+        </defs>
+        <g aria-hidden="true">
+          {links.map((l) => <path d={curve(l.from, l.to)} class:list={['cn-l', l.s === '+' ? 'more' : 'less', { on: lit(l.from, l.to) }]} data-from={l.from} data-to={l.to} />)}
+        </g>
+        {nodes.map((n) => {
+          const p = at[n.id];
+          const no = first.path.indexOf(n.id) + 1;
+          return (
+            <g class:list={['cn-n', { on: no > 0 }]} data-node={n.id} data-name={n.n} data-say={n.say} tabindex="0" role="button" aria-pressed="false" aria-label={n.n}>
+              <circle class="hit" cx={p.x} cy={p.y} r="27" />
+              <circle class="dot" cx={p.x} cy={p.y} r="13" />
+              <text class="no" x={p.x} y={p.y}>{no || ''}</text>
+              <text class="nm" x={p.x + (p.onRight ? 26 : -26)} y={p.y} text-anchor={p.onRight ? 'start' : 'end'}>{n.n}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <p class="cn-key"><span class="more">More leads to more</span><span class="less">More leads to less</span></p>
+    </div>
+
+    <div class="cn-say" aria-live="polite">
+      {loops.map((l, i) => (
+        <div data-panel={i} hidden={i !== 0}>
+          <p class="tag on-dark">{l.state}</p>
+          <h3>{l.n}</h3>
+          <p>{l.say}</p>
+          <ol>
+            {steps[i].map((s) => <li><strong>{name[s.from]}</strong><span>{s.say}</span></li>)}
+          </ol>
+          <p class="cn-push"><strong>Where a push could help.</strong> {l.push}</p>
+        </div>
+      ))}
+      <div data-panel="node" hidden></div>
+    </div>
+  </div>
+  <p class="cn-note">Shortened from a Greenpop desk study of the Uilenkraal catchment, December 2026. Each line is our reading of reports, maps and satellite pictures. It shows where to look and who to ask, and the people of the valley have not checked it yet.</p>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-connects]').forEach((root) => {
+    const paths: string[][] = JSON.parse(root.dataset.loops!);
+    const all = <T extends Element>(q: string) => [...root.querySelectorAll<T>(q)];
+    const buttons = all<HTMLButtonElement>('[data-loop]');
+    const dots = all<SVGGElement>('[data-node]');
+    const lines = all<SVGPathElement>('.cn-l');
+    const panels = all<HTMLElement>('[data-panel]');
+    const own = panels.find((p) => p.dataset.panel === 'node')!;
+    const byId = new Map(dots.map((d) => [d.dataset.node!, d]));
+
+    const show = (key: string) => panels.forEach((p) => { p.hidden = p.dataset.panel !== key; });
+    const paint = (order: string[], live: (l: SVGPathElement) => boolean, numbers: boolean, near: string[] = order) => {
+      lines.forEach((l) => l.classList.toggle('on', live(l)));
+      dots.forEach((d) => {
+        const no = order.indexOf(d.dataset.node!) + 1;
+        d.classList.toggle('on', near.includes(d.dataset.node!));
+        d.querySelector('.no')!.textContent = numbers && no ? String(no) : '';
+      });
+    };
+
+    const pickLoop = (i: number) => {
+      const path = paths[i];
+      paint(path, (l) => path.some((id, k) => l.dataset.from === id && l.dataset.to === path[(k + 1) % path.length]), true);
+      buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      dots.forEach((d) => d.setAttribute('aria-pressed', 'false'));
+      show(String(i));
+    };
+
+    const list = (title: string, items: { id: string; more: boolean }[], say = true) => {
+      if (!items.length) return;
+      const h = document.createElement('p');
+      h.className = 'cn-sub';
+      h.textContent = title;
+      const ul = document.createElement('ul');
+      items.forEach((it) => {
+        const li = document.createElement('li');
+        li.className = it.more ? 'more' : 'less';
+        const n = byId.get(it.id)!.dataset.name!;
+        li.textContent = say ? `${it.more ? 'More' : 'Less'}: ${n}` : n;
+        ul.append(li);
+      });
+      own.append(h, ul);
+    };
+
+    const pickNode = (d: SVGGElement) => {
+      const id = d.dataset.node!;
+      const into = lines.filter((l) => l.dataset.to === id);
+      const out = lines.filter((l) => l.dataset.from === id);
+      paint([id], (l) => l.dataset.from === id || l.dataset.to === id, false, [id, ...into.map((l) => l.dataset.from!), ...out.map((l) => l.dataset.to!)]);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      dots.forEach((o) => o.setAttribute('aria-pressed', String(o === d)));
+      const h = document.createElement('h3');
+      h.textContent = d.dataset.name!;
+      const p = document.createElement('p');
+      p.textContent = d.dataset.say!;
+      own.replaceChildren(h, p);
+      const more = (l: SVGPathElement) => l.classList.contains('more');
+      list('When this grows, it leads to', out.map((l) => ({ id: l.dataset.to!, more: more(l) })));
+      list('What makes it grow', into.filter(more).map((l) => ({ id: l.dataset.from!, more: true })), false);
+      list('What makes it shrink', into.filter((l) => !more(l)).map((l) => ({ id: l.dataset.from!, more: false })), false);
+      show('node');
+    };
+
+    buttons.forEach((b, i) => b.addEventListener('click', () => pickLoop(i)));
+    dots.forEach((d) => {
+      d.addEventListener('click', () => pickNode(d));
+      d.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickNode(d); }
+      });
+    });
+  });
+</script>

@@ -6,7 +6,10 @@ import LetterCta from '../../components/LetterCta.astro';
 import PhotoCard from '../../components/PhotoCard.astro';
 import { threads, project, type Thread } from '../../data/work';
 import Permaculture from '../../components/Permaculture.astro';
+import Wheel from '../../components/Wheel.astro';
+import Connects from '../../components/Connects.astro';
 import Landscapes from '../../components/Landscapes.astro';
+import Reel from '../../components/Reel.astro';
 import { journey } from '../../data/journey';
 import Diagram from '../../components/Diagram.astro';
 import { topicsFor } from '../../data/topics';
@@ -68,6 +71,9 @@ const deeper = topicsFor(t.slug);
         </div>
       )}
     </section>
+    {s.reel && <Reel reel={s.reel} title="the Uilenkraal baseline" heading="Inside a baseline" />}
+    {s.id === 'baseline' && <Wheel />}
+    {s.id === 'baseline-assessment' && <Connects />}
   </>))}
 
   {/* The bioregional journey already says how the work goes, step by step. */}

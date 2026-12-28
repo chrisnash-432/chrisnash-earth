@@ -8,11 +8,13 @@ import EmailField from '../components/EmailField.astro';
 import PhotoCard from '../components/PhotoCard.astro';
 import { projects, threads } from '../data/work';
 import LetterCta from '../components/LetterCta.astro';
+import network from '../assets/figures/knowledge-network.jpg';
 import dusk from '../assets/photos/drakensberg-dusk.jpg';
 import portrait from '../assets/photos/chris-nash-portrait.jpg';
 import Landscapes from '../components/Landscapes.astro';
 import Reel from '../components/Reel.astro';
 import { homeReel } from '../data/reels';
+import Built from '../components/Built.astro';
 
 const places = [
   { trip: 'lithos', title: 'Lithos Wine Farm, Sir Lowry’s Pass, Cape Town, South Africa (2014 to 2018)', text: 'Where it began: building soil, growing food and medicine, running a nursery, and teaching permaculture, herbalism and plant propagation.' },
@@ -138,7 +140,7 @@ const places = [
     </div>
     <ul class="offer-grid">
       {offers.map((o) => {
-        const photo = o.photo;
+        const photo = o.slug === 'ai-operating-systems' ? { img: network, focus: '50% 60%' } : o.photo;
         return (
           <li>
             <a href={`/work-with-me/${o.slug}/`}>
@@ -163,6 +165,7 @@ const places = [
     <div>
       <p>By nature tech I mean technology that strengthens the living systems it touches. In my work that is knowledge bases, maps and monitoring for the people doing the restoration. They can see their land clearly, and build on what they know instead of repeating a mistake made nearby ten years ago. I care as much about how it is built. Who owns the data? Who does it serve? Does it leave people more capable, or more dependent? I would love to work those out together.</p>
     </div>
+    <Built />
   </section>
 
   <section class="quote">

@@ -2,6 +2,7 @@
 // Each page links a destination once, at its first mention, and never links to itself.
 // Add a topic page, then point its words at it. Longer phrases go first.
 const words: [RegExp, string][] = [
+  [/\bAI operating systems?\b/i, '/work-with-me/ai-operating-systems/'],
   [/\bLithos\b|\bwine farm\b/, '/projects/lithos/'],
   // The Kraaibosch Dam is in the Overberg, a different place.
   [/\bPachamama\b|\bKraaibosch\b(?! Dam)/, '/projects/kraaibosch/'],

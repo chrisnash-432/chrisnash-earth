@@ -1,9 +1,19 @@
 // The longer parts of the thread pages: sections of words with pictures.
 // The baselines and dashboards are Greenpop's.
 import type { ImageMetadata } from 'astro';
+import story from '../assets/figures/mulanje-story.jpg';
+import waters from '../assets/figures/mulanje-waters.jpg';
+import valley from '../assets/figures/uilenkraal-landscape.jpg';
+import network from '../assets/figures/knowledge-network.jpg';
+import baselineScreen from '../assets/figures/baseline-screen-uilenkraal.png';
+import farmWater from '../assets/figures/cairnbrogie-water.jpg';
+import farmStorm from '../assets/figures/cairnbrogie-storm.jpg';
+import portfolio from '../assets/figures/portfolio-home.jpg';
 import foodForest from '../assets/reels/kra-food-forest.jpg';
+import facilitating from '../assets/photos/saca-facilitating.jpg';
 import { journey } from './journey';
-import type { Reel } from './reels';
+import { baselineReel, type Reel } from './reels';
+import plantingDay from '../assets/reels/kra-planting-day.jpg';
 
 export interface Figure { img: ImageMetadata; alt: string; caption: string; credit?: string; zoom?: boolean; }
 export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides')[]; }
@@ -25,14 +35,20 @@ export const sections: Record<string, Section[]> = {
         'Numbers alone rarely move anyone. So each baseline also tells the story of its place, one step at a time, over a landscape you can turn in your hands. Where the rock came from. How the mountain makes its own rain. Who arrived, what was taken, who is putting it back.',
         'Every step names its sources and says what is measured and what is modelled. Some things are left off on purpose: burial grounds, sacred places, and where the rarest plants grow.'
       ],
+      figures: [
+        { img: story, alt: 'A page from the Mulanje story. A card titled The island in the sky sits over a three-dimensional view of the mountain, with its sources listed', caption: 'The opening page of the Mulanje story.', credit: 'Greenpop. Contains modified Copernicus Sentinel data, 2026.', zoom: true }
+      ]
     },
     {
       id: 'baseline-assessment', step: 2, title: 'The baseline assessment',
       body: [
         'The first bioregional baseline I led at Greenpop grew out of our work below Mount Mulanje in Malawi. Others have followed, in southern and eastern Africa.',
         'A baseline is a portrait of a living place before anyone plans for it. It follows water from the high ground to the sea. It looks at soil, plants and animals, and equally at history, language, livelihoods, land rights and who makes decisions. Seeing them side by side is what changes the plan.',
+        'In the Uilenkraal Valley in the Overberg, the maps show something no single farm can see from its own gate. More than half of the catchment drains into one dam. Fire, water and invasive trees cross every fence. A whole valley has to be cared for by all of its neighbours.',
         'Most of these portraits are still desk studies. They stay drafts until the people who live there have read them and put them right.'
       ],
+      link: ['See the tools behind it', '/threads/nature-tech/#baseline'],
+      reel: baselineReel
     },
     {
       id: 'convening', step: 3, title: 'Convening and facilitation',
@@ -40,6 +56,9 @@ export const sections: Record<string, Section[]> = {
         'A good map is an invitation. People lean over it, point, and tell you what it has missed. So the next step is to bring it into a room, with landowners and farmers, traditional leaders and local government, the people who work the land and the people who are seldom asked.',
         'On 11 August 2025 about 45 people from around Mount Mulanje met for a bioregional strategy workshop. They put a future into words: healthy forests, clean rivers, fertile soil, strong local governance, and livelihoods that can hold through a changing climate. They could gather around a simple name, Beautiful Mulanje.',
         'Before we design anything new, we ask what people are already doing together that works. After the workshop, somebody has to keep tending those relationships. That is slower work, and most of what follows depends on it.'
+      ],
+      figures: [
+        { img: facilitating, alt: 'Chris Nash standing beside a flipchart, speaking to a group in a wooden meeting room', caption: 'Facilitating in Limuru, Kenya, July 2026, where 28 people from 19 organisations met to open an agroforestry programme.' }
       ],
       link: ['How I facilitate', '/work-with-me/facilitation/']
     },
@@ -55,7 +74,7 @@ export const sections: Record<string, Section[]> = {
       id: 'co-created-strategy', step: 5, title: 'A strategy, created together',
       body: [
         'A baseline says what is so. A strategy says what the people of a place choose to do about it, so it has to be written with them.',
-        'We begin with the future they want and work back from there to the first steps. Then we look for the few moves that would shift the most.',
+        'We begin with the future they want and work back from there to the first steps. Then we look for the few moves that would shift the most. In the Uilenkraal Valley our first suggestion is one shared fire plan. It is only a suggestion, for the valley to argue with.',
         'I like a strategy that a farmer, a teacher and a mayor can each find themselves in. If it only makes sense to the person who wrote it, we go back to the room.'
       ]
     },
@@ -89,6 +108,94 @@ export const sections: Record<string, Section[]> = {
   ],
   'nature-tech': [
     {
+      id: 'tools', title: 'Six tools, from the sky to the notebook',
+      body: [
+        'These are the tools behind the work. The journey they serve, with a place and its people, is on the bioregional strategy page.',
+        'Some are in daily use and some are half built. I have tried to say which is which.'
+      ],
+      steps: [
+        ['Geo AI', 'Ask questions of a map, in plain words.', 'geo-ai'],
+        ['Watching the land', 'Satellites, drones and photos from the same spot.', 'land'],
+        ['The baseline', 'What is known about a place, in layers you can open.', 'baseline'],
+        ['The simulator', 'Try an idea on a farm before anyone moves soil.', 'simulator'],
+        ['The shared memory', 'Notes that name their source and answer questions.', 'memory'],
+        ['The dashboard', 'One picture, from the whole to a single site.', 'dashboard']
+      ]
+    },
+    {
+      id: 'geo-ai', title: 'Geo AI: asking questions of a map',
+      body: [
+        'Most of my mapping begins in QGIS, a free and open mapping program. It holds the layers of a place: terrain, rivers, soils, plants, fires, roads and the edges of the sites we work on. AI now works beside it. I can ask in plain words where the water runs from this ridge, or which burnt ground lies on rare fynbos. AI helps to write the steps, and I check the answer against what we know of the place. The steps are kept, so somebody else can run them again.',
+        'The quieter half is looking after the data. One register holds Greenpop’s sites, boundaries, plantings and monitoring points. We want every layer to carry its source, its date and how far it can be trusted.'
+      ],
+      steps: [
+        ['Working now', 'The register of sites, opened in QGIS. A weekly reading of how green a planting is, from new satellite pictures. Terrain and water maps for the baselines.'],
+        ['Half built', 'Drone maps flown on a regular plan, and radar alerts that can see through cloud.'],
+        ['Next', 'A set of places checked on foot, beginning in the Uilenkraal valley, so that we can measure how often the satellite and the AI are right.']
+      ],
+      figures: [
+        { img: waters, alt: 'The land around Mulanje coloured by the five directions in which its streams drain', caption: 'A question asked of a terrain model: which way does the water leave Mount Mulanje? Each colour is land that drains one way.', credit: 'Greenpop, from the Copernicus terrain model' }
+      ]
+    },
+    {
+      id: 'land',
+      title: 'Seeing the land change',
+      body: [
+        'Around the maps sit the things that watch: satellite pictures read every week, drone maps sharp enough to show a single shrub, field photos returned to the same spot year after year, and open records of the species people have seen.',
+        'When we looked back over 25 forest sites, satellite pictures from 2017 to 2026 showed every one of the six fires we knew of. Six is a small test. The same pictures cannot see a planted tree until it is about two metres tall, so somebody still has to walk the site.'
+      ],
+      figures: [
+        { img: valley, alt: 'The Uilenkraal Valley in three dimensions, running from mountains down to a blue bay', caption: 'A whole catchment, turned and walked through in a web browser.', credit: 'Greenpop. Contains modified Copernicus Sentinel data, September 2025. Heights drawn at twice their true size.' }
+      ]
+    },
+    {
+      id: 'baseline',
+      title: 'A baseline you can explore',
+      body: [
+        'A baseline gathers what is known about a place and puts it where people can use it. This one is for the Uilenkraal valley in the Overberg. The bar on the left opens seven dimensions, from rock and water to culture, economy and who decides.',
+        'The maps stack, so you can lay the farmed ground over the wetlands and the rivers, and see where they meet.'
+      ],
+      link: ['Where the baseline fits in the journey', '/threads/bioregional-strategy/#baseline-assessment'],
+      figures: [
+        { img: baselineScreen, alt: 'The Uilenkraal bioregional baseline on screen. The side bar is open on the seven dimensions: geological and physical, biological, cultural, social, economic, infrastructure and tech, political and governance. The main page shows a relief map of the catchment with its rivers, wetlands and farmed ground.', caption: 'The Uilenkraal baseline, December 2026.', credit: 'Greenpop', zoom: true }
+      ]
+    },
+    {
+      id: 'simulator',
+      title: 'Asking a farm “what if?”',
+      body: [
+        'Cairnbrogie is a working farm on the coast near Plettenberg Bay. For its baseline we built a small simulator, so the people planning there could try an idea on the screen before anyone moves soil.',
+        'You turn the land in your hands and choose what to lay over it: water, sun, wind and shelter, what grows there now. Then you send a storm across it, or a dry year, and watch where the water goes. It is a model, and it says so on the page. The people who walk the farm still have the better eye.'
+      ],
+      figures: [
+        { img: farmWater, alt: 'The Cairnbrogie simulator. A three-dimensional farm sits above the sea cliffs, its wet ground and streams in blue, with the path of the sun drawn over it. Controls for layers and scenarios are on the left.', caption: 'Where water gathers and runs, with the path of the sun in June.', credit: 'Greenpop', zoom: true },
+        { img: farmStorm, alt: 'The same farm in the flood scenario, with thin blue sheets of water in its valleys and a chart of the rain on the left', caption: 'A storm of 160 mm in a day. Plettenberg Bay measured about that much over four days in May 2026.', credit: 'Greenpop. A rain on terrain model, not yet calibrated in the field.', zoom: true }
+      ]
+    },
+    {
+      id: 'memory',
+      title: 'A memory a team can trust',
+      body: [
+        'At Greenpop I have been building a shared memory for the organisation. Reports, field notes and lessons become short linked notes, each with its source and a mark for how sure we are. Ask it a question and it answers from those notes, shows where it looked, and says so when the answer is not there.',
+        'AI does the reading and the linking. A person approves a fact before it is trusted. Every week the system sits a small test of its own, so we notice when it slips.'
+      ],
+      link: ['AI operating systems for impact organisations', '/work-with-me/ai-operating-systems/'],
+      figures: [
+        { img: network, alt: 'Hundreds of dots joined by fine lines on a dark green ground, gathering into clusters', caption: 'The shared memory as a picture: each dot is a note, each line a link between two.', credit: 'Greenpop' }
+      ]
+    },
+    {
+      id: 'dashboard',
+      title: 'One dashboard, from the whole to the single site',
+      body: [
+        'A number on a slide is easy to doubt and easy to repeat. In the dashboards I am building with Greenpop, a headline figure can be opened: you see what it is made of and where it came from.',
+        'The same page then takes you inward, from the organisation to a programme, a landscape, and a single site. Everyone works from one picture.'
+      ],
+      figures: [
+        { img: portfolio, alt: 'The opening view of the Greenpop Portfolio: a dark satellite landscape with the words Forests returning. Ten green zones in community hands, and five headline figures', caption: 'The opening view of the Greenpop Portfolio, in development. The figures are Greenpop’s, for all its work since 2010.', credit: 'Greenpop', zoom: true }
+      ]
+    },
+    {
       id: 'rules', title: 'The rules come before the tools',
       body: [
         'Technology can take from a place as easily as any other industry. So a few things are settled first.',
@@ -111,7 +218,8 @@ export const sections: Record<string, Section[]> = {
       ],
       diagrams: ['sides'],
       figures: [
-        { img: foodForest, alt: 'Bananas, vegetables and young trees growing together in a sunny clearing', caption: 'The food forest at Kraaibosch, July 2022.', credit: 'Chris Nash' }
+        { img: foodForest, alt: 'Bananas, vegetables and young trees growing together in a sunny clearing', caption: 'The food forest at Kraaibosch, July 2022.', credit: 'Chris Nash' },
+        { img: plantingDay, alt: 'Many people planting young trees on a mulched slope below tall gum trees', caption: 'A planting day at Kraaibosch, October 2022.', credit: 'Chris Nash' }
       ]
     },
     {

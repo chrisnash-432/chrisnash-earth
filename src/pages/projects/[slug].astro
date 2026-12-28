@@ -47,14 +47,14 @@ const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1]
         {p.moment.body.map((t) => <p set:html={link(t)} />)}
         <p class="credit">{p.moment.credit}</p>
       </div>
-      {p.moment.photos.length > 0 && <div class="moment-photos">
+      <div class="moment-photos">
         {p.moment.photos.map((f) => (
           <figure>
             <Image src={f.img} alt={f.alt} widths={[480, 960]} sizes="(max-width: 900px) 92vw, 30vw" />
             <figcaption>{f.caption}</figcaption>
           </figure>
         ))}
-      </div>}
+      </div>
     </section>
   )}
 

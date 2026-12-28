@@ -10,14 +10,20 @@ import circle from '../assets/reels/lit-circular-garden.jpg';
 import cleared from '../assets/reels/kra-cleared-2019.jpg';
 import youngTrees from '../assets/reels/kra-young-trees.jpg';
 import pond from '../assets/reels/kra-pond.jpg';
+import afterFire from '../assets/reels/uil-after-fire.jpg';
+import replanting from '../assets/reels/uil-replanting.jpg';
+import regrowth from '../assets/reels/uil-regrowth.jpg';
 import foodForest from '../assets/reels/kra-food-forest.jpg';
 import banana from '../assets/reels/kra-banana.jpg';
 import layers from '../assets/reels/nbo-layers.jpg';
 import seedTrays from '../assets/reels/lit-seed-trays.jpg';
 import nurseryFrame from '../assets/reels/lit-nursery-frame.jpg';
 import seedHand from '../assets/photos/kraaibosch-seed.jpg';
+import settlement from '../assets/photos/kraaibosch-settlement.jpg';
+import mapsTable from '../assets/photos/saca-flipchart.jpg';
 import mountainPool from '../assets/photos/mulanje-pool.jpg';
-import deck from '../assets/reels/ffl-mistbelt-view.jpg';
+import baselineScreen from '../assets/figures/baseline-screen-uilenkraal.png';
+import facilitating from '../assets/photos/saca-facilitating.jpg';
 
 export interface Topic {
   slug: string; title: string; photo: Picture; lead: string;
@@ -112,7 +118,7 @@ export const topics: Topic[] = [
   },
   {
     slug: 'forest-after-fire', title: 'Forest after fire',
-    photo: { img: cleared, alt: 'Bare mulched ground between tall gum trees at Kraaibosch, with the first beds marked out' },
+    photo: { img: afterFire, alt: 'Burnt ground and bare branches below a green hill in the Uilenkraal valley', focus: '50% 60%' },
     lead: 'Three months after the fire, Kraaibosch looked lifeless. Along the edges, the forest had already begun again.',
     opening: {
       title: 'What I walked into',
@@ -164,6 +170,10 @@ export const topics: Topic[] = [
           'In October 2025 fire came through the Uilenkraal valley, near Gansbaai, where Greenpop and its neighbours have been planting since 2011. It reached most of the outer edge of the old forest at Platbos. The wide firebreaks held. They lowered the flames, and gave the crews, mostly landowners and their teams, a way in. Fire did cross a small vehicle track, and burnt about 30 percent of that year’s planting site. An estimated 1,500 young trees were lost.',
           'The mulch that had been keeping those young trees damp burnt too. Afterwards the wattle seedlings came up thickest where the mulch had been piled. By April 2026 people were on that ground again, planting.',
           'I still count it as a good result. It could have been a lot worse if it weren’t for the proactive planning, the firebreaks and the fire management. Wind, slope and brave people had a part in it too, and no firebreak takes all the risk away. It has changed how I think about laying out a planting.'
+        ],
+        figures: [
+          { img: replanting, alt: 'Rows of small green seedlings in a mulched, fire-cleared slope', caption: 'Planting again, April 2026.' },
+          { img: regrowth, alt: 'Yellow flowers and thick new shrubs in full sun', caption: 'Regrowth, October 2026.' }
         ]
       }
     ],
@@ -335,7 +345,7 @@ export const topics: Topic[] = [
   },
   {
     slug: 'learning-centres', title: 'Learning centres and BioHubs',
-    photo: { img: foodForest, alt: 'Bananas, vegetables and young trees growing together in a sunny clearing at Kraaibosch' },
+    photo: { img: settlement, alt: 'Pachamama at Kraaibosch from the air: a few homes, gardens, a nursery and paths in a clearing, with forest all around', focus: '45% 60%' },
     lead: 'A place where the work is the classroom, and where a whole landscape can come to learn from itself.',
     opening: {
       title: 'Morning circle, half past eight',
@@ -420,7 +430,7 @@ export const topics: Topic[] = [
   },
   {
     slug: 'knowledge-commons', title: 'The knowledge commons',
-    photo: { img: pond, alt: 'A still pond with young shrubs around it and forest behind, in early light' },
+    photo: { img: mapsTable, alt: 'Chris Nash writing on a flipchart at a workshop: research and data, with lines to economic and climate', focus: '40% 40%' },
     lead: 'What a landscape knows about itself, gathered with care and looked after by the people it belongs to.',
     opening: {
       title: 'A thesis nobody read',
@@ -455,7 +465,11 @@ export const topics: Topic[] = [
         body: [
           'The baseline for the Uilenkraal valley is the nearest thing we have to a first deposit. It holds maps, readings and the story of the valley in one place. Each finding says where it came from and how sure we are of it. At the end is a list of questions a desk cannot answer, with a note of who might know.',
           'It is not yet a commons. The people of the valley still have to read it, correct it and decide what they want to do with it. That is the part I look forward to.'
-        ]
+        ],
+        figures: [
+          { img: baselineScreen, alt: 'The Uilenkraal bioregional baseline on screen, with a relief map of the catchment, its rivers, wetlands and farmed ground, and a side bar listing seven dimensions', caption: 'The Uilenkraal baseline, December 2026. Open it larger, or see its wheel of assets and risks on the nature tech page.', credit: 'Greenpop', zoom: true }
+        ],
+        link: ['Explore the wheel and the maps', '/threads/nature-tech/#baseline']
       },
       {
         id: 'keeping-it-alive', title: 'How does it stay alive?',
@@ -464,6 +478,7 @@ export const topics: Topic[] = [
           'It also needs a person. Somebody has to answer the message, fix the broken link and visit the elder who does not use a phone. That job belongs in the budget.',
           'The tools can be simple. Ours are plain text notes that link to one another, and maps. AI helps us search them and find the gaps, and it only sees what people have agreed to share with it.'
         ],
+        link: ['How I set up these systems', '/work-with-me/ai-operating-systems/']
       }
     ],
     learned: {
@@ -560,7 +575,7 @@ export const topics: Topic[] = [
   },
   {
     slug: 'theory-u', title: 'Theory U',
-    photo: { img: deck, alt: 'A wooden deck looking across forest to a mountain in evening sun, Hogsback' },
+    photo: { img: facilitating, alt: 'Chris Nash speaking beside a flip chart with two handwritten lists, in a bright wooden room', focus: '50% 30%' },
     lead: 'A way for a group to slow down, listen to what a place and its people are asking for, and then try something small together.',
     opening: {
       title: 'A quarter of an hour of silence',
