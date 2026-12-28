@@ -86,7 +86,7 @@ const net = {
 };
 function ask(r) { if (r.error) { const e = Error(r.error.message); if (r.status === 401 || r.status === 403) e.signedOut = true; if (r.error.code === '23503') e.gone = true; throw e; } return r.data; }
 // one tab at a time, so two tabs never write over each other's half written words
-const alone = () => new Promise(y => { if (!navigator.locks) return y(true); const hold = () => { y(true); return new Promise(() => {}); }, gone = () => { now()?.store.close(); location.reload(); };
+const alone = () => new Promise(y => { if (!navigator.locks) return y(true); const hold = () => { y(true); return new Promise(() => {}); }, gone = async () => { await now()?.store.close(); location.reload(); };
   navigator.locks.request('soul-atlas-' + who.id, { ifAvailable: true }, l => l ? hold() : void y(false)).catch(gone); alone.steal = () => navigator.locks.request('soul-atlas-' + who.id, { steal: true }, hold).catch(gone); });
 async function enter(keys) {
   screen('<h1>Soul Atlas</h1><p>Opening your words.</p>');
@@ -97,7 +97,7 @@ async function go(keys) {
   screen('<h1>Soul Atlas</h1><p>Opening your words.</p>');
   const uid = who.id, pages = C.pages(keys, uid); let st = {};
   await Dv.drop('waiting', uid).catch(() => {});   // what the second version left here opens only with its passphrase
-  const store = makeStore({ pages, net, disk: { get: () => Dv.get('waiting', uid + '/3'), set: v => Dv.put('waiting', uid + '/3', v) }, onChange: changed, onState: s => { st = s; badge(s); } });
+  const store = makeStore({ pages, net, disk: { get: () => Dv.get('waiting', uid + '/3'), set: v => Dv.put('waiting', uid + '/3', v), aside: v => Dv.put('waiting', uid + '/3-hurt-' + Date.now(), v) }, onChange: changed, onState: s => { st = s; badge(s); } });
   await store.start();
   if (st.trouble) { await store.close(); return screen(`<h1>No answer</h1><p>${st.trouble === 'signed-out' ? 'Your sign in has run out. Sign in again to go on.' : 'Your account could not be reached, so your words cannot be opened just now.'} Anything not yet saved is still on this device.</p><p><button class="big" data-g="again">${st.trouble === 'signed-out' ? 'Sign in' : 'Try again'}</button></p>`, { again: () => st.trouble === 'signed-out' ? sb.auth.signOut({ scope: 'local' }).finally(() => location.reload()) : go(keys) }); }
   start({ store, pages, uid }); sb.auth.onAuthStateChange(e => { if (e === 'SIGNED_OUT' && !leaving) badge({ ...st, trouble: 'signed-out' }); });
@@ -115,9 +115,9 @@ async function moveIn() {
   const yes = await new Promise(y => screen(`<h1>Bring in what you wrote?</h1><p>This browser holds ${count(W.length, 'page')} and ${count(box.I.length, 'picture')} written here without an account. They can be kept in your account.</p><p>Only do this if they are your own words. Once they are safely in your account, the copy in this browser is cleared.</p><p><button class="big" data-g="yes">Bring them in</button></p><p><button class="lk" data-g="no">Leave them where they are</button></p>`, { yes: () => y(true), no: () => y(false) }));
   if (!yes) return screen('<h1>Soul Atlas</h1><p>One moment.</p>');
   screen('<h1>Soul Atlas</h1><p>Bringing them in.</p>');
-  const r = await takeIn(box), left = await now().store.settle();
-  if (!left && !r.differ && !r.odd) { await g.wipe(); return; }
-  await new Promise(y => screen(`<h1>Nearly there</h1><p>${left ? `${count(left, 'page')} could not reach your account yet. They are kept on this device, and will be sent later.` : ''} ${r.differ ? `${count(r.differ, 'page')} already in your account said something else, and your account was left as it was.` : ''} ${r.odd ? `${count(r.odd, 'page')} could not be read.` : ''}</p><p>The copy in this browser has been left where it is, so nothing is lost.</p><p><button class="big" data-g="on">Go on</button></p>`, { on: y }));
+  const r = await takeIn(box), left = await now().store.settle(), kept = now().store.safe();
+  if (!left && kept && !r.differ && !r.odd) { await g.wipe(); return; }
+  await new Promise(y => screen(`<h1>Nearly there</h1><p>${left ? `${count(left, 'page')} could not reach your account yet. They are kept on this device, and will be sent later.` : ''} ${r.differ ? `${count(r.differ, 'page')} already in your account said something else, and your account was left as it was.` : ''} ${r.odd ? `${count(r.odd, 'page')} could not be read.` : ''} ${kept ? '' : 'This device could not keep your settings and half written answers. It may be full.'}</p><p>The copy in this browser has been left where it is, so nothing is lost.</p><p><button class="big" data-g="on">Go on</button></p>`, { on: y }));
 }
 // pages already in the account are never written over
 async function takeIn(box) {
@@ -134,7 +134,7 @@ async function takeIn(box) {
 // says so only when something has not reached the account
 let bt = 0, bs = ''; const B = Object.assign(document.createElement('div'), { id: 'badge', popover: 'manual' }); B.setAttribute('role', 'status'); document.body.append(B);
 function badge(s) {
-  const t = s.diskBad ? 'This device could not keep your latest words. Do not close the page yet.' : s.trouble === 'signed-out' ? 'Your sign in has run out. Your words are kept here. Open the page again to sign in.' : s.trouble === 'gone' ? 'This account was deleted on another device. What you see here is no longer saved. You can still download it in Settings.' : s.trouble === 'long' ? 'One page is too long to save to your account. It is kept on this device only.' : s.bad ? 'One saved page could not be opened. It may be damaged. Nothing was written over it.' : s.old ? 'One page in your account is older than the one this device last saw. Nothing was written over it.' : s.trouble ? 'No connection. Your words are kept on this device, and will be saved when you are back.' : '';
+  const t = s.diskBad ? 'This device could not keep your latest words. Do not close the page yet.' : s.hurt ? 'Changes that were waiting on this device could not be opened. They are set aside, and nothing was written over them.' : s.trouble === 'signed-out' ? 'Your sign in has run out. Your words are kept here. Open the page again to sign in.' : s.trouble === 'gone' ? 'This account was deleted on another device. What you see here is no longer saved. You can still download it in Settings.' : s.trouble === 'long' ? 'One page is too long to save to your account. It is kept on this device only.' : s.bad ? 'One saved page could not be opened. It may be damaged. Nothing was written over it.' : s.old ? 'One page in your account is older than the one this device last saw. Nothing was written over it.' : s.trouble ? 'No connection. Your words are kept on this device, and will be saved when you are back.' : '';
   if (t === bs) return; bs = t; clearTimeout(bt); if (!t) { if (B.matches(':popover-open')) B.hidePopover(); B.textContent = ''; return; }
   bt = setTimeout(() => { if (B.matches(':popover-open')) B.hidePopover(); B.showPopover(); B.textContent = t; }, now() ? 900 : 0);
 }

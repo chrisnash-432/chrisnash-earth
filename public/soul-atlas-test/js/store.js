@@ -5,16 +5,16 @@ const J = v => v === undefined ? undefined : JSON.stringify(v), copy = v => v ==
 export const MOST = 1400000;   // the longest locked page the server takes, in letters
 
 // net:  list() -> [{id, rev}], read(ids) -> [{id, rev, body}], save(id, rev, body) -> {ok, rev, body}
-// disk: get() -> text or undefined, set(text), both already for this one person
+// disk: get() -> text or undefined, set(text), aside(text) for a piece that cannot be opened, all already for this one person
 export function makeStore({ pages, net, disk, onChange = () => {}, onState = () => {} }) {
   const P = new Map();          // name -> {id, rev, v, base}. rev and base: as the server last had it
   const names = new Map();      // id -> name
-  let plain = {}, seen = {}, bad = new Set, old = new Set, busy = null, again = false, trouble = '', wait = 0, timer = 0, writing = null, dirtyDisk = false, shut = false, diskBad = false;
+  let plain = {}, seen = {}, bad = new Set, old = new Set, busy = null, again = false, trouble = '', wait = 0, timer = 0, writing = null, dirtyDisk = false, shut = false, diskBad = false, hurt = false, sealed = false;
   const waits = p => J(p.v) !== J(p.base), waiting = () => [...P.values()].filter(waits).length;
-  const state = () => onState({ waiting: waiting(), busy: !!busy, trouble, bad: bad.size, old: old.size, diskBad });
+  const state = () => onState({ waiting: waiting(), busy: !!busy, trouble, bad: bad.size, old: old.size, diskBad, hurt });
 
   /* what stays on this device: settings, half written words, and changes not yet in the account. Always as one locked piece */
-  function persist() { dirtyDisk = true; return writing ??= (async () => { try { while (dirtyDisk && !shut) { dirtyDisk = false; const out = {}; for (const [n, p] of P) if (waits(p)) out[n] = { v: p.v, base: p.base, rev: p.rev };
+  function persist() { if (shut && !writing) return Promise.resolve(); dirtyDisk = true; return writing ??= (async () => { try { if (sealed) throw 0; while (dirtyDisk) { dirtyDisk = false; const out = {}; for (const [n, p] of P) if (waits(p)) out[n] = { v: p.v, base: p.base, rev: p.rev };
     await disk.set(await pages.keep('waiting', { plain, seen, out })); } diskBad = false; } catch { diskBad = true; state(); } finally { writing = null; } })(); }
 
   const at = async name => { let p = P.get(name); if (p?.id) return p; const id = await pages.idOf(name); p = P.get(name); if (!p) P.set(name, p = { rev: 0, v: undefined, base: undefined }); p.id = id; names.set(id, name); return p; };
@@ -29,7 +29,7 @@ export function makeStore({ pages, net, disk, onChange = () => {}, onState = () 
     return true;
   }
   async function pull() {
-    const L = await net.list(), need = L.filter(r => { const n = names.get(r.id), p = n && P.get(n); if (r.rev < (seen[r.id] || 0)) old.add(r.id); return !old.has(r.id) && !bad.has(r.id) && r.rev > (p?.rev || 0); }).map(r => r.id);
+    const L = await net.list(), need = L.filter(r => { const n = names.get(r.id), p = n && P.get(n); if (r.rev < (seen[r.id] || 0)) old.add(r.id); else old.delete(r.id); return !old.has(r.id) && !bad.has(r.id) && r.rev > (p?.rev || 0); }).map(r => r.id);
     for (let i = 0; i < need.length; i += 60) for (const r of await net.read(need.slice(i, i + 60))) await take(r);
     return L.length;
   }
@@ -56,7 +56,7 @@ export function makeStore({ pages, net, disk, onChange = () => {}, onState = () 
   return {
     // open: first what waited on this device, then the account
     async start() {
-      const t = await disk.get(); if (t) { let o = null; try { o = await pages.kept('waiting', t); } catch { diskBad = true; }
+      const t = await disk.get(); if (t) { let o = null; try { o = await pages.kept('waiting', t); } catch { hurt = true; try { await disk.aside?.(t); } catch { sealed = diskBad = true; } }     // set aside before anything is written over it. If even that fails, nothing more is written here
         if (o) { plain = o.plain || {}; seen = o.seen || {}; for (const n in o.out) { const p = await at(n); Object.assign(p, { v: o.out[n].v, base: o.out[n].base, rev: o.out[n].rev }); } } }
       await sync();
     },
@@ -65,8 +65,8 @@ export function makeStore({ pages, net, disk, onChange = () => {}, onState = () 
     set(name, v) { const p = P.get(name); if (p) p.v = copy(v); else P.set(name, { rev: 0, v: copy(v), base: undefined }); persist(); state(); later(); onChange(name); },
     all: () => Object.fromEntries([...P].filter(([, p]) => p.v !== undefined).map(([n, p]) => [n, copy(p.v)])),
     sync, waiting, persist,
-    settle: async () => { await sync(); await writing; return waiting(); },
-    close() { shut = true; clearTimeout(timer); clearTimeout(soon); return writing; },
+    settle: async () => { await sync(); await writing; return waiting(); }, safe: () => !diskBad,   // safe: the last words, settings and half written answers are on this device
+    close() { shut = true; clearTimeout(timer); clearTimeout(soon); return writing; },   // what is being written is finished first
     // stands in for the browser's own plain storage
     shelf: { getItem: k => Object.hasOwn(plain, k) ? plain[k] : null, setItem(k, v) { v = String(v); if (plain[k] !== v) { plain[k] = v; persist(); } }, removeItem(k) { if (Object.hasOwn(plain, k)) { delete plain[k]; persist(); } } }
   };
