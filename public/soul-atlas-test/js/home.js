@@ -13,6 +13,7 @@ import * as Bk from './book.js';
 import {AREA} from './map.js';
 import * as Sg from './signs.js';
 import * as Dv from './days.js';
+import * as Td from './today.js';
 const loose=i=>i.h==null,few=L=>L.filter(loose).length<3;
 const {esc}=Rd,DAY=864e5,$=i=>document.getElementById(i),D=(t,o)=>new Date(t).toLocaleDateString('en-GB',o),noon=s=>+new Date(s+'T12:00'),day=n=>{const d=new Date;return iso(+new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12))};
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},col=a=>AREA[a]?.[1]||'#7d8a8c';
@@ -20,7 +21,7 @@ const get=k=>{const d=Pr.all().find(([i])=>i==='plan-'+k)?.[1];return Array.isAr
 // the last day in the past week that still has something open on it
 const left=()=>{for(let n=1;n<8;n++){const k=day(-n),L=get(k);if(L.length)return{k,L:L.filter(i=>!i.done&&!i.moved&&loose(i))}}return{L:[]}};
 const card=(k,t,x,go)=>`<section class="cd ${k}"><header><h3>${t}</h3>${go||''}</header>${x}</section>`,see=(k,t)=>`<button class="lk" data-k="${k}">${t}</button>`;
-function todayCard(){const k=day(0),b=Dy.build(k),s=Math.floor((((K.lon('Moon',b.n)%360)+360)%360)/30);return card('c1','Today’s sky',`<div class="tds"><canvas id="hmoon" width="220" height="220" data-a="${K.phase(b.n)}" aria-hidden="true"></canvas><div><b>${esc(b.title)}</b><p>${esc(Vo.sky(b,[s,K.SIGNS[s]]))}</p></div></div>${Ag.door()}`,see('td','Open today'))}
+function todayCard(){const t=Date.now(),L=Td.top(t),own=Rd.get().own;return card('c1',own?'Today in your chart':'Today’s sky',`<div class="tdh">${Td.wheel(t,L,-1,1)}<div>${L.length?`<b>${esc(L[0].n)}</b>`:'<b>A quiet sky</b>'}</div></div>${Ag.door()}`,see('td','Open today'))}
 function three(){const k=day(0),A=get(k),L=A.filter(loose),V=Cm.values(),O=left(),has=t=>L.some(i=>i.t===t),sug=Pn.now().filter(a=>!(a.years>1)||String(Pr.val(a.id,'first')||'').trim()).sort((a,b)=>Cm.rank(a.area)-Cm.rank(b.area)).map(a=>({t:String(Pr.val(a.id,'first')||a.title).trim(),id:a.id})).filter(q=>q.t&&!has(q.t)).slice(0,3),ask=V.length?`Which of them is for ${V[Math.floor(noon(k)/DAY)%V.length].toLowerCase()}?`:'';
   return card('c2','Three things for today',`${L.length?`<ul class="tk">${L.map(i=>[i,A.indexOf(i)]).map(([i,n])=>`<li class="${i.done?'dn':''}"><button data-hm="done|${n}" role="checkbox" aria-checked="${!!i.done}" aria-label="${esc(i.t)}"><i style="--c:${col(i.area)}"></i><span>${esc(i.t)}</span></button><button data-hm="drop|${n}" aria-label="Take out ${esc(i.t)}">×</button></li>`).join('')}</ul>${ask?`<p class="note">${esc(ask)}</p>`:''}`:`<p>${V.length?`What would honour ${esc(V[0].toLowerCase())} today?`:'What would make this a good day?'}</p>`}
   ${L.length<3?`<form id="hmf"><input id="hmt" maxlength="120" aria-label="Add a thing for today" placeholder="${L.length?'One more':'Write one here'}"><button type="submit">Add</button></form>${sug.length?`<div class="sg"><small>From what you are growing</small>${sug.map(q=>`<button data-hm="take|${esc(q.id)}">+ ${esc(q.t)}</button>`).join('')}</div>`:''}${O.L.length?`<div class="sg"><small>Left from ${D(noon(O.k),{weekday:'long'})}</small>${O.L.slice(0,3-L.length).map(q=>`<button data-hm="bring|${O.k}|${esc(q.t)}">+ ${esc(q.t)}</button>`).join('')}</div>`:''}`:''}`)}

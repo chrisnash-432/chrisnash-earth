@@ -324,11 +324,9 @@ async function start(){
   S=await makeStage($('sky'),'',data,{theme,birth:born.ms,la:HERE.la,lo:HERE.lo,skyline:PLAIN},f=>$('bar').style.width=f*100+'%');S.data=data;S.showLines=true;S.aspects=chartAsp();
   S.gcd=S.st.ecl(266.405,-28.936);S.god=heading(S.st.ecl);S.signs0=[['Centre of the galaxy',S.gcd],['We are heading this way',S.god],['Large Magellanic Cloud',S.st.ecl(80.89,-69.76),'a galaxy, 163,000 light-years'],['Small Magellanic Cloud',S.st.ecl(13.19,-72.83),'a galaxy, 203,000 light-years'],['Andromeda',S.st.ecl(10.68,41.27),'a galaxy, 2.5 million light-years']];
   C.ms=K.nextDark(Date.now(),HERE.la,HERE.lo);C.show=C.ms;S.zod=S.st.centres(ZOD.map(z=>z[0]));aim();apply();size();addEventListener('resize',size);document.fonts?.ready.then(()=>{S.drawBand();pool.forEach(s=>s._w=0)});
-  const first=opensOn()==='home'&&!window.TEST;let held=false;try{held=!window.TEST&&Date.now()-JSON.parse(kept_.getItem(KEEP)||'{"at":0}').at<36e5}catch{}p=goal=0;if(!window.TEST)step(.016);say(1);$('veil').classList.add('off');setTimeout(()=>$('veil').remove(),1500);store();const kept=!window.TEST&&resume();if(first&&!kept)open('home');if(!window.TEST){requestAnimationFrame(frame);if(!first&&!held&&!kept)firstToday()}}
+  const first=opensOn()==='home'&&!window.TEST;p=goal=0;if(!window.TEST)step(.016);say(1);$('veil').classList.add('off');setTimeout(()=>$('veil').remove(),1500);store();const kept=!window.TEST&&resume();if(first&&!kept)open('home');if(!window.TEST)requestAnimationFrame(frame)}
 // where Soul Atlas opens: tonight's sky, unless Homebase is chosen. Chosen in Settings and kept on this device
 function opensOn(){try{return kept_.getItem(KEY+'-opens')||'sky'}catch{return'sky'}}
-// the first visit of each day opens on tonight's sky, then brings up the page for the day
-function firstToday(){const k=Dy.todayKey();let seen='';try{seen=kept_.getItem(KEY+'-day')}catch{}if(!me.own||seen===k)return;setTimeout(()=>{if(document.querySelector('dialog[open]')||mo||fly||p!==0)return;try{kept_.setItem(KEY+'-day',k)}catch{}Dy.openDay()},2600)}
 // face the brightest thing that is up
 function aim(){let b=null;for(const [n,w] of[['Moon',9],['Venus',6],['Jupiter',5],['Saturn',3],['Mars',3]]){const h=K.horizon(n,C.ms,HERE.la,HERE.lo);if(h.alt>3&&h.alt<34&&(!b||w>b.w))b={...h,w}}S.az=b?b.az:180;S.alt=ALT0();const q=star1();if(q){const w=innerWidth>=900;S.az=w?mod(q.az-14,360):q.az;S.alt=clamp(q.alt-(w?6:14),10,70)}}
 const ALT0=()=>innerWidth<900?23:22;

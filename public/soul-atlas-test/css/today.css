@@ -1,0 +1,16 @@
+/* Today: the sky of the day around the birth chart, and a small sidebar */
+#dwheel svg{display:block;width:100%;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","Apple Symbols",sans-serif}
+#dwheel{width:min(100vw - 24px,560px);margin:4px auto 0}#dwheel .note{text-align:center;margin:8px auto 0;max-width:46ch;font-size:14px}#dwheel .pb{cursor:pointer}#dwheel .pb:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#dseal{display:none}#day.sit #dseal{display:block}#day.sit #dwheel{display:none}
+#dtext .tds1:first-of-type,#dtext .tds2{padding:0;margin:0}#dtext .tds1::before,#dtext .tds1::after,#dtext .tds2::before,#dtext .tds2::after{display:none}
+#dtext .tds1 h1{font-size:var(--t2,34px);line-height:1.08;text-align:left;margin:14px 0 12px}
+#dtext .tdl{margin:0}#dtext .tdl li{padding:0 0 0 14px;margin:0 0 6px;border-left:3px solid var(--c)}#dtext .tdl button[data-tc]{display:block;width:100%;text-align:left;min-height:44px;font-size:17px;line-height:1.3;color:var(--dim)}#dtext .tdl button[aria-expanded=true]{color:var(--ink);font-weight:600}
+#dtext .tdl p{margin:0 0 6px;font-size:16px;line-height:1.45}#dtext .tdl .tdw{color:var(--dim)}#dtext .tdl i{font-style:normal;color:var(--c)}#dtext .tdl .lk{min-height:44px;font-size:15px;font-weight:600}
+#dtext .tds1 .big{margin-top:14px}
+#dtext .tds2{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}#dtext .tds2 h2{font:600 16px/1.3 var(--sans);margin:0}
+#dtext .gln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}#dtext .gln button{display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 2px;min-height:88px;border-radius:4px;text-align:center}
+#dtext .ddo{margin-top:22px;border-top:1px solid var(--line)}#dtext .ddo>details{border-bottom:1px solid var(--line)}#dtext .ddo summary{min-height:50px}#dtext .ddo #dmore{margin:0;border-top:0}
+#dtext .ddo .q,#dtext .ddo .turn,#dtext .ddo .read,#dtext .ddo .hand{padding:4px 0 24px}#dtext .ddo :is(.q,.turn,.read,.hand,.grow)::before{display:none}#dtext .ddo .q .ask{text-align:left;font-size:26px;margin:0 0 14px}#dtext .ddo .turn{text-align:left}#dtext .ddo .turn b{font-size:44px}#dtext .ddo .read p{font-size:20px}#dtext .ddo .grow{text-align:left;padding:0 0 18px}
+#lib .gln button{flex:1 1 30%}
+.tdh{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center}.tdh svg{width:128px;height:128px;display:block;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","Apple Symbols",sans-serif}.tdh b{display:block;font:400 var(--t4)/1.15 var(--disp)}#ltext .tdh p{margin:6px 0 0;color:var(--dim);font-size:16px}
+@media(min-width:900px){#dscroll{grid-template-columns:minmax(0,1fr) minmax(0,min(420px,36vw));gap:0 4vw;padding:0 5vw}#dwheel{grid-column:1;grid-row:1/3;position:sticky;top:0;align-self:start;width:min(100%,calc(100vh - 128px))}#dtext{padding:4px 0 60px;width:100%}#dtext .tds1 h1{margin-top:6px}}
