@@ -45,3 +45,6 @@
 .dv-key .sky{background:var(--trad);border-color:var(--trad);border-radius:3px}
 #lib>header #lback:not([hidden])~#lacct{margin-left:16px}
 #ltext:has(>.wall)>*{max-width:1100px}#ltext:has(>.wall) #cmb>*{max-width:560px}
+
+/* a calendar brought in */
+#ltext .ci-d{margin-top:14px}.ci-l{list-style:none;margin:10px 0 0;padding:0;max-height:420px;overflow:auto;border-block:1px solid var(--line)}.ci-l li+li{border-top:1px solid var(--line)}.ci-l label{padding:8px 4px;margin:0}.ci-l small{display:block;color:var(--dim);font-size:14px}.ci-l span{min-width:0;overflow-wrap:anywhere}#lib .lst.ci-o li:has(button){padding:12px 0}#lib .lst.ci-o li:has(button)>button{display:inline-flex;padding:0;min-height:44px;width:auto}#ltext .dv-now [data-ci=drop]{margin-left:10px}.ci-f{display:block;margin-top:18px;font-weight:600}.ci-f input{display:block;width:100%;margin-top:8px;padding:14px;border:1px dashed var(--edge);border-radius:6px;background:var(--well);color:var(--ink)}#ltext .ci-m{color:var(--hot);font-weight:600}
