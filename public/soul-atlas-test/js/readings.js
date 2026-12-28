@@ -80,7 +80,7 @@ const BA=[
 ['Retrograde','A few times a year a planet seems to go backwards. It does not. We overtake it on the inside, or it overtakes us, as a slower car seems to slide back past your window.',['Mercury does it three or four times a year, for about three weeks.','The planets from Jupiter outward do it every year, for four to six months.'],'The tradition reads it as a time to go back over something. Watch it happen in the Spiral scene.'],
 ['Is it true?','The positions here are astronomy, and you can check them. The meanings are a tradition more than two thousand years old.',['Controlled tests have not shown that a chart reveals character or predicts events.','A line that fits you may fit most people. Try reading one for a sign that is not yours.'],'So use it as a mirror, not as a map. A good reading leaves you with a better question.']];
 const NO=['the self','feeling','thought','love','drive','growth','limit','freedom','longing','power'],VB=[0,60,90,120,180].map(a=>Vo.verb(a)),and=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l.at(-1):l.join('');
-const MUSE=()=>$('bu').checked;
+const MUSE=()=>$('bu').checked,timed=()=>$('bt').value!=='',near=()=>!!PLACES[$('bp').value]||$('la').value!=='';
 const TX=(k,t)=>`<button class="lk" data-k="${k}">${t}</button>`,two=(g,h)=>`<div class="two"><p><small>At its best</small>${g}</p><p><small>When strained</small>${h}</p></div>`;
 const signOf=l=>Math.floor(mod(l,360)/30),houseOf=l=>asc===null?null:mod(signOf(l)-signOf(asc),12);
 const orbOf=(i,j)=>i<2||j<2?8:6;
@@ -88,7 +88,7 @@ function natalAsp(){const o=[];for(let i=0;i<10;i++)for(let j=i+1;j<10;j++){if(M
 function movingNow(){const o=[],t=Date.now();for(let i=5;i<10;i++){const l=lon(SKY[i].name,t);natal.forEach((q,j)=>{if(MUSE()&&j===1)return;for(let k=0;k<5;k++){if(k===1)continue;const e=Math.abs(Math.abs(wrap(l-q))-AN[k][0]);if(e<=3)o.push({i,j,k,e})}})}return o.sort((a,b)=>a.e-b.e)}
 const ord=n=>['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'][n],up1=s=>s[0].toUpperCase()+s.slice(1);
 function line(i){const s=signOf(natal[i]),h=houseOf(natal[i]);return`${up1(PL[SKY[i].name].a)}, lived ${SI[s][6]}${h===null?'':`. The ${ord(h)} house brings in ${HO[h][3]}`}.`}
-function edge(i){if(!MUSE())return'';const a=lon(SKY[i].name,birthMs-432e5),b=lon(SKY[i].name,birthMs+432e5);return signOf(a)!==signOf(b)?` This could also be ${S[signOf(natal[i])===signOf(a)?signOf(b):signOf(a)]}, as it changed sign near that time.`:''}
+function edge(i){if(!MUSE())return'';const w=((near()?0:14)+(near()&&timed()||!timed()?12:0))*36e5,a=lon(SKY[i].name,birthMs-w),b=lon(SKY[i].name,birthMs+w);return signOf(a)!==signOf(b)?` This could also be ${S[signOf(natal[i])===signOf(a)?signOf(b):signOf(a)]}, as it changed sign near that time.`:''}
 const aspRow=(x,now)=>{const a=SKY[x.i],b=SKY[x.j];return`<li><b>${TX('p:'+a.name,a.name)} ${TX('a:'+x.k,VB[x.k])} ${now?'your birth ':''}${TX('p:'+b.name,b.name)}</b><small>${up1(Vo.term(AN[x.k][0]))}. ${x.e<1?'Almost exact':Math.round(x.e)+'° from exact'}</small><span>${up1(NO[x.i])} ${AN[x.k][5]} ${NO[x.j]}.</span><i>${AN[x.k][6]}</i></li>`};
 // every room is a key here. A key given twice is reported at start, instead of the later one silently taking the room
 const V=new Proxy({
@@ -97,7 +97,7 @@ me(){if(!own)return`<h2>My chart</h2><p>Add your birth date, time and place, and
   const row=i=>`<li><span class="sym" style="color:${SKY[i].col}">${SKY[i].g}</span><div><b>${TX('p:'+SKY[i].name,SKY[i].name)} in ${TX('s:'+signOf(natal[i]),S[signOf(natal[i])])}${houseOf(natal[i])===null?'':', '+TX('h:'+houseOf(natal[i]),ord(houseOf(natal[i]))+' house')}</b><span>${line(i)}${i===1&&MUSE()?' Without a sure time the Moon could be up to 8 degrees either way.':''}${edge(i)}</span></div></li>`;
   const fc={SKY,natal,asc,ms:birthMs,guess:MUSE()};if(Fr.at!=='tropical')return`<h2>My chart</h2>${Fr.top(fc)}${Fr.places(fc)}`;
   const start=`<h3>Start here</h3><ul class="rd">${big.map(row).join('')}${asc===null?'':`<li><span class="sym">↑</span><div><b>${TX('h:0','Rising')} in ${TX('s:'+signOf(asc),S[signOf(asc)])}</b><span>How one meets the world, ${SI[signOf(asc)][6]}.</span></div></li>`}</ul><button class="big" data-k="rd">Read it in depth</button>`;
-  return`<h2>My chart</h2>${Fr.top(fc,start)}<p class="note">A reading put together from the tradition. Tap any name for its story. ${MUSE()?'Your birth time is marked as a guess, so the rising sign, the houses and the Moon\'s angles are left out.':''}</p>
+  return`<h2>My chart</h2>${Fr.top(fc,start)}<p class="note">A reading put together from the tradition. Tap any name for its story. ${MUSE()?'The birth time is not sure, so the rising sign, the houses and the Moon\'s angles are left out.':''}</p>
   ${Fr.elements(fc,edge(1))}
   <h3>The other planets</h3><ul class="rd">${[2,3,4,5,6].map(row).join('')}</ul><p class="note">The next three move slowly, so everyone born within a few years shares their signs.</p><ul class="rd">${[7,8,9].map(row).join('')}</ul>
   <h3>Planets in talk</h3><p class="note">Your closest angles, tightest first.</p><ul class="as">${A.map(x=>aspRow(x)).join('')||'<li>No close angles.</li>'}</ul>
@@ -423,9 +423,10 @@ const nm=i=>SKY[i].name,LP=i=>TX('p:'+nm(i),nm(i)),LS=s=>TX('s:'+s,S[s]),LH=h=>T
 const cond=(i,s)=>i>6?'':RU[s]===i?'own':EX[i]===s?'high':RU[(s+6)%12]===i?'away':EX[i]===(s+6)%12?'low':'';
 const CW={own:['at home','In its own sign. The tradition reads this as a planet that acts freely and on its own terms.'],high:['honoured','In the sign of its exaltation. The tradition reads this as a guest of honour: well received, and lifted up.'],away:['far from home','Opposite its own sign. The tradition reads this as working on foreign ground, with less support and more invention.'],low:['humbled','Opposite its exaltation. The tradition reads this as having to earn its place. Many modern readers see hard-won skill here.']};
 let zt=null,focus='',lastK='',WV='',wst='',wq='',useLife=false,ctl=null;
-const place=()=>{const c=PLACES[$('bp').value];return c?[c[1],c[2]]:$('la').value!==''&&$('lo').value!==''?[+$('la').value,+$('lo').value]:null};
+const place=()=>{if(!timed())return null;const c=PLACES[$('bp').value];return c?[c[1],c[2]]:$('la').value!==''&&$('lo').value!==''?[+$('la').value,+$('lo').value]:null};
 const mid=()=>{const [h,m]=($('bt').value||'12:00').split(':');return birthMs-(h*60+ +m)*6e4},hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 let rk='',RR=[];
+const missing=()=>`Left out, as ${timed()?'no birthplace was given':near()?'the birth time is not known':'the birth time and place are not known'}: the rising sign, the houses${near()?'':', the angles to the Moon'}, and all that rests on them. <button class="lk" data-k="birth">Add them</button> if you find out.`;
 function rises(){const p=place();if(!p)return[];const k=mid()+'|'+p;if(k===rk)return RR;rk=k;RR=[];for(let m=0;m<1440;m+=2){const s=signOf(angles(mid()+m*6e4,...p)[0]),l=RR.at(-1);if(l&&l.s===s)l.b=m;else RR.push({s,a:m,b:m})}return RR}
 function chart(ms,A){const N=SKY.map(p=>lon(p.name,ms)),g=N.map(signOf),H=N.map(l=>A===null?null:mod(signOf(l)-signOf(A),12)),day=A===null?null:mod(N[0]-A,360)>180;
   const R=SKY.map((p,i)=>i>1&&wrap(lon(p.name,ms+432e5)-lon(p.name,ms-432e5))<0),D=g.map((s,i)=>cond(i,s)),asp=[];
@@ -434,7 +435,7 @@ function chart(ms,A){const N=SKY.map(p=>lon(p.name,ms)),g=N.map(signOf),H=N.map(
 const chain=(c,i)=>{const o=[i];for(;;){const n=RU[c.g[o.at(-1)]];if(o.includes(n))return{path:o,end:n};o.push(n)}};
 function facts(){const p=place(),ms=zt===null?birthMs:mid()+zt*6e4,A=p?angles(ms,...p)[0]:null,c=chart(ms,A);c.p=p;
   // with a guessed time, keep a Moon angle only if it holds for at least half of the day
-  if(MUSE()){const w=[...Array(25)].map((_,i)=>lon('Moon',mid()+i*36e5));c.asp=c.asp.filter(x=>{if(x.i!==1&&x.j!==1)return 1;const o=x.i===1?x.j:x.i,n=w.filter((m,i)=>Math.abs(Math.abs(wrap(m-lon(nm(o),mid()+i*36e5)))-AN[x.k][0])<=(x.k===1?4:orbOf(1,o))).length;x.day=Math.round(n/2.5)*10;return n>=13})}
+  if(MUSE()){const w=[...Array(25)].map((_,i)=>lon('Moon',mid()+i*36e5));c.asp=c.asp.filter(x=>{if(x.i!==1&&x.j!==1)return 1;if(!near())return 0;const o=x.i===1?x.j:x.i,n=w.filter((m,i)=>Math.abs(Math.abs(wrap(m-lon(nm(o),mid()+i*36e5)))-AN[x.k][0])<=(x.k===1?4:orbOf(1,o))).length;x.day=Math.round(n/2.5)*10;return n>=13})}
   c.ruler=A===null?null:RU[signOf(A)];c.light=c.day===null?null:c.day?0:1;c.help=c.day===null?null:c.day?5:3;c.test=c.day===null?null:c.day?4:6;
   const ch=[...Array(7)].map((_,i)=>chain(c,i));c.final=[...new Set(ch.map(x=>x.end))].filter(e=>RU[c.g[e]]===e);c.swap=[];for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)if(RU[c.g[i]]===j&&RU[c.g[j]]===i)c.swap.push([i,j]);
   c.el=[0,0,0,0];c.mo=[0,0,0];for(let i=0;i<7;i++){c.el[c.g[i]%4]++;c.mo[c.g[i]%3]++}
@@ -449,7 +450,7 @@ const hold=(c,i)=>c.H[i]===null?'':` ${PV[i]} ${HO[c.H[i]][3]}.`;
 function planet(c,i){const s=c.g[i],D=c.D[i],r=RU[s],A=c.asp.filter(x=>x.i===i||x.j===i)[0],o=A&&(A.i===i?A.j:A.i);
   return`<li><span class="sym" style="color:${SKY[i].col}">${SKY[i].g}</span><div><b>${LP(i)} in ${LS(s)}${c.H[i]===null?'':', '+LH(c.H[i])}</b><span>${PS[i][s]}${hold(c,i)}</span>${D?`<span><em>${up1(CW[D][0])}.</em> ${CW[D][1]}</span>`:''}${c.R[i]?`<span><em>Retrograde at birth.</em> The tradition reads this as a planet that turns inward or goes back over its ground.</span>`:''}<span>${r===i?'It answers to no other planet.':`It answers to ${pl(r)}, ruler of ${S[s]}, so ${PL[nm(r)].a} may shape how it works.`}${A?` Its closest link: it ${VB[A.k]} ${pl(o)}.`:''}</span>${edge(i)?`<span>${edge(i)}</span>`:''}</div></li>`}
 function short(c){const o=[],a=c.top[0],b=c.top[1],h=c.key.find(x=>x.k===2||x.k===4),e=c.key.find(x=>x.k===3||x.k===1),mx=Math.max(...c.el),m=c.el.indexOf(mx);
-  o.push(`The Sun is in ${S[c.g[0]]} and the Moon in ${S[c.g[1]]}${c.A===null?'':`, with ${S[signOf(c.A)]} rising`}. ${PS[0][c.g[0]].split('. ')[0].replace(/\.$/,'')}. ${PS[1][c.g[1]].split('. ')[0].replace(/\.$/,'')}.`);
+  o.push(`The Sun is in ${S[c.g[0]]} and the Moon in ${S[c.g[1]]}${c.A===null?'':`, with ${S[signOf(c.A)]} rising`}. ${PS[0][c.g[0]].split('. ')[0].replace(/\.$/,'')}. ${PS[1][c.g[1]].split('. ')[0].replace(/\.$/,'')}.${[0,1].map(i=>edge(i)&&`${edge(i).replace(' This could also be',` The ${nm(i)} could also be in`)}`).join('')}`);
   o.push(`Counted by strength in the tradition, ${pl(a)} and ${pl(b)} carry most in this chart: ${PL[nm(a)].a}, and ${PL[nm(b)].a}.`);
   if(c.ruler!==null)o.push(`The planet that steers it is ${pl(c.ruler)}, in the ${ord(c.H[c.ruler])} house, so attention may keep going to ${HO[c.H[c.ruler]][3]}.`);
   if(h)o.push(`The main friction is between ${pl(h.i)} and ${pl(h.j)}. ${PR[h.i+'-'+h.j][0]}`);if(e)o.push(`The easiest flow is between ${pl(e.i)} and ${pl(e.j)}. ${PR[e.i+'-'+e.j][0]}`);
@@ -482,7 +483,7 @@ V.rd=()=>{if(!own)return`<h2>Deep reading</h2><p>Add your birth date, time and p
   const c=facts(),Rz=rises(),g=MUSE();
   const at=$('bt').value.split(':').reduce((a,b)=>a*60+ +b,0),K=c.A===null?-1:signOf(c.A);
   setTimeout(()=>{const e=$('wvt');if(e&&WV)render(e,WV)});
-  return`<h2>Deep reading</h2><p class="note">Born ${new Date($('bd').value+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}${c.A===null?'. Without a place, the rising sign and houses are left out.':`, read for ${tm()}.`}</p>
+  return`<h2>Deep reading</h2><p class="note">Born ${new Date($('bd').value+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}${c.A===null?`. ${missing()}`:`, read for ${tm()}.`}</p>
   ${g&&c.A!==null?`<div class="tz nc"><p><b>Your time is a guess.</b> Signs and most angles hold all day. The rising sign, houses and leading light depend on the time. Try another and see which rings true. That is a feeling, not proof.</p><label>Read it as<select id="rzs">${Rz.map((r,i)=>`<option value="${r.a<=at&&at<=r.b+1?'':Math.round((r.a+r.b)/2/2)*2}" ${(zt??at)>=r.a&&(zt??at)<=r.b+1?'selected':''}>${S[r.s]} rising, ${hm(r.a)} to ${hm(Math.min(1439,r.b+2))}</option>`).join('')}</select></label></div>`:''}
   <div id="rdt">${page(c)}</div><div class="wb nc"><button id="rdc">Copy the reading</button></div>
   <details class="nc"><summary>How this is put together</summary><p>It follows the order used by traditional readers: rising sign, day or night, the ruler of the rising sign, Sun and Moon, helper and teacher, then close angles and patterns.</p><p>Signs ruled, exaltations, and day and night planets follow Ptolemy, second century. The birth Moon phase follows Dane Rudhyar, twentieth century. The two sides of each pair draw on planet themes from the Archai school around Richard Tarnas. The wording is this app's own, and so is the weighing of which planets carry most.</p></details>

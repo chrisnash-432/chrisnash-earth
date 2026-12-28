@@ -23,7 +23,7 @@ export function horizon(name,ms,la,lo){const t=T(ms),o=new A.Observer(la,lo,0),q
 // the local frame as ecliptic vectors: up, north, east
 export function frame(ms,la,lo){const th=sidereal(ms,lo)*R,e=tilt(ms)*R,cl=Math.cos(la*R),sl=Math.sin(la*R),c=Math.cos(th),s=Math.sin(th);const q=v=>[v[0],v[1]*Math.cos(e)+v[2]*Math.sin(e),-v[1]*Math.sin(e)+v[2]*Math.cos(e)];return{up:q([cl*c,cl*s,sl]),north:q([-sl*c,-sl*s,cl]),east:q([-s,c,0])}}
 export const phase=ms=>A.MoonPhase(new Date(ms));
-export function nextDark(ms,la,lo){let t=ms;for(let i=0;i<150;i++,t+=6e5)if(horizon('Sun',t,la,lo).alt<-13)return t;return ms}
+export function nextDark(ms,la,lo){let t=ms,b=ms,m=99;for(let i=0;i<150;i++,t+=6e5){const a=horizon('Sun',t,la,lo).alt;if(a<-13)return t;if(a<m){m=a;b=t}}return b}
 export const nextPhase=(a,ms)=>+A.SearchMoonPhase(a,new Date(ms),40).date;
 export function offset(ms,tz){const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}),o={};f.formatToParts(ms).forEach(x=>o[x.type]=+x.value);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second)-Math.floor(ms/1000)*1000}
 export function returns(name,birth,from,to){const L=[],q=name==='Node'?node(birth):lon(name,birth),f=t=>wrap((name==='Node'?node(t):lon(name,t))-q),step=name==='Saturn'?10*DAY:5*DAY;for(let t=from,a=f(t);t<to;t+=step){const b=f(t+step);if((a<0)!==(b<0)&&Math.abs(a-b)<60){let x=t,y=t+step;for(let i=0;i<24;i++){const m=(x+y)/2;(f(m)<0)===(a<0)?x=m:y=m}L.push(x)}a=b}return L}

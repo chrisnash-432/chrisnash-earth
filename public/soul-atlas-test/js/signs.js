@@ -40,6 +40,11 @@ const south=()=>Pr.ctx().la<0;
 /* the row of five */
 export function row(k,attr='data-k'){const d=day(k);return`<div class="sgs" role="group" aria-label="Signs of the day">${[['moon',moonFig(d.a,south()),S[d.s],'The Moon, '+phn(d.a)+' in '],['num',fig(d.n),String(d.n),'The number '],['pl',glyph(d.pl),d.pl,'The planet of the day, '],['el',box(TRI[d.e],ELC[d.e]),EL[d.e],'The element, '],['gr',box(GAR[d.c[2]],'#9ccf8f'),PART[d.c[2]],'In the garden, ']].map(([w,i,t,l])=>`<button ${attr}="sg:${k}|${w}" aria-label="${l}${t}">${i}<span>${t}</span></button>`).join('')}</div>`}
 
+/* the day at a glance, for the dashboard: the older lists, or a person's own table where they have made one */
+const GEM='<path d="M-10 -16H10L17 -5L0 19L-17 -5ZM-17 -5H17M-10 -16L-6 -5L0 19L6 -5L10 -16"/>';
+export function glance(k){const d=day(k),o=OLD[d.pl],mine=f=>String(Pr.val('own-'+d.pl,f)??'').trim(),two=s=>up1(s.split(/, | and /).slice(0,2).join(', ')),pick=(f,i)=>mine(f)||o[i],any=['metal','stone','plant'].some(mine),c=COL[d.pl];
+  return`<section class="cd c12 glc"><header><h3>Of the day</h3><p class="note">${D(d.t,{weekday:'long'})}, day of ${d.pl==='Sun'||d.pl==='Moon'?'the ':''}${d.pl}</p></header><div class="gln">${[['num','Number',fig(d.n),String(d.n)],['el','Element',box(TRI[d.e],ELC[d.e]),EL[d.e]],['pl','Metal',glyph(d.pl),pick('metal',0)],['pl','Mineral',box(GEM,c),two(pick('stone',1))],['pl','Plants',box(GAR[3],'#9ccf8f'),two(pick('plant',2))]].map(([w,n,i,t])=>`<button data-k="sg:${k}|${w}">${i}<small>${n}</small><b>${esc(t)}</b></button>`).join('')}</div><p class="note gls">${any?'From your own table, and Agrippa’s lists of 1533 where yours is empty.':'Metal, mineral and plants are from Agrippa’s lists, 1533.'}</p></section>`}
+
 /* one door opened */
 const head=(i,h,l)=>`<div class="sgh">${i}<div><h2>${h}</h2><p class="ld">${l}</p></div></div>`,more=(k,t)=>`<button class="big" data-k="${k}">${t}</button>`;
 const PG={
