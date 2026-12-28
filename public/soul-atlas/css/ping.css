@@ -33,3 +33,11 @@
 .fl{max-width:none!important;margin:0!important;position:absolute;pointer-events:none;z-index:-1;overflow:hidden}#ltext,#dscroll{position:relative;isolation:isolate}#day[open]{isolation:isolate}#day.sit .fl{display:none}
 #names.fln .side::before{content:"";position:absolute;inset:2px -6px;z-index:-1;border-radius:6px;background:#05080acc}
 @media(max-width:350px){.beside:not(.sidew) #lnow{font-size:var(--t5);margin-left:8px}}
+/* Your life on its own, with no story beside it: the sky wheel sits under the Views button, and what it means beside it. On a phone the words wait for a tap */
+.lone #wheel{left:max(14px,env(safe-area-inset-left,0px));top:calc(68px + env(safe-area-inset-top,0px));bottom:auto;width:clamp(170px,14vw,230px)}.lone #wheel svg{pointer-events:auto;cursor:pointer}
+.lone #theme{left:calc(clamp(170px,14vw,230px) + 38px);top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;width:250px}
+.lone:has(#ret:not([hidden])) :is(#wheel,#theme){margin-top:54px}
+@media(max-width:899px),(max-height:599px){.lone #wheel{width:124px}.lone #wheel ul{min-height:0;margin-top:4px}.lone #wheel li{display:none;font-size:14px}.lone #wheel li:first-child{display:block;width:150px;background:#070c10d9;border-radius:0 6px 6px 0}.lone #wheel li button{min-height:44px}
+.lone:not(.told) #theme{display:none}.lone #theme{left:154px;right:14px;width:auto;max-width:300px}}
+#theme:empty{display:none}
+@media(max-height:599px){.lone #wheel ul{display:none}}
