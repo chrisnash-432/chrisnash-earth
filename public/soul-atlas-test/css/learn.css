@@ -1,6 +1,6 @@
 /* Learn: seven paths */
 .seed{display:block;width:100%;max-width:440px;margin:14px auto 4px;overflow:visible}.tap{cursor:pointer}.seed .tap{outline:0}.seed .tap:focus-visible circle{stroke:var(--hot);stroke-width:1.5}
-.seed text{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:500}
+.seed .mid{stroke:var(--dim);stroke-opacity:.45}.seed text{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:500}
 #lib .cont{display:block;width:100%;max-width:440px;text-align:left;margin:18px 0 0;padding:15px 18px 16px;border-radius:3px;background:var(--ink);color:var(--onink)}.cont small{display:block;font-size:14px;color:var(--onink2)}.cont b{font:400 var(--t3)/1.15 var(--disp)}
 .hero{margin:14px 0 0;color:var(--c)}#ltext .hero .geo{width:min(100%,360px);margin:0 auto;stroke-width:1.1;touch-action:pan-y}#ltext .hero .tall{width:auto;height:300px}#ltext .hero .wheel64{touch-action:none}.hero figcaption{color:var(--dim);font-size:15px;max-width:46ch;margin:10px auto 0;text-align:center}.hero figcaption b{color:var(--ink);font-weight:500}
 .seg{display:flex;gap:4px;margin:16px 0 4px;border-bottom:1px solid var(--line)}#lib .seg button{flex:1;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px;font-size:16px}#lib .seg [aria-pressed=true]{color:var(--ink);border-color:var(--c);font-weight:600}
@@ -27,3 +27,8 @@
 #lib.dash.learn #ltext:has(>.cat)>*,#lib.dash.learn #ltext>.lhm{max-width:none}#lib.dash.learn #ltext:has(>.cat)>.nmi{max-width:420px}#lib.dash.learn .ens{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 28px}
 #lib.dash.learn .lhm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 72px;align-items:start}#lib.dash.learn .lhm .seed{max-width:520px}#lib.dash.learn .lhm .cont{margin-inline:auto}#lib.dash.learn .lhm>div+div>h3:first-child{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.dor>summary::before{transition:none}}
+
+/* the doorway to Earthmind */
+.emd{margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}#ltext .emd h3{margin-top:0}#ltext .emd .soon{color:var(--hot);font-weight:600;margin-top:12px}.emd a.big{display:inline-flex;align-items:center;margin-top:14px;text-decoration:none}
+.emp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.emp figure{margin:0}.emp img{display:block;width:100%;height:auto;border-radius:4px}.emp figcaption{color:var(--dim);font-size:15px;line-height:1.35;margin-top:7px}
+@media(min-width:900px){#lib.dash.learn .emd{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;align-items:start}.emd .emp{margin-top:0;gap:20px}}
