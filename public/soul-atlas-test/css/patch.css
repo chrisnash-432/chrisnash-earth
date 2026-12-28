@@ -1,0 +1,38 @@
+/* batch 1, item 2c: on a phone, My story opens as a half sheet beside the spiral. The row of Story rooms stays in the sheet,
+   so that My book, Inner and outer, Tell your story and the others can still be reached from the Story tab. */
+:root.beside:not(.sidew) #lib.beside #lsub{display:flex;padding-top:0;padding-bottom:2px;border-bottom:1px solid var(--line)}
+:root.beside:not(.sidew) #lib.beside #lsub:empty{display:none}
+:root.beside:not(.sidew) #lib.beside>header{border-bottom:0}
+
+/* privacy and care batch. A hard time, folded: one quiet row with its date and nothing else, wherever memories are listed (js/hard.js). */
+button.fold,li.fold>button{width:100%;display:grid;grid-template-columns:minmax(62px,auto) minmax(0,1fr);gap:12px;text-align:left;align-items:center;min-height:46px;color:var(--dim);border-style:dashed}
+button.fold time{color:var(--dim);white-space:nowrap}
+button.fold.ln,button.fold.yr,button.fold.io1{display:block}
+button.fold.ln time,button.fold.yr time,button.fold.io1 time{display:block;font-size:.85em;font-weight:400;margin-bottom:2px}
+button.fold span{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+button.fold small{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.tl li.fold{list-style:none}
+ul.bkh{margin:14px 0}
+/* words of care (js/care.js): steady, plain, beside the box where the person is writing. Nothing flashes and nothing is hidden behind a tap. */
+.care{border-left:3px solid var(--trad);padding:4px 0 4px 14px;margin:14px 0;text-align:left;max-width:60ch}
+.care p{margin:0 0 10px;color:var(--ink);font-size:1rem;line-height:1.5}
+.care p:last-child{margin-bottom:0}
+.care a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+/* My data, in Settings (js/mine.js) */
+#mine h4{margin:22px 0 6px;font-size:1rem}
+#mine textarea{width:100%;margin-top:8px}
+#mine details{margin:10px 0}
+#gone{max-width:min(92vw,460px);padding:26px 22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink)}
+#gone::backdrop{background:#05090bf2}
+#gone h2{margin-top:0}
+/* finding the way (batch 6): two ways to see one thing sit above its title, and one quiet Add stands at the top of Homebase */
+#lib .rh.vw{justify-content:flex-start;margin:0 0 6px;gap:0 20px}#lib .sitp .rh.vw{justify-content:center}
+.addr{border-bottom:1px solid var(--line);grid-column:1/-1}#ltext .addr{margin-top:0}#ltext .addr .acts{flex-wrap:wrap;gap:4px 22px;padding:0 0 12px;margin-top:0}
+#lib .cd.sm{grid-row:auto;align-self:start}#ltext .just{color:var(--hot);margin:2px 0 8px}
+#ltext .addr>summary::before{content:"+";margin-right:9px;font-size:22px;font-weight:400;color:var(--hot)}#ltext .addr>summary::-webkit-details-marker{display:none}#ltext .addr>summary{list-style:none}#ltext .addr[open]>summary::before{content:"\2212"}
+#lib .addr .acts .lk{min-height:44px;line-height:44px;border-bottom:0;text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:6px;text-decoration-thickness:1.5px}#lib .addr .acts .lk::after{content:none}
+#lib .rh.vw{margin-bottom:12px}#ltext .rd+.big{margin-bottom:26px}
+/* on a wide screen My story keeps its menu. The rule that hides it on a phone also caught the sheet's own class. */
+:root.beside.sidew #lib.beside #ltabs,:root.beside.sidew #lib.beside #lsub{display:flex}
+#ltext .acts:has(>.big){align-items:center}#ltext .acts:has(>.big) .big{margin-top:0}
+#lib #ltext .acts>.big{border-bottom:0;padding:0 22px}#ltext h2+.acts{margin-top:14px}

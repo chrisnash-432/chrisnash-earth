@@ -1,0 +1,3 @@
+// Dust and shadow: one light, and colour that comes only from it
+export const theme={ink:'#f3ece0',accent:'#ffb765',warm:'#ffd9a2',mid:'#d98a4e',cold:'#2f5a63',earthLine:'#8ec5e6',thread:'#d9ceb8',sunLine:'#ffd08a',band:'#0d1b1f',bandA:0,display:'"Bodoni Moda",Didot,serif',text:'"Hanken Grotesk",system-ui,sans-serif',sym:'"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol",serif',trad:'#d9c9ee',soft:'#9fd8d6',hard:'#ff9277',venus:'#f6dfa8',starDim:.8,starChart:.85,mw:.8,sightA:1,
+orbit:{Mercury:'#cfc0b0',Venus:'#f3dca6',Mars:'#ef8a66',Jupiter:'#efc9a0',Saturn:'#e8d49c',Uranus:'#9adcdc',Neptune:'#86a9f0',Pluto:'#b9a394'}};

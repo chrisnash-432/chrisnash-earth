@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Soul Atlas</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Travel the real sky, and see your own life inside it.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yZz5U3cTmbOHAbb6HU0XwwyA0nATvCpUiEdK6Bk5b0U='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://qzhcuicghkpzfgnutsrm.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/learn.css">
+<link rel="stylesheet" href="css/practice.css">
+<link rel="stylesheet" href="css/photos.css">
+<link rel="stylesheet" href="css/ping.css"><link rel="stylesheet" href="css/turn.css">
+<link rel="stylesheet" href="css/patch.css">
+<link rel="stylesheet" href="css/looks.css">
+<link rel="stylesheet" href="css/light.css" id="lightcss" media="not all">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","astronomy-engine":"./vendor/astronomy.js"}}</script>
+<link rel="stylesheet" href="css/gate.css">
+</head><body>
+<div id="gate" role="main"><div class="g"><h1>Soul Atlas</h1><p>One moment.</p></div></div>
+<canvas id="sky" tabindex="0" role="img" aria-label="The sky. Use the up and down arrow keys to travel, left and right to turn."></canvas>
+<svg id="leads" aria-hidden="true"><path id="lead"/><g id="beads"></g></svg>
+<div id="names" aria-hidden="true"></div>
+<div id="veil"><p id="load">Soul Atlas</p><i><b id="bar"></b></i></div>
+<button id="mapb" aria-haspopup="dialog">Views</button>
+<button id="todayb" aria-haspopup="dialog" aria-label="Today"></button>
+<button id="more" aria-haspopup="dialog">Homebase</button>
+<main id="say"><h1 id="title"></h1><p id="line" aria-live="polite"></p><div id="acts"></div></main>
+<div id="play" hidden></div>
+<footer><nav id="path" aria-label="Journey"></nav><button id="when" aria-label="Date and time. Drag sideways to move through time, tap to pause"></button></footer>
+<dialog id="day" aria-label="Today"><header><button id="dprev" aria-label="Day before">‹</button><p id="dday" aria-live="polite"></p><button id="dnext" aria-label="Day after">›</button><button id="dclose">Close</button></header><div id="dscroll" tabindex="-1" autofocus><canvas id="dseal" role="img" aria-label="The seal of the day. A zodiac clock runs round the edge, with today’s planets inside it and your birth planets as hollow rings. The Moon, as lit as she is today, sits among them at her place in the zodiac, and a hand from the middle points to her. Then come a bead for each day of the moon, nine arcs for nine years, and in the middle a bright layered figure drawn from the day’s number. A golden seed of life lies faint behind it, lined up with the twelve signs. The same places are listed below."></canvas><div id="dsit"><p id="dsay" aria-live="polite"></p><p id="dleft"></p><button id="dstop">Stop</button></div><div id="dtext"></div></div></dialog>
+<dialog id="map" aria-label="Views"><header><h2>Where to?</h2><button id="mclose">Close</button></header><div id="mlist"></div></dialog>
+<dialog id="lib" aria-label="Rooms"><header><button id="lback" hidden>Back</button><button id="lset" data-k="se">Settings</button><button id="lclose">Close</button></header><div id="ltabs" role="group" aria-label="Sections"></div><div id="lsub" role="group" aria-label="In this section"></div><div id="ltext" tabindex="-1" autofocus></div></dialog>
+<dialog id="bdlg" aria-labelledby="bh"><form id="birth" method="dialog"><h2 id="bh">Your birth</h2><p class="note">The chart and the thread are worked out from this. It stays in this browser, or locked in your account if you have one.</p>
+<div class="d3"><label>Day<input id="d1" type="number" inputmode="numeric" min="1" max="31"></label><label>Month<select id="d2"></select></label><label>Year<input id="d3" type="number" inputmode="numeric" min="1900" max="2100"></label></div><input id="bd" type="date" hidden>
+<label>Local time<input id="bt" type="time"></label><label class="ck"><input id="bu" type="checkbox">My birth time is a guess</label><label>Place<select id="bp"></select></label>
+<div id="bx" hidden><label>Latitude (south is minus)<input id="la" type="number" min="-66" max="66" step="0.01"></label><label>Longitude (west is minus)<input id="lo" type="number" min="-180" max="180" step="0.01"></label><label>Hours from UTC at birth<input id="bz" type="number" min="-12" max="14" step="0.25" value="2"></label></div>
+<p id="bsay" role="status"></p><button class="big" type="submit" id="bsave">Save and fly there</button> <button type="button" id="bno">Not now</button></form></dialog>
+<noscript>This page needs JavaScript to draw the sky.</noscript>
+<script src="config.js"></script>
+<script type="module" src="js/gate.js"></script>
+</body></html>
