@@ -4,6 +4,7 @@ import * as Astronomy from 'astronomy-engine';
 import * as Hd from './hard.js';
 import {PARTS} from './voice.js';
 import * as Bd from './birthday.js';
+import {keeper} from './safe.js';
 const $=i=>document.getElementById(i),DAY=864e5,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const D=(t,o)=>new Date(t).toLocaleDateString('en-GB',o||{day:'numeric',month:'long'}),my=t=>D(t,{month:'long',year:'numeric'}),iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // do: said near the turn itself. late: said for the rest of the week, when the Moon has moved on
@@ -27,7 +28,7 @@ let mk=null;export function marks(){if(mk)return mk;const o=[];let m=moonAt(Date
 const gates=()=>Object.entries(docs).filter(([,d])=>d.kind==='gate'&&/^\d{4}-\d\d/.test(d.date||'')).map(([id,d])=>({id,...d,t:+new Date(d.date.length===7?d.date+'-15T12:00':d.date+'T12:00')})).sort((a,b)=>a.t-b.t);
 /* shared pieces */
 const field=(id,[k,l,h],rows=3)=>`<label>${l}${h?`<small>${h}</small>`:''}<textarea data-pf="${id}|${k}" rows="${rows}" maxlength="4000">${esc(val(id,k))}</textarea></label>`;
-const status=()=>`<p id="prs" role="status" class="note">${note()}</p>`,note=()=>{if(said)return said;if(st==='wait')return'One moment.';if(st==='off')return'Saving is not available here. Your browser is blocking saved data.';if(twice){if(document.querySelector('dialog[open]'))twiceSeen=true;return twice}const F=Object.values(fail);return Object.keys(going).length?'Saving…':F.length?navigator.onLine===false?OFFL:F.some(f=>!f.unread)?FAIL:WAIT:Object.keys(dirty).length?'Not saved yet.':'Saves as you write, in this browser only.'};
+const status=()=>`<p id="prs" role="status" class="note">${note()}</p>`,note=()=>{if(said)return said;if(st==='wait')return'One moment.';if(st==='off')return'Saving is not available here. Your browser is blocking saved data.';if(twice){if(document.querySelector('dialog[open]'))twiceSeen=true;return twice}const F=Object.values(fail);if(!room&&Object.keys(dirty).length)return FULL;return Object.keys(going).length?'Saving…':F.length?navigator.onLine===false?OFFL:F.some(f=>!f.unread)?FAIL:WAIT:Object.keys(dirty).length?'Not saved yet.':'Saves as you write, in this browser only.'};
 const tell=t=>{said=t||'';const n=note();document.querySelectorAll('#prs,.prs').forEach(e=>{if(e.textContent!==n)e.textContent=n})};
 // the year of moons as a tide: new at the bottom, full at the top
 function tide(){const L=[];let m=moonAt(Date.now());const now=m;for(let i=0;i<4;i++)m=prev(m);for(let i=0;i<18;i++){L.push(m);m=next(m)}const w=88,t0=L[0].q[0],y=a=>62+40*Math.cos(a*Math.PI/180);
@@ -104,6 +105,7 @@ export function today(){cur=null}
 // otherwise (no update(), a field to take away, or a name with a dot in it, which some stores read as a path) the whole document is rebuilt from the real read made a moment before.
 // set() alone is only used to make a document that a real read did not find.
 const KEYB=KEY+'-base',LIMIT=10000,SETTLE=3000,WAITS=[2,4,8,16,30,60];
+const FULL='This browser has no room left, so your latest words are only on this open page. Save a copy in Settings before you close it.';let room=true;
 const FAIL='That did not save. Your words are kept on this device. It will try again by itself.',WAIT='Not saved yet. Your words are kept on this device until the store answers.',OFFL='You are offline. Your words are kept on this device, and will be saved when you are back.',TWICE='One of your notes was also changed on another device. Both versions are kept in its box, one below the other.';
 let B={},going={},fail={},redo=0,live=false,okAt=0,twice='',twiceSeen=false,shown={};try{B=JSON.parse(localStorage.getItem(KEYB))||{}}catch{}
 for(const i in B){if(!dirty[i])delete B[i];else for(const k in B[i])if(dirty[i][k]===undefined)delete B[i][k]}
@@ -173,7 +175,7 @@ export const set=(id,f,v,p)=>{begin(id,f,p?1:0,id+'|'+f);(dirty[id]??={})[f]=v;k
 export const ctx=()=>H();
 export const ready=()=>st==='ok';
 export{val,note,flush,gates,looks,LQ,inside,field,status};
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(dirty));localStorage.setItem(KEYB,JSON.stringify(B))}catch{}};
+const hold=keeper(KEY,true),holdB=keeper(KEYB,true),keep=()=>{const a=hold(dirty),b=holdB(B);room=a&&b};
 const typing=()=>{const a=document.activeElement;return!!(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)&&$('lib').contains(a))};
 export function init({V,show,redraw,ctx,done}){H=ctx;Object.assign(V,{mo:moonView,lk:lookView,lb:lookOne,cy:cycleView,ga:gateView});
   listen($('lib'));

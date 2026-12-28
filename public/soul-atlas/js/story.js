@@ -1,4 +1,5 @@
 import {use as store_} from './local.js';
+import {put as hold} from './safe.js';
 // Tell your story: three ways in (tell, be guided, bring old pages) and one place where it all lands.
 // Nothing reaches the map until it has been seen and kept. Outer things join the life map, inner things join the inner world.
 import * as Rd from './readings.js';
@@ -15,7 +16,7 @@ export const kept=()=>inner;let C=null,db=null,st='wait',story=[],inner=[],sampl
 let ctl=null,hear=false,partial='',base='',saving=Promise.resolve();
 let W={text:'',when:'',keep:false,files:[],tray:[],src:'',done:'',busy:''};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d){W.text=d.text||'';W.when=d.when||''}}catch{}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({text:W.text,when:W.when}))}catch{}};
+const keep=()=>hold(KEY,JSON.stringify({text:W.text,when:W.when}));
 const id=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const here=k=>L().open&&(Rd.get().trail.at(-1)||'').startsWith(k),paint=()=>C.redraw();
 const past=()=>Pr.ctx().LIFE.filter(e=>!e.planned&&e.ta<=Date.now());
