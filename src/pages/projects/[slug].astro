@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Site from '../../layouts/Site.astro';
+import LetterCta from '../../components/LetterCta.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
+import Reel from '../../components/Reel.astro';
+import { reels } from '../../data/reels';
+import { topicsFor } from '../../data/topics';
+import { linker } from '../../data/links';
+import { projects, thread, type Project } from '../../data/work';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+}
+const { p, next } = Astro.props as { p: Project; next: Project };
+const path = `/projects/${p.slug}/`;
+const link = linker(path, (p.links ?? []).map(([, href]) => href));
+const deeper = topicsFor(p.slug);
+const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1] };
+---
+<Site title={p.title} description={p.lead} path={path} parent={['Projects', '/#field-notes']} image={p.photo} schema={{ contentLocation: place }}>
+  <section class="work-head">
+    <Image src={p.photo.img} alt={p.photo.alt} widths={[700, 1100, 1441]} sizes="(max-width: 900px) 100vw, 60vw" loading="eager" fetchpriority="high" style={p.photo.focus && `object-position:${p.photo.focus}`} />
+    <div>
+      <p><a class="tag on-dark" href="/#field-notes">The projects</a></p>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </section>
+
+  <section class="work-body">
+    <dl>
+      {p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      {p.photo.credit && <div><dt>Photo</dt><dd>{p.photo.credit}</dd></div>}
+    </dl>
+    <div class="prose">
+      {p.body.map((t) => <p set:html={link(t)} />)}
+      {p.links && <p class="btns">{p.links.map(([label, href]) => <a class="btn dark" href={href}>{label} →</a>)}</p>}
+    </div>
+  </section>
+
+  {p.moment && (
+    <section class="moment">
+      <div class="moment-text">
+        <p class="tag">{p.moment.tag}</p>
+        <h2 class="h3">{p.moment.title}</h2>
+        {p.moment.body.map((t) => <p set:html={link(t)} />)}
+        <p class="credit">{p.moment.credit}</p>
+      </div>
+      {p.moment.photos.length > 0 && <div class="moment-photos">
+        {p.moment.photos.map((f) => (
+          <figure>
+            <Image src={f.img} alt={f.alt} widths={[480, 960]} sizes="(max-width: 900px) 92vw, 30vw" />
+            <figcaption>{f.caption}</figcaption>
+          </figure>
+        ))}
+      </div>}
+    </section>
+  )}
+
+  {reels[p.slug] && <Reel reel={reels[p.slug]} title={p.title} />}
+
+  <section class="learned">
+    <h2 class="h3">What I learned along the way</h2>
+    <ol>{p.learned.map((l) => <li><h3>{l.title}</h3><p>{l.text}</p></li>)}</ol>
+  </section>
+
+  {deeper.length > 0 && (
+    <section class="related">
+      <h2 class="h4">Go deeper</h2>
+      <div class="card-row">{deeper.map((d) => <PhotoCard href={`/topics/${d.slug}/`} photo={d.photo} title={d.title} text={d.lead} />)}</div>
+    </section>
+  )}
+
+  <section class="related">
+    <h2 class="h4">The threads in it</h2>
+    <div class="card-row">
+      {p.threads.map(thread).map((t) => <PhotoCard href={`/threads/${t.slug}/`} photo={t.photo} icon={t.icon} title={t.title} />)}
+    </div>
+    <p class="onward"><a class="btn dark" href={`/projects/${next.slug}/`}>Next project: {next.title} →</a></p>
+  </section>
+  <LetterCta />
+</Site>

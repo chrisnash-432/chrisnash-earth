@@ -1,0 +1,110 @@
+---
+import { journey } from '../data/journey';
+// The drawings on the thread pages. Real text throughout, so they read aloud and resize.
+interface Props { kind: 'loop' | 'growth' | 'money' | 'ladder' | 'sides'; }
+const { kind } = Astro.props;
+
+// The journey as a circle. Each step links to its own section, and its label sits outside the number.
+const C = [300, 245], R = 138, N = 23, COUNT = journey.length;
+const at = (deg: number, r = R) => [C[0] + r * Math.cos(deg * Math.PI / 180), C[1] + r * Math.sin(deg * Math.PI / 180)].map((n) => Number(n.toFixed(1)));
+const angle = (i: number) => -90 + i * 360 / COUNT;
+const nodes = journey.map(({ id, label }, i) => {
+  const [x, y] = at(angle(i));
+  const top = i === 0, bottom = i === COUNT / 2;
+  const side = top || bottom ? 'middle' : i < COUNT / 2 ? 'start' : 'end';
+  const lx = top || bottom ? x : x + (i < COUNT / 2 ? N + 11 : -N - 11);
+  const ly = top ? y - N - 31 : bottom ? y + N + 24 : y + (label[1] ? -5 : 6);
+  return { id, label, x, y, lx, ly, side, n: i + 1 };
+});
+const arcs = journey.map((_, i) => {
+  const [a, b] = [at(angle(i) + 12), at(angle(i + 1) - 14)];
+  return { d: `M${a} A${R} ${R} 0 0 1 ${b}`, back: i === COUNT - 1 };
+});
+
+// [name, first step, last step, what happens]
+const growth: [string, number, number, string][] = [
+  ['The baseline', 2, 8, 'Drawn first, then corrected and kept up to date'],
+  ['The knowledge commons', 4, 8, 'Begins with its own agreements'],
+  ['Projects on the ground', 6, 8, 'A small portfolio, led locally'],
+  ['The BioHub', 7, 8, 'A home for it all'],
+  ['The financing', 8, 8, 'Money that belongs to the place, once the rest is ready']
+];
+const ladder = [
+  ['Trust', 'Gifts and grants, pooled and given out by the place.'],
+  ['Venture studio', 'Help for young enterprises to stand on their own.'],
+  ['Investment company', 'Patient money for projects that can pay it back.'],
+  ['Bank', 'Small, fair loans for farms and local businesses.']
+];
+// The Global Ecovillage Network's Map of Regeneration, its 24 outer principles shortened to a few words each.
+const sides: [string, string, string[]][] = [
+  ['Social', 'How do we live and decide together?', ['Diversity and belonging', 'Fair, accountable institutions', 'Skill with conflict', 'Shared leadership', 'Learning for life', 'Health and healing']],
+  ['Culture', 'What story are we living?', ['A shared purpose', 'Mindfulness and reflection', 'Art and celebration', 'Indigenous wisdom, new ideas', 'Protecting people and nature', 'Reconnecting with nature']],
+  ['Ecology', 'How do we fit this land and restore it?', ['Seeds, food and soil', 'Clean water and its cycles', 'Renewable energy and transport', 'Green building', 'Waste as a resource', 'Living ecosystems']],
+  ['Economy', 'How do we make and share value?', ['New ideas of wealth and work', 'Responsible trade', 'Social enterprise', 'Sharing and fairness', 'Access to land', 'Community banks and currencies']]
+];
+---
+{kind === 'loop' && (
+  <svg class="d-loop" viewBox="0 0 600 490" role="group" aria-label="Eight steps drawn as a circle around the place and its people. An orange arrow leads from the financing back to the story of place.">
+    <defs>
+      <marker id="d-tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="tip" /></marker>
+      <marker id="d-tip-back" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="tip back" /></marker>
+    </defs>
+    {arcs.map((a) => <path d={a.d} class:list={['arc', a.back && 'back']} marker-end={a.back ? 'url(#d-tip-back)' : 'url(#d-tip)'} />)}
+    <text x={C[0]} y={C[1] - 4} text-anchor="middle" class="mid">The place</text>
+    <text x={C[0]} y={C[1] + 22} text-anchor="middle" class="mid">and its people</text>
+    {nodes.map((n) => (
+      <a href={`#${n.id}`}>
+        <circle cx={n.x} cy={n.y} r={N} />
+        <text x={n.x} y={n.y + 7} text-anchor="middle" class="num">{n.n}</text>
+        <text x={n.lx} y={n.ly} text-anchor={n.side}><tspan x={n.lx}>{n.label[0]}</tspan>{n.label[1] && <tspan x={n.lx} dy="21"> {n.label[1]}</tspan>}</text>
+      </a>
+    ))}
+  </svg>
+)}
+
+{kind === 'growth' && (
+  <figure class="d-card d-growth">
+    <h3>What grows along the way</h3>
+    <div class="d-scale" aria-hidden="true">{journey.map((_, i) => <span>{i + 1}</span>)}</div>
+    <ul>
+      {growth.map(([name, from, to, text]) => (
+        <li>
+          <p><strong>{name}</strong><span class="vh">, from step {from}. </span><span>{text}</span></p>
+          <i aria-hidden="true" style={`--from:${from};--to:${to + 1}`}></i>
+        </li>
+      ))}
+    </ul>
+    <figcaption>The numbers are the eight steps. Nothing is finished and put away: each piece carries on while the next begins.</figcaption>
+  </figure>
+)}
+
+{kind === 'money' && (
+  <figure class="d-card d-money">
+    <h3>How the money would move</h3>
+    <ol>
+      <li><h4>Money comes in</h4><ul><li>Gifts and grants</li><li>Public funds</li><li>Those who depend on the water</li><li>Patient investors</li></ul></li>
+      <li class="hub"><h4>The financing facility</h4><p>Held by the place. Its people set the rules, choose the projects and publish where the money went.</p></li>
+      <li><h4>A whole portfolio</h4><ul><li>Forests and rivers</li><li>Farms and food</li><li>Local enterprises</li><li>Learning and monitoring</li></ul></li>
+    </ol>
+    <p class="d-back">What is learned and earned comes back to the place</p>
+  </figure>
+)}
+
+{kind === 'ladder' && (
+  <figure class="d-card d-ladder">
+    <h3>Four forms, growing as the place is ready</h3>
+    <ol>{ladder.map(([name, text]) => <li><h4>{name}</h4><p>{text}</p></li>)}</ol>
+    <figcaption>After Samantha Power and Leon Seefeld, The BioFi Project, 2024. A place may need only one or two of these, and the last two can come in either order.</figcaption>
+  </figure>
+)}
+
+{kind === 'sides' && (
+  <figure class="d-card d-sides">
+    <h3>The map, in short</h3>
+    <div>
+      <div class="hub"><h4>Integral design</h4><p>See the whole, fit the scale, include everyone, listen to feedback</p></div>
+      {sides.map(([name, question, themes]) => <section><h4>{name}</h4><p>{question}</p><ul>{themes.map((t) => <li>{t}</li>)}</ul></section>)}
+    </div>
+    <figcaption>After the Global Ecovillage Network’s <a href="https://ecovillage.org/resources-library/tools/map-of-regeneration/">Map of Regeneration</a>, redrawn and shortened. The Ecovillage Design Education calls the culture side worldview.</figcaption>
+  </figure>
+)}

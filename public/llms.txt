@@ -1,28 +1,67 @@
-# Chris Nash · Inner & Outer Landscapes
+# Chris Nash
 
-> Personal site of Chris Nash, restoration leader and agroecologist in Cape Town,
-> South Africa. Head of Restoration at Greenpop. A monthly letter on ecological
-> restoration, inner development and regenerative culture across Africa.
+> Personal site of Chris Nash, who works on restoring land and the cultures that tend it.
+> Based in Cape Town, South Africa. Home of Inner & Outer Landscapes, a monthly letter.
 
-Chris Nash helps organisations and communities restore degraded landscapes by
-bridging ecological science, inner development and systems thinking. Through the
-programmes he helps run with Greenpop and partners: around 30,000 trees planted per
-year across Southern Africa, 450+ community greening days, 10 urban green zones,
-and live projects in South Africa, Malawi, Kenya and Sierra Leone.
+Chris Nash leads restoration work at Greenpop, a South African non-profit. Scale figures on
+this site belong to Greenpop's programmes and partners, not to one person. Inner & Outer
+Landscapes is Chris's name for restoring land and tending people as one practice.
 
-His framework, Inner & Outer Landscapes, holds that ecological restoration and the
-development of the people doing it are one system, developed in public through the
-monthly newsletter of the same name.
+## Main pages
 
-## Pages
+- [Chris Nash · Landscape restoration, regenerative culture](https://chrisnash.earth/): Chris Nash works on restoring land and the cultures that tend it, from Cape Town. Forests, farms, green cities and bioregions in Africa, and a monthly letter.
+- [About Chris Nash · Restoration leader, Cape Town](https://chrisnash.earth/about/): From a small wine farm outside Cape Town to restoration work in four African countries. The path, the teachers and the training of Chris Nash, agroecologist.
+- [Inner & Outer Landscapes · A letter by Chris Nash](https://chrisnash.earth/letters/): One letter a month from Chris Nash on ecological restoration, inner development and regenerative culture, written from live fieldwork in Africa.
+- [Starting With Nothing · Letter 001 by Chris Nash](https://chrisnash.earth/letters/001-starting-with-nothing/): A compost heap, a wine farm, a forest after fire, and sixty-six trees. How restoring a piece of land on the Garden Route changed me as much as I changed it.
+- [What Chris Nash is working on now](https://chrisnash.earth/now/): What Chris Nash is working on this season: live restoration projects in Africa, the letters, and what is being learned along the way.
 
-- [Home](https://chrisnash.earth/): overview, newsletter signup
-- [Letters](https://chrisnash.earth/letters/): the newsletter and full archive
-- [About](https://chrisnash.earth/about/): background, work, the framework
-- [Now](https://chrisnash.earth/now/): current projects and season
-- [RSS](https://chrisnash.earth/rss.xml)
+## Landscapes
+
+- [Inner landscapes: the inner work of restoration](https://chrisnash.earth/landscapes/inner/): Nature connection, leadership, grief, rest and depth psychology: the inner work that restoring land asks of the people who do it.
+- [Outer landscapes: forests, farms, cities](https://chrisnash.earth/landscapes/outer/): Notes from live restoration projects in Africa: forests, city green zones, agroforestry and whole bioregions, including what did not go to plan.
+- [What is a regenerative culture?](https://chrisnash.earth/landscapes/regenerative-culture/): What grows between people who tend their land and one another for long enough. Questions on wealth, decisions, money and what we celebrate.
+
+## Threads of work
+
+- [Nature tech: maps, data and AI for restoration](https://chrisnash.earth/threads/nature-tech/): What Chris Nash means by nature tech: knowledge systems, maps and AI that help people see their land clearly, and the rules that come before the tools.
+- [Bioregional strategy and baselines in Africa](https://chrisnash.earth/threads/bioregional-strategy/): Eight steps from the story of a place to its own financing: baseline, convening, knowledge commons, a strategy made together, projects and a BioHub.
+- [Ecological design and permaculture](https://chrisnash.earth/threads/ecological-design/): Designing gardens, farms and food forests so that water, soil, plants and people support one another. The three ethics and twelve principles of permaculture.
+- [Ecovillage design in South Africa](https://chrisnash.earth/threads/ecovillage-design/): What ecovillage design is, seen from four sides: social, economic, ecological and cultural. Lessons from Gaia Ashram and from Pachamama on the Garden Route.
+- [Landscape restoration in Southern Africa](https://chrisnash.earth/threads/landscape-restoration/): What landscape restoration means and how to begin: read the whole place, remove the pressure, plant what belongs, and come back for years to count.
+- [Syntropic agroforestry in Africa](https://chrisnash.earth/threads/syntropic-agroforestry/): What syntropic agroforestry is: food and trees grown in dense layers, the way a forest grows. Practice from the Garden Route, the Cape Winelands and Nairobi.
+- [Urban greening in South Africa](https://chrisnash.earth/threads/urban-greening/): Community-led green spaces in Cape Town, Johannesburg, Pretoria and Durban: what they need to start well, and what helps them last.
+- [Regenerative leadership and Theory U](https://chrisnash.earth/threads/regenerative-leadership/): How teams and communities listen, decide and learn together, so that the work can outlast any one person. Shaped by Theory U and Kincentric Leadership.
+
+## Topics
+
+- [Soil and compost: how living soil is made](https://chrisnash.earth/topics/soil-and-compost/): How to make a compost heap, start a no-dig bed and feed tired ground, with lessons from two pieces of land in the Western Cape, including what did not work.
+- [Forest after fire: restoring burnt land](https://chrisnash.earth/topics/forest-after-fire/): Does a forest come back after fire? What returns by itself, when to plant, and what Kraaibosch and Uilenkraal in the Western Cape have taught me.
+- [Food forests: how to begin one in Africa](https://chrisnash.earth/topics/food-forests/): What a food forest is, how to begin one in a dry Cape summer, what the evidence says, and what two plantings in the Western Cape have taught me.
+- [Tree nurseries and seed saving](https://chrisnash.earth/topics/tree-nurseries-and-seed/): How to run a small tree nursery, choose between seed and cuttings, and start saving seed. Lessons from Lithos, Platbos and the growers around Hogsback.
+- [BioHubs and bioregional learning centres](https://chrisnash.earth/topics/learning-centres/): What a BioHub or bioregional learning centre is, what happens in one, and what running a living learning centre on the Garden Route taught me.
+- [Knowledge commons: what a landscape knows](https://chrisnash.earth/topics/knowledge-commons/): What a bioregional knowledge commons is, who decides what is shared, how it stays alive, and what a first one could look like in the Uilenkraal valley.
+- [Bioregional financing facilities in Africa](https://chrisnash.earth/topics/bioregional-financing/): What a bioregional financing facility is, the four forms it can take, what African trust and water funds already know, and what has to come first.
+- [Theory U in plain words, with facilitation tips](https://chrisnash.earth/topics/theory-u/): What Theory U is, the four ways of listening, how I use it on the land in Africa, where it falls short, and five things to try with your own group this week.
+
+## Projects
+
+- [Lithos wine farm: permaculture near Cape Town](https://chrisnash.earth/projects/lithos/): Four years of permaculture on a small family wine farm in Sir Lowry’s Pass: swales, compost, a nursery, a first food forest, and what they taught me.
+- [Pachamama, Kraaibosch: a Garden Route forest after fire](https://chrisnash.earth/projects/kraaibosch/): Restoring a burnt forest at Kraaibosch on the Garden Route after the 2018 fires: about 4,500 trees, a food forest, a learning centre, and what we learned.
+- [Heineken Green Zones: ten city spaces](https://chrisnash.earth/projects/green-zones/): Ten green zones with ten community partners in Cape Town, Johannesburg, Pretoria and Durban, built with Greenpop. What was made, and what we learned.
+- [Forests for Life: forest restoration in Africa](https://chrisnash.earth/projects/forests-for-life/): Greenpop’s forest restoration in Uilenkraal, Hogsback and the Garden Route in South Africa, and Mulanje in Malawi, and what links four different forests.
+- [Uilenkraal and Platbos, Overberg: forest restoration](https://chrisnash.earth/projects/uilenkraal/): Fifteen years of planting around Platbos, Africa’s southernmost forest, in the Uilenkraal Valley near Gansbaai. Fire, fynbos, neighbours and patience.
+- [Mulanje, Malawi: restoration and bioregional strategy](https://chrisnash.earth/projects/mulanje/): Villages, riverbanks and a shared vision below Mount Mulanje, a World Heritage cultural landscape in Malawi. How restoration grew into a bioregional strategy.
+- [Syntropic agroforestry in Kenya and South Africa](https://chrisnash.earth/projects/syntropic-agroforestry/): A demonstration, research and education programme for growing food like a forest, in the highlands near Nairobi and in the Cape Winelands. Under way in 2026.
+- [Matamp City, Sierra Leone: a bioregional baseline](https://chrisnash.earth/projects/matamp/): Reading a whole place before a city is built in it: a bioregional baseline in Sierra Leone with 250 map layers, across seven dimensions.
+
+## Ways to work together
+
+- [Work with Chris Nash · Speaking, facilitation, consulting](https://chrisnash.earth/work-with-me/): Three ways to work with Chris Nash, from Cape Town: landscape restoration consulting with Greenpop, facilitation, and speaking.
+- [Landscape restoration consulting with Greenpop](https://chrisnash.earth/work-with-me/consulting-with-greenpop/): Bioregional assessments, landscape design, forest restoration, urban greening and agroforestry in Southern and East Africa, delivered through Greenpop.
+- [Theory U facilitation, Cape Town and Africa](https://chrisnash.earth/work-with-me/facilitation/): Vision workshops, project openings and community or ecovillage design processes for teams and partners. In person across Africa, or online.
+- [Speaker on restoration and regenerative culture](https://chrisnash.earth/work-with-me/speaking/): Keynotes, teaching and hands-on workshops on landscape restoration, permaculture, agroforestry and bioregions, from over a decade in the field in Africa.
 
 ## Contact
 
-- Email: chris@chrisnash.earth
+- Email: hi@chrisnash.earth
 - LinkedIn: https://www.linkedin.com/in/christopher-nash-bba628266

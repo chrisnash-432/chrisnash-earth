@@ -1,0 +1,24 @@
+---
+// The one-line email field used across the redesign. It posts to Kit, which opens
+// its own "check your email to confirm" page in a new tab. With no SITE.kitFormAction
+// it opens an email instead, and says so.
+import { SITE } from '../config';
+interface Props { id: string; label?: string; tone?: 'light' | 'dark'; note?: string; }
+const { id, label = 'Email address', tone = 'dark', note } = Astro.props;
+const wired = Boolean(SITE.kitFormAction);
+const action = wired
+  ? SITE.kitFormAction
+  : `mailto:${SITE.email}?subject=Subscribe%20me%20to%20Inner%20%26%20Outer%20Landscapes`;
+---
+<form class:list={['email', tone]} action={action} method={wired ? 'post' : 'get'} target={wired ? '_blank' : undefined}>
+  <label class="vh" for={id}>{label}</label>
+  <div class="field">
+    <input id={id} type="email" name={wired ? 'email_address' : 'from'} placeholder="Your email address" required={wired} autocomplete="email" />
+    <button type="submit" aria-label="Subscribe to the letters">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+    </button>
+  </div>
+  {note && <p class="fine">{note}</p>}
+  {!wired && <p class="fine">While the list is being set up, this opens an email to me and I add you myself.</p>}
+  {wired && <p class="fine">You will get an email to confirm. You are on the list once you click the link in it.</p>}
+</form>

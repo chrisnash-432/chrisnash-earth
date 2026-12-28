@@ -2,40 +2,54 @@
 title: "Starting With Nothing"
 number: 1
 date: 2026-07-25
-summary: "In 2018, fire took a hillside on the Garden Route. Replanting it with no money and a few thousand seedlings taught me the idea this whole letter is built on."
+summary: "A compost heap, a wine farm, a forest after fire, and sixty-six trees. How restoring a piece of land changed me as much as I changed it."
 draft: false
 recommendation:
   kind: watch
-  title: "The Forest Maker (Tony Rinaudo)"
-  note: "The story of how one simple, named method regreened six million hectares. Proof that restoration spreads when it is simple enough to share."
+  title: "The Forest Maker, on Tony Rinaudo"
+  note: "How one simple method, letting felled trees grow back from their living stumps and roots, spread from farmer to farmer. Proof that restoration travels when it’s simple enough to share."
 ---
 
-In 2018, fire swept the Garden Route. It took farms, homes, and a hillside I'd come to love near Kraaibosch.
+I made my [first compost heap](/topics/soil-and-compost/) twelve or thirteen years ago, and I haven’t really stopped since. I still wonder how much of that was me, and how much was the microorganisms.
 
-When the smoke cleared, I did something that looked, on paper, slightly mad. With no funding and a few thousand seedlings, I started planting it back.
+It’s the smallest restoration I know. You gather what nobody wants, keep it damp, turn it and wait, and it comes back as soil.
 
-I want to tell you how that began, because it's the reason this letter exists.
+Around that time my son was born. Like a lot of new parents, I found myself with a question I couldn’t put down: *what do I actually value, and will my life reflect it?* The honest answer was a short list. A healthy environment. Clean food and water. Real relationships. Community.
 
-A few years earlier, my son Benjamin was born. Like a lot of new parents, his arrival cracked a question open in me that I couldn't put down: *what do I actually value, and will my life reflect it?* The honest answer came back as a short list. A healthy environment. Clean food and water. Real relationships. Community. Everything else was noise.
+So I went looking for work that served that list. In 2014 it led me to [Lithos, a small family wine farm](/projects/lithos/) in Sir Lowry’s Pass, outside Cape Town. I was there learning about the vines, the cellar, how to make wine, and the land as a whole. The owners, Sean and Lorraine Emery, also said yes to an idea: that a farm could feed people and bring its own soil back to life at the same time. That yes gave me four years of practice.
 
-So I went looking for work that served that list. I learned permaculture, then syntropic agroforestry, the art of growing food forests that get richer over time instead of poorer. I built a small social enterprise. And when the fire came, I had just enough skill, and just enough stubbornness, to start.
+We began on bare, stony ground. We dug swales to catch water, sowed cover crops and mulched the bare ground. I remember the first rains that filled the swales snaking across the sloped landscape, seeping into the ground. We made compost and spread it in the new vegetable gardens, planting seeds of hope. The soil was fertile, and we harvested that first crop of vegetables, and the herbs we had planted, feeding our young family.
 
-The numbers, eventually, added up. We cleared eight hectares of invasive growth by hand. We put 4,500 indigenous trees in the ground. We built a food forest, 400-odd trees across fifty species, designed to feed people and soil for generations.
+Then [the nursery](/topics/tree-nurseries-and-seed/) came into form, with seed trays on old wine barrels. We collected seed, seedlings and saplings, and started to build up a stock of different trees and plants that would make their way into the landscape.
 
-But here's the thing the numbers don't tell you.
+We put in a first food forest, too, with a group of about 15 people when we hosted our first [Permaculture Design Course](/threads/ecological-design/#permaculture) in December 2017.
 
-Restoring that land changed *me* as much as I changed it. You cannot spend years on your knees in burnt soil, coaxing life back, without something shifting on the inside. I watched it happen to volunteers, too. People would arrive to "plant some trees" and leave quietly rearranged.
+My time at the farm ended in 2018. In the spring of that year, fire went through the Garden Route. It took lives, homes and forest. Near [Kraaibosch](/projects/kraaibosch/), the people looking after one piece of burnt land were raising money to bring their forest back.
 
-That's when I understood the idea I've been chasing ever since: **you can't heal a landscape without also tending the people doing the healing. The outer landscape and the inner one are a single system.**
+I first visited three months after the fire. Kraaibosch lies right beside the ancient indigenous forest, and the landscape was devastated. It looked lifeless. But fire initiates a transformation, and in that clear, open space the realm of possibility opens up. I began to wonder how that landscape would recover.
 
-It sounds poetic. It's actually practical. Degraded land and depleted people tend to go together, and so does their recovery. The most resilient restoration projects I've seen aren't the best-funded ones. They're the ones where the people grew alongside the trees.
+It had already started. Along its edges, [the indigenous forest was regenerating](/topics/forest-after-fire/) with its pioneer species. The invasive species were germinating too, and taking up space. They looked as if they were marching, trying to gain the territory where the fire had pierced the forest edge deeper than ever before.
 
-I've since taken that conviction into work at a much bigger scale: 30,000 trees a year across Southern Africa through the programmes I help run, urban greening days in cities, restoration that has to stand up to spreadsheets and funders and time. The scale changed. The conviction didn't.
+I usually tell the next part as starting with nothing. There was no funding for the work yet, that much is true. But when I look back properly, there were trees.
 
-This letter is where I'm going to think it out loud. I'm calling the idea *Inner & Outer Landscapes*, and I'm building it in public, one letter a month. Some issues will bring you a story from the field. Some, the harder, human side: the grief, the doubt, the stubborn hope this work runs on. Always one idea you can actually use.
+In January 2019 I arrived with sixty-six of them from the wine farm nursery: twenty-two keurbooms and forty-four yellowwoods. Keurbooms grow fast and feed the soil. Yellowwoods take their time. We planted the first forty together, the quick ones around the slow ones. A few months later I moved there.
 
-If you came here for ten ways to plant more trees, you'll get some of that. But I think you're really here for the other thing: the part where regenerating the world and regenerating yourself turn out to be the same project.
+It grew from that. Greenpop came in as a partner through its [Forests for Life](/projects/forests-for-life/) programme, and supported three rounds of planting. Volunteers came from nearby and from overseas. Together we cleared more than a hectare of invasive trees and planted about 4,500 trees, nearly all of them indigenous. We also grew [a food forest](/topics/food-forests/) of about 400 trees, in about 50 varieties.
 
-Glad you're here. Let's get our hands dirty.
+Restoring that land changed *me* as much as I changed it. You cannot spend years on your knees in the soil, coaxing life back, without something shifting on the inside. My own unlearning and relearning ran beside the work the whole way. I watched it happen to volunteers, too. People would arrive to “plant some trees” and leave quietly rejuvenated, reconnected to nature, to themselves, and to the community of people doing the work.
+
+In 2021 those of us working there wrote a line into our shared vision: *restoring [inner](/landscapes/inner/) and [outer](/landscapes/outer/) landscapes*. I have carried those words ever since. This is what I take them to mean: **when we work with nature, nature works on us. The landscapes and spaces that we design and transform, change us in return, shaping our behaviours, the way we think, and the way we live. And vice versa.**
+
+Today I work with Greenpop on forests and [city green spaces](/threads/urban-greening/) in South Africa, Malawi and Kenya. The trees go in through many hands: communities, partners and field teams who know their own ground. My question is still the one from the compost heap. How do I give something back to the life around me, and not only take?
+
+This letter is where I’m going to think that out loud, once a month. Some letters will bring you a story from the field. Some will bring the harder, human side: the grief, the doubt, the stubborn hope this work runs on. Some will be about [the culture we grow between us](/landscapes/regenerative-culture/), and some about [the tools, from a spade to a satellite](/threads/nature-tech/). Always one idea you can actually use.
+
+To the farm, and to the forest: thank you. I am still learning from you.
+
+And to you, reading this: what is the most beautiful future you can imagine for the piece of ground nearest to you? Write back and tell me.
+
+Glad you’re here. Let’s get our hands dirty.
 
 Chris
+
+*First published 25 July 2026, revised December 2026. The first version gave a larger figure for the land we cleared. I went back to the project reports and corrected it.*

@@ -1,0 +1,8 @@
+---
+// The four landscapes as a row of pictures with their names. Picture and words are one link.
+import LandscapeMark from './LandscapeMark.astro';
+import { landscapes } from '../data/landscapes';
+---
+<ul class="triad">
+  {landscapes.map((l) => <li><a href={l.href}><LandscapeMark name={l.slug} /><span>{l.title}</span></a></li>)}
+</ul>

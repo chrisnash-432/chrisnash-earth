@@ -1,0 +1,10 @@
+---
+// Inline line icons (Lucide, ISC licence). Stand-ins until Meredith's icons are exported from Figma:
+// drop an SVG with the same name into src/assets/icons to replace one.
+interface Props { name: string; class?: string; }
+const { name, class: className } = Astro.props;
+const files = import.meta.glob<string>('../assets/icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const svg = files[`../assets/icons/${name}.svg`];
+if (!svg) throw new Error(`No icon called ${name}`);
+---
+<span class:list={['icon', className]} aria-hidden="true" set:html={svg} />

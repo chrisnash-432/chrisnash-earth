@@ -1,132 +1,201 @@
 ---
-import Base from '../layouts/Base.astro';
-import NewsletterForm from '../components/NewsletterForm.astro';
-import Contour from '../components/Contour.astro';
-import { SITE } from '../config';
-import { getCollection } from 'astro:content';
+import { offers } from '../data/offers';
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import RootedMap from '../components/RootedMap.astro';
+import Icon from '../components/Icon.astro';
+import EmailField from '../components/EmailField.astro';
+import PhotoCard from '../components/PhotoCard.astro';
+import { projects, threads } from '../data/work';
+import LetterCta from '../components/LetterCta.astro';
+import dusk from '../assets/photos/drakensberg-dusk.jpg';
+import portrait from '../assets/photos/chris-nash-portrait.jpg';
+import Landscapes from '../components/Landscapes.astro';
+import Reel from '../components/Reel.astro';
+import { homeReel } from '../data/reels';
 
-const letters = (await getCollection('letters', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.number - a.data.number)
-  .slice(0, 3);
+const places = [
+  { trip: 'lithos', title: 'Lithos Wine Farm, Sir Lowry’s Pass, Cape Town, South Africa (2014 to 2018)', text: 'Where it began: building soil, growing food and medicine, running a nursery, and teaching permaculture, herbalism and plant propagation.' },
+  { trip: 'pachamama', title: 'Pachamama Forest Restoration Project, Kraaibosch, Garden Route, South Africa (2019 to 2022)', text: 'Restoring a post-fire landscape, with a living learning centre, permaculture design courses and ecovillage design processes.' },
+  { trip: 'greenZones', title: 'Heineken Green Zones, Cape Town, Johannesburg, Pretoria, Durban, South Africa (2023 to 2026)', text: 'With Greenpop: ten neglected city spaces turned into green places, each with a community group that was already doing the work.' },
+  { trip: 'forests', title: 'Forests for life portfolio, Uilenkraal, Garden Route, Hogsback, South Africa & Mulanje, Malawi (2025 to 2026)', text: 'I lead Greenpop’s forest restoration in four landscapes. In Mulanje it has grown into a strategy for the whole landscape, shaped with people who live around the mountain.' },
+  { trip: 'nairobi', title: 'Syntropic Agroforestry for Climate Adaptation, Nairobi, Kenya, and the Cape Winelands, South Africa (2026)', text: 'I am helping to develop a garden that grows food the way a forest grows, with research and teaching around it. It is early days.' },
+  { trip: 'matamp', title: 'Matamp City, Sierra Leone (2026)', text: 'Reading a whole place before a city is built in it, with 250 map layers and a wide review of the literature.' }
+];
 
-// Next-issue date derives from the latest letter, so this line maintains itself.
-const nextIssue = letters[0] ? new Date(letters[0].data.date) : null;
-if (nextIssue) nextIssue.setMonth(nextIssue.getMonth() + 1);
-const nextIssueLabel = nextIssue
-  ? nextIssue.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
-  : 'soon';
 ---
-<Base path="/">
+<Site path="/">
   <section class="hero">
-    <div class="wrap">
-      <p class="kicker">{SITE.roleAnchor}</p>
-      <h1>
-        Seeding a regenerative culture,<br />
-        through restoration of <em>inner and outer landscapes</em>.
-      </h1>
-      <p class="lede">
-        I help organisations and communities restore degraded landscapes across Africa,
-        bridging ecological science, inner development and systems thinking. Once a month
-        I write a letter weaving the three threads of that work.
-      </p>
-      <NewsletterForm id="subscribe-hero" />
-
-      <div class="metrics">
-        <div class="metric"><div class="v">30,000</div><div class="k">trees a year across Southern Africa</div></div>
-        <div class="metric"><div class="v">4</div><div class="k">countries with live restoration work</div></div>
-        <div class="metric"><div class="v">450+</div><div class="k">community greening days</div></div>
-        <div class="metric"><div class="v">10</div><div class="k">urban green zones seeded</div></div>
+    <div class="hero-in">
+      <div>
+        <p class="tag on-dark">Head of Restoration at Greenpop · Cape Town</p>
+        <h1>Seeding a regenerative culture.</h1>
+        <p class="sub">Through restoration of inner and outer landscapes.</p>
       </div>
-      <p class="metrics-note">Through the programmes I help run with Greenpop and its partners.</p>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">The letters</span>
-        <h2>One letter, <em>three landscapes</em>.</h2>
-        <p class="lede">Each issue of {SITE.newsletterName} moves through the same weave, and closes with one thing worth your time.</p>
-      </div>
-      <div class="grid3">
-        <div class="card reveal">
-          <div class="num">i.</div>
-          <h3>Inner landscapes</h3>
-          <p>The human dimension of restoration: nature connection, leadership, and the inner work the outer work asks of us.</p>
-        </div>
-        <div class="card reveal">
-          <div class="num">ii.</div>
-          <h3>Outer landscapes</h3>
-          <p>Field intelligence from live projects: forests, urban green zones, agroforestry and bioregional strategy across Africa.</p>
-        </div>
-        <div class="card dusk reveal">
-          <div class="num">iii.</div>
-          <h3>Regenerative culture</h3>
-          <p>The provocation: what systems we want to grow, and what the shift asks of organisations, economies and us.</p>
-        </div>
+      <div class="hero-side">
+        <p>Collaborating with nature to co-create the conditions for all life to thrive, for seven generations.</p>
+        <p>I help individuals, organisations, communities and bioregional networks to design the architecture that catalyses whole systems transformation.</p>
+        <p class="btns">
+          <a class="btn light" href="#letter">Join the waitlist</a>
+          <a class="btn glass" href="#field-notes">See the field notes →</a>
+        </p>
+        <p class="fine">One letter a month. Read in five minutes. No selling, unsubscribe anytime.</p>
       </div>
     </div>
+    <Image src={portrait} alt="Chris Nash in a green Greenpop shirt, smiling, with a sunlit forest garden behind" widths={[540, 800, 1079]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-me" />
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">Latest letters</span>
+  <section class="understanding">
+    <p class="tag">The understanding</p>
+    <h2 class="h5">A more beautiful world grows from the ground up.</h2>
+    <p>I believe it is possible, and that it grows through relationship.</p>
+    <div class="twin">
+      <p>The land recovers through soil, water, biodiversity and time.</p>
+      <p>People recover through connection, community and a sense of belonging.</p>
+    </div>
+    <p>The way we relate to ourselves shapes how we relate to each other and to the life around us. The land carries the result.</p>
+    <p>This is an invitation to connect and collaborate, wherever you are rooted.</p>
+  </section>
+
+  <section class="letter-intro" id="landscapes">
+    <div class="row">
+      <h2 class="h3">One letter, four landscapes.</h2>
+      <EmailField id="email-intro" />
+    </div>
+    <p class="lead">Each month the letter walks the same weave and closes with one thing worth your time. Five minutes to read. One idea you can use.</p>
+    <Landscapes />
+  </section>
+
+  <Reel reel={homeReel} title="the work and the landscapes" heading="Places I have worked and walked." light />
+
+  <section class="threads" id="threads" data-carousel>
+    <div class="row">
+      <div>
+        <p class="tag on-dark">What I work on</p>
+        <h2 class="h4">Eight threads, one integrated approach.</h2>
       </div>
-      <div class="ledger">
-        {letters.map((l) => (
-          <a class="ledger-row" href={`/letters/${l.id}/`}>
-            <span class="no">No. {String(l.data.number).padStart(3, '0')}</span>
-            <span>
-              <h3>{l.data.title}</h3>
-              <p>{l.data.summary}</p>
-            </span>
-            <span class="date">{l.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
-          </a>
+      <div class="row-side">
+        <a class="caps" href="#field-notes">See the field notes</a>
+        <button type="button" class="round" data-slide="-1" aria-label="Previous threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+        <button type="button" class="round" data-slide="1" aria-label="More threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+      </div>
+    </div>
+    <ul class="slider" data-track tabindex="0" aria-label="Threads of work">
+      {threads.map((t) => <li><PhotoCard href={`/threads/${t.slug}/`} photo={t.photo} icon={t.icon} title={t.title} text={t.text} /></li>)}
+    </ul>
+  </section>
+
+  <section class="rooted">
+    <RootedMap />
+    <div class="rooted-list">
+      <p class="tag on-dark">On the ground</p>
+      <h2 class="h3">Where my work is rooted</h2>
+      <ol>
+        {places.map((p) => (
+          <li id={p.id} data-trip={p.trip}>
+            <Icon name="sprout" />
+            <div><h3><a href={`/projects/${projects.find((x) => x.trip === p.trip)!.slug}/`}>{p.title}</a></h3><p>{p.text}</p></div>
+          </li>
         ))}
-        <div class="ledger-row teaser">
-          <span class="no">No. {String((letters[0]?.data.number ?? 0) + 1).padStart(3, '0')}</span>
-          <span><h3>Arrives {nextIssueLabel}</h3></span>
-          <span class="date">monthly</span>
-        </div>
-      </div>
+      </ol>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">Where the work lives</span>
-        <h2>Four landscapes, one method taking shape.</h2>
+  <section class="projects" id="field-notes" data-carousel>
+    <div class="row">
+      <div>
+        <p class="tag">On the ground</p>
+        <h2 class="h3">The projects, and what I learned along the way.</h2>
       </div>
-      <div class="grid3">
-        <div class="reveal">
-          <Contour variant="nairobi" coord="1.29°S 36.82°E · Nairobi, Kenya" height={170} />
-          <h3 style="margin-top:14px">Syntropic Agroforestry for Climate Adaptation</h3>
-          <p style="font-size:14.5px;color:var(--ink-soft)">A flagship demonstration site and training centre, built with a coalition to be replicated across Africa.</p>
-        </div>
-        <div class="reveal">
-          <Contour variant="mulanje" coord="15.95°S 35.63°E · Mulanje, Malawi" height={170} />
-          <h3 style="margin-top:14px">Mulanje Bioregional Strategy</h3>
-          <p style="font-size:14.5px;color:var(--ink-soft)">Growing the restoration economy and regenerative value chains in a UNESCO cultural landscape.</p>
-        </div>
-        <div class="reveal">
-          <Contour variant="uilenkraal" coord="34.66°S 19.42°E · Overberg, South Africa" height={170} />
-          <h3 style="margin-top:14px">Uilenkraal Forest Restoration</h3>
-          <p style="font-size:14.5px;color:var(--ink-soft)">Resilience strategies around Africa's southernmost forest, with thousands of trees planted each season.</p>
-        </div>
+      <div class="row-side">
+        <button type="button" class="round" data-slide="-1" aria-label="Previous projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+        <button type="button" class="round" data-slide="1" aria-label="More projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
       </div>
-      <p style="margin-top:22px;font-size:14px;color:var(--ink-soft)">
-        Also this year: a seven-dimension bioregional baseline for Matamp City, Sierra Leone.
-        More in <a href="/now/">what I'm doing now</a>.
+    </div>
+    <ul class="project-track" data-track tabindex="0" aria-label="Projects">
+      {projects.map((p) => (
+        <li>
+          <a id={p.slug} href={`/projects/${p.slug}/`}>
+            <Image src={p.photo.img} alt={p.photo.alt} widths={[460, 920]} sizes="(max-width: 560px) 80vw, 440px" style={p.photo.focus && `object-position:${p.photo.focus}`} />
+            <h3>{p.card}</h3>
+            <p>{p.tags.map((t) => <span class="tag">{t}</span>)}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="offers" id="work-with-me">
+    <div class="row">
+      <div>
+        <p class="tag">Work with me</p>
+        <h2 class="h2">If my work aligns with yours</h2>
+      </div>
+      <p class="btns">
+        <a class="btn dark" href="/work-with-me/">Work with me →</a>
+        <a class="btn line" href="#letter">Join the letters</a>
       </p>
     </div>
+    <ul class="offer-grid">
+      {offers.map((o) => {
+        const photo = o.photo;
+        return (
+          <li>
+            <a href={`/work-with-me/${o.slug}/`}>
+              <Image src={photo.img} alt="" widths={[480, 860, 1200]} sizes="(max-width: 900px) 92vw, 58vw" class="cover" style={photo.focus && `object-position:${photo.focus}`} />
+              <h3>{o.title}</h3>
+              <div>
+                <p>{o.text}</p>
+                <span class="go" aria-hidden="true">See what I offer →</span>
+              </div>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   </section>
 
-  <div class="wrap">
-    <div class="duskband reveal">
-      <div class="q">"There is no better common ground than the ground beneath our feet."</div>
-      <div class="a">Chris Nash</div>
+  <section class="edge">
+    <div>
+      <p class="tag">A new edge</p>
+      <h2 class="h2">Nature tech, in service of life.</h2>
     </div>
-  </div>
-</Base>
+    <div>
+      <p>By nature tech I mean technology that strengthens the living systems it touches. In my work that is knowledge bases, maps and monitoring for the people doing the restoration. They can see their land clearly, and build on what they know instead of repeating a mistake made nearby ten years ago. I care as much about how it is built. Who owns the data? Who does it serve? Does it leave people more capable, or more dependent? I would love to work those out together.</p>
+    </div>
+  </section>
+
+  <section class="quote">
+    <Image src={dusk} alt="" widths={[800, 1440, 2400]} sizes="100vw" class="cover" />
+    <figure>
+      <figcaption class="tag on-dark">Chris Nash</figcaption>
+      <blockquote>“There is no better common ground than the ground beneath our feet.”</blockquote>
+    </figure>
+  </section>
+
+  <LetterCta />
+
+  <script>
+    // Every sideways row on the page: a track, and a pair of buttons that move it by one card.
+    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((row) => {
+      const track = row.querySelector<HTMLElement>('[data-track]')!;
+      const buttons = row.querySelectorAll<HTMLButtonElement>('[data-slide]');
+      const update = () => {
+        const end = track.scrollWidth - track.clientWidth;
+        buttons.forEach((b) => {
+          b.disabled = b.dataset.slide === '-1' ? track.scrollLeft < 4 : track.scrollLeft > end - 4;
+        });
+      };
+      buttons.forEach((b) =>
+        b.addEventListener('click', () => {
+          const card = track.querySelector('li');
+          const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+          track.scrollBy({ left: Number(b.dataset.slide) * ((card?.offsetWidth ?? 300) + 12), behavior: smooth ? 'smooth' : 'auto' });
+        })
+      );
+      track.addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+    });
+  </script>
+</Site>

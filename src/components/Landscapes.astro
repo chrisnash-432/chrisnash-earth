@@ -1,0 +1,17 @@
+---
+// The four landscape cards. Each whole card is a link. Pass `not` to leave out the page you are on.
+import LandscapeMark from './LandscapeMark.astro';
+import { landscapes } from '../data/landscapes';
+const { not } = Astro.props as { not?: string };
+---
+<ul class="lands">
+  {landscapes.filter((l) => l.slug !== not).map((l) => (
+    <li class={l.tone}>
+      <a href={l.href}>
+        <div><p class="tag">{l.no}</p><h3>{l.title}</h3></div>
+        <LandscapeMark name={l.slug} />
+        <div><p>{l.text}</p><span class="go" aria-hidden="true">Read more →</span></div>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,125 @@
+---
+// The permaculture card on the Ecological Design page. "Permaculture" anywhere on the site links here (src/data/links.ts).
+import { Image } from 'astro:assets';
+import vines from '../assets/reels/lit-vineyard.jpg';
+import trench from '../assets/reels/lit-trench-water.jpg';
+import harvest from '../assets/reels/lit-harvest.jpg';
+import young from '../assets/reels/kra-young-trees.jpg';
+import sunflower from '../assets/reels/lit-sunflower.jpg';
+import logs from '../assets/reels/kra-beds-marked.jpg';
+import round from '../assets/reels/lit-circular-garden.jpg';
+import foodForest from '../assets/reels/kra-food-forest.jpg';
+import trays from '../assets/reels/lit-seed-trays.jpg';
+import terraces from '../assets/reels/lit-terraces.jpg';
+import pond from '../assets/reels/kra-pond.jpg';
+import cleared from '../assets/reels/kra-cleared-2019.jpg';
+interface Props { link: (text: string) => string }
+const { link } = Astro.props;
+
+const words = [
+  'Permaculture is a way of designing homes, gardens, farms and communities to work as healthy ecosystems do, with each part feeding another and very little going to waste. Bill Mollison and David Holmgren gave it its name in Australia in the 1970s. They drew on Aboriginal and other much older ways of tending land.',
+  'I took my design certificate in 2014 and have helped to teach three courses since, one at Lithos and two at Pachamama. I work mainly from Holmgren’s twelve principles, with three ethics at the centre. The principles are rules of thumb. They tell me where to look, and the land tells me whether I was right.'
+];
+const ethics = [
+  { name: 'Earth Care', text: 'Look after soil, water and every living thing, because all the rest depends on them.' },
+  { name: 'People Care', text: 'Look after yourself, your family and your neighbours, so that people can keep looking after the land.' },
+  { name: 'Fair Share', text: 'Take what you need and pass the surplus on. I also teach it as Future Care, for those who come after us.' }
+];
+// The twelve principles are David Holmgren's; the words under each are ours.
+const principles = [
+  { img: vines, alt: 'Early sun over netted vines, with pines and mountains beyond', title: 'Observe and interact', text: 'Where do the sun, the wind, the water and the people already go? Spend time there before you draw anything.' },
+  { img: trench, alt: 'Water running along a freshly dug trench in yellow soil, beside young sunflowers', title: 'Catch and store energy', text: 'Keep what arrives in good times. At Lithos we dug swales along the contour, to catch what ran off the farm roads.' },
+  { img: harvest, alt: 'Carrots, beetroot, strawberries, tomatoes and an aubergine on a kitchen counter', title: 'Obtain a yield', text: 'The work has to feed someone. A good harvest gives you the heart to carry on.' },
+  { img: young, alt: 'Fresh green growth and small trees filling a clearing edged with logs', title: 'Apply self-regulation and accept feedback', text: 'See what came up and what died. Know when to hold back, and do it differently next season.' },
+  { img: sunflower, alt: 'A large yellow sunflower standing on bare, stony orange ground', title: 'Use and value renewable resources and services', text: 'Sun, gravity, plants and animals will do a great deal of the work, if you let them.' },
+  { img: logs, alt: 'Dark, freshly dug soil edged with logs, with a banana tree beside it', title: 'Produce no waste', text: 'At Kraaibosch the invasive trees we cleared became timber, mulch, compost and the edges of new beds.' },
+  { img: round, alt: 'Round vegetable beds edged in stone, with woodchip paths between them under tall pines', title: 'Design from patterns to details', text: 'Find the shape of the whole place first. What needs you every day goes near the door, and the wild corner goes furthest away.' },
+  { img: foodForest, alt: 'Bananas, vegetables and young trees growing together in a sunny clearing', title: 'Integrate rather than segregate', text: 'Put things where they can help each other. In a food forest, tall trees, fruit, shrubs and herbs share the light and the ground.' },
+  { img: trays, alt: 'Trays of seedlings on a long bench made of wine barrels, in a shade cloth nursery', title: 'Use small and slow solutions', text: 'Try it in one bed. See what the season does with it, then grow what worked.' },
+  { img: terraces, alt: 'Terraces of herbs, shrubs and orange pincushion flowers behind a low wall set with river stones', title: 'Use and value diversity', text: 'Plant many kinds of things. If one fails in a hard year, others carry the garden through.' },
+  { img: pond, alt: 'A still pond with young shrubs around it and forest behind', title: 'Use edges and value the marginal', text: 'Where water meets bank, or forest meets field, more kinds of life can meet. Give a garden more of those places.' },
+  { img: cleared, alt: 'Bare mulched ground between tall gum trees, with the first beds marked out', title: 'Creatively use and respond to change', text: 'I first came to Kraaibosch three months after a fire. The food forest began on ground like this.' }
+];
+const at = (i: number, r: number) => { const a = (i * 30 - 90) * Math.PI / 180; return { x: +(300 + r * Math.cos(a)).toFixed(1), y: +(300 + r * Math.sin(a)).toFixed(1) }; };
+const rings = [{ x: 300, y: 252, c: '#b0c478' }, { x: 342, y: 325, c: '#e77735' }, { x: 258, y: 325, c: '#fffdf6' }];
+---
+<section class="pmc" id="permaculture" aria-labelledby="pmc-title">
+  <div class="pmc-head">
+    <div>
+      <p class="tag">Where it began for me</p>
+      <h2 class="h3" id="pmc-title">Permaculture design</h2>
+    </div>
+    <div class="prose">{words.map((w) => <p set:html={link(w)} />)}</div>
+  </div>
+  <div class="pmc-map">
+    <!-- Our own drawing: the ethics in the middle, the principles around them. The lists beside it say the same in words. -->
+    <svg class="pmc-wheel" viewBox="0 0 600 600" aria-hidden="true">
+      <circle cx="300" cy="300" r="246" class="w-ring" />
+      {principles.map((_, i) => { const o = at(i, 246), n = at(i, 146); return <line x1={n.x} y1={n.y} x2={o.x} y2={o.y} class="w-ray" />; })}
+      {rings.map((r) => <circle cx={r.x} cy={r.y} r="82" fill={r.c} class="w-ethic" />)}
+      <text x="300" y="214">Earth</text><text x="300" y="237">Care</text>
+      <text x="382" y="344">People</text><text x="382" y="367">Care</text>
+      <text x="218" y="344">Fair</text><text x="218" y="367">Share</text>
+      {principles.map((_, i) => { const p = at(i, 246); return (
+        <a href={`#principle-${i + 1}`} tabindex="-1" data-p={i + 1}><circle cx={p.x} cy={p.y} r="34" /><text x={p.x} y={p.y + 9}>{i + 1}</text></a>
+      ); })}
+    </svg>
+    <div>
+      <h3 class="h5">Three ethics</h3>
+      <dl class="pmc-ethics">{ethics.map((e) => <div><dt>{e.name}</dt><dd>{e.text}</dd></div>)}</dl>
+      <h3 class="h5">Twelve principles</h3>
+      <ol class="pmc-names">{principles.map((p, i) => <li><a href={`#principle-${i + 1}`} data-p={i + 1}><span>{i + 1}</span><b>{p.title}</b></a></li>)}</ol>
+    </div>
+  </div>
+  <div class="row">
+    <h3 class="h5">The principles in practice</h3>
+    <div class="row-side">
+      <button type="button" class="round" data-pmc="-1" aria-label="Previous principles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+      <button type="button" class="round" data-pmc="1" aria-label="More principles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+    </div>
+  </div>
+  <ol class="pmc-track" tabindex="0" aria-label="The twelve permaculture principles in practice">
+    {principles.map((a, i) => (
+      <li id={`principle-${i + 1}`}>
+        <Image src={a.img} alt={a.alt} widths={[340, 680]} sizes="(max-width: 560px) 74vw, 340px" />
+        <h4><span>{i + 1}</span> {a.title}</h4>
+        <p>{a.text}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="pmc-credit">Photos: Chris Nash, at Lithos and Kraaibosch, 2015 to 2025. The twelve principles are <a href="https://permacultureprinciples.com/permaculture-principles/">David Holmgren’s</a>; the words under them are mine.</p>
+</section>
+<script>
+  const track = document.querySelector<HTMLElement>('.pmc-track');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-pmc]');
+  if (track) {
+    const update = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      buttons.forEach((b) => { b.disabled = b.dataset.pmc === '-1' ? track.scrollLeft < 4 : track.scrollLeft > end - 4; });
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({ left: Number(b.dataset.pmc) * ((track.querySelector('li')?.offsetWidth ?? 340) + 16), behavior: calm ? 'auto' : 'smooth' });
+    }));
+    // The map moves the row sideways and brings it into view; pointing at a name lights its number.
+    document.querySelectorAll<HTMLElement>('.pmc-map [data-p]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const card = document.getElementById(`principle-${a.dataset.p}`);
+        if (!card) return;
+        e.preventDefault();
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        track.scrollLeft += card.getBoundingClientRect().left - track.getBoundingClientRect().left - parseFloat(getComputedStyle(track).paddingLeft);
+        track.scrollIntoView({ block: 'center', behavior });
+        track.querySelector('.on')?.classList.remove('on');
+        card.classList.add('on');
+        track.focus({ preventScroll: true });
+      });
+      const light = (on: boolean) => () => document.querySelectorAll(`.pmc-map [data-p="${a.dataset.p}"]`).forEach((x) => x.classList.toggle('lit', on));
+      a.addEventListener('pointerenter', light(true)); a.addEventListener('pointerleave', light(false));
+      a.addEventListener('focus', light(true)); a.addEventListener('blur', light(false));
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>

@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import LetterCta from '../../components/LetterCta.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
+import { SITE } from '../../config';
+import { linker } from '../../data/links';
+import { offers, type Offer } from '../../data/offers';
+
+export function getStaticPaths() {
+  return offers.map((o) => ({ params: { slug: o.slug }, props: { o } }));
+}
+const { o } = Astro.props as { o: Offer };
+const others = offers.filter((x) => x.slug !== o.slug);
+const path = `/work-with-me/${o.slug}/`;
+const link = linker(path, o.ground.links.map(([, href]) => href));
+// Restoration work is contracted by Greenpop, so Greenpop is the provider there.
+const provider = o.slug === 'consulting-with-greenpop' ? { '@type': 'Organization', name: 'Greenpop Foundation', url: SITE.greenpop } : { '@id': `${SITE.url}/#chris` };
+const service = { '@type': 'Service', name: o.title, description: o.lead, provider, areaServed: 'Africa' };
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(o.subject)}`;
+---
+<Site title={o.title} description={o.lead} path={path} parent={['Work with me', '/work-with-me/']} image={o.photo} schema={{ mainEntity: service }}>
+  <section class="work-head">
+    <Image src={o.photo.img} alt={o.photo.alt} widths={[700, 1100, 1441]} sizes="(max-width: 900px) 100vw, 60vw" loading="eager" fetchpriority="high" style={o.photo.focus && `object-position:${o.photo.focus}`} />
+    <div>
+      <p><a class="tag on-dark" href="/work-with-me/">Work with me</a></p>
+      <Icon name={o.icon} class="big" />
+      <h1 class:list={{ long: o.title.length > 28 }}>{o.title}</h1>
+      <p class="lead">{o.lead}</p>
+      <p><a class="btn light" href={mail}>{o.button}</a></p>
+    </div>
+  </section>
+
+  <section class="work-body">
+    <dl>
+      {o.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      {o.photo.credit && <div><dt>Photo</dt><dd>{o.photo.credit.replace('Photo: ', '')}</dd></div>}
+    </dl>
+    <div class="prose">{o.body.map((t) => <p set:html={link(t)} />)}</div>
+  </section>
+
+  <section class="services">
+    <h2 class="h3">{o.servicesTitle}</h2>
+    <ul>
+      {o.services.map((s) => (
+        <li>
+          <div><h3>{s.title}</h3><p class="format">{s.format}</p></div>
+          <p>{s.text}</p>
+          <div class="leave"><h4>You leave with</h4><p>{s.leave}</p></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="learned">
+    <h2 class="h3">{o.stepsTitle}</h2>
+    <ol>{o.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+  </section>
+
+  <section class="work-body">
+    <h2 class="h4">{o.ground.title}</h2>
+    <div class="prose">
+      {o.ground.body.map((t) => <p set:html={link(t)} />)}
+      <p class="btns">{o.ground.links.map(([label, href]) => <a class="btn dark" href={href}>{label} →</a>)}</p>
+    </div>
+  </section>
+
+  <section class="send">
+    <div>
+      <h2 class="h3">Write to me.</h2>
+      <p>One email is enough. These four things help me to give you a useful answer.</p>
+      <a class="btn light" href={mail}>{o.button}</a>
+      <p class="address">{SITE.email}</p>
+    </div>
+    <ul>{o.send.map((t) => <li>{t}</li>)}</ul>
+  </section>
+
+  <section class="related">
+    <h2 class="h4">Other ways to work together</h2>
+    <div class="card-row">
+      {others.map((x) => <PhotoCard href={`/work-with-me/${x.slug}/`} photo={x.photo} icon={x.icon} title={x.title} />)}
+    </div>
+  </section>
+  <LetterCta />
+</Site>

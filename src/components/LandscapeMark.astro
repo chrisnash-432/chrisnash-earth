@@ -1,0 +1,46 @@
+---
+// The four landscape pictures: one round drawing each, in the colour of its card on Home.
+// Decorative, so the words beside them carry the meaning.
+interface Props { name: string; class?: string; }
+const { name, class: className } = Astro.props;
+const around = [0, 45, 90, 135, 180, 225, 270, 315];
+const veins = [[60, 82, 80, 66], [60, 82, 40, 66], [60, 63, 80, 46], [60, 63, 40, 46], [60, 45, 71, 34], [60, 45, 49, 34]];
+---
+<span class:list={['land-mark', className]} aria-hidden="true">
+  <svg viewBox="0 0 120 120">
+    {name === 'inner' && (<>
+      <rect width="120" height="120" fill="#e5e8aa" />
+      <g fill="none" stroke="#8d9d60" stroke-width="1.6"><circle cx="60" cy="42" r="25" /><circle cx="60" cy="42" r="35" /><circle cx="60" cy="42" r="46" /></g>
+      <circle cx="60" cy="42" r="15" fill="#23271b" />
+      <path d="M4 122C16 84 38 66 60 66s44 18 56 56z" fill="#747b2d" />
+      <path d="M60 114V92" fill="none" stroke="#e5e8aa" stroke-width="3" stroke-linecap="round" />
+      <path d="M60 96c-1-10-8-15-17-15 0 10 7 16 17 15zM60 92c0-10 7-16 16-16 1 10-6 17-16 16z" fill="#e5e8aa" />
+      <circle cx="60" cy="114" r="4.5" fill="#e77735" />
+    </>)}
+    {name === 'outer' && (<>
+      <rect width="120" height="120" fill="#b0c478" />
+      <circle cx="84" cy="34" r="12" fill="#e77735" />
+      <path d="M-4 84 30 40l13 15 13-19 36 42 32-6v52H-4z" fill="#747b2d" />
+      <path d="m30 40 13 15 13-19 12 14-9 8-6-6-9 12-9-9-10 9-5-1z" fill="#e5e8aa" />
+      <path d="M-4 82c30-12 52 4 70 2s36-14 58-10v50H-4z" fill="#4f5b22" />
+      <path d="M62 84c14 5-22 9-14 16 6 5 24 7 18 22h26c2-19-24-19-26-25-1-5 12-8-4-13z" fill="#e5e8aa" />
+    </>)}
+    {name === 'regenerative-culture' && (<>
+      <rect width="120" height="120" fill="#747b2d" />
+      <g fill="none" stroke="#b0c478" stroke-width="1.6"><circle cx="60" cy="60" r="18" /><circle cx="60" cy="60" r="50" /></g>
+      {around.map((a) => (
+        <g transform={`rotate(${a} 60 60)`}><ellipse cx="60" cy="24" rx="11" ry="5.5" fill="#e5e8aa" /><circle cx="60" cy="26" r="5.5" fill="#23271b" /></g>
+      ))}
+      <path d="M60 48c8 7 10 11 10 15a10 10 0 0 1-20 0c0-4 2-8 10-15z" fill="#e77735" />
+    </>)}
+    {name === 'nature-tech' && (<>
+      <rect width="120" height="120" fill="#6f5a4b" />
+      <g transform="rotate(24 60 60)">
+        <path d="M60 8c36 24 40 62 0 92C20 70 24 32 60 8z" fill="#b0c478" />
+        <g fill="none" stroke="#23271b" stroke-width="2.6" stroke-linecap="round"><path d="M60 114V24" />{veins.map(([a, b, c, d]) => <path d={`M${a} ${b} ${c} ${d}`} />)}</g>
+        {veins.map(([, , x, y], i) => <circle cx={x} cy={y} r="4.6" fill={i % 3 === 0 ? '#e77735' : '#23271b'} />)}
+        <circle cx="60" cy="24" r="4.6" fill="#e77735" />
+      </g>
+    </>)}
+  </svg>
+</span>

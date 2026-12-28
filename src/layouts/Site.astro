@@ -1,0 +1,81 @@
+---
+// Layout for the 2026 redesign by Meredith Detko. Every page uses it.
+import Head, { type Props } from '../components/Head.astro';
+import EmailField from '../components/EmailField.astro';
+import { SITE } from '../config';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/inter';
+import '../styles/site.css';
+
+const { path = '/' } = Astro.props as Props;
+const nav = [
+  { label: 'Field Notes', href: '/#field-notes' },
+  { label: 'Letters', href: '/letters/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Work with me', href: '/work-with-me/' }
+];
+const current = (href: string) => (!href.includes('#') && path.startsWith(href) ? 'page' : undefined);
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <Head {...Astro.props} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="logo" href="/" aria-label="Chris Nash, home">Chris : Nash</a>
+    <nav class="wide" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+    </nav>
+    <a class="btn light" href="#letter">Subscribe to letters</a>
+    <details class="narrow">
+      <summary>Menu</summary>
+      <nav aria-label="Main, small screens">
+        {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+        <a href="#letter">Subscribe to letters</a>
+      </nav>
+    </details>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <div class="foot-form">
+        <h2 class="mini">Subscribe to the letters</h2>
+        <EmailField id="email-footer" note={`One letter a month. ${SITE.antiSpam}`} />
+      </div>
+      <nav aria-label="Inner and outer landscapes">
+        <h2 class="mini">Inner &amp; outer landscapes</h2>
+        <a href="/letters/">Letters</a>
+        <a href="/#field-notes">Field Notes</a>
+        <a href="/work-with-me/">Work with me</a>
+        <a href="/about/">About</a>
+        <a href={`mailto:${SITE.email}`}>Contact</a>
+      </nav>
+      <nav aria-label="Field notes">
+        <h2 class="mini">Field notes</h2>
+        <a href="/projects/kraaibosch/">Kraaibosch</a>
+        <a href="/projects/syntropic-agroforestry/">Syntropic Agroforestry</a>
+        <a href="/projects/mulanje/">Mulanje</a>
+        <a href="/projects/uilenkraal/">Uilenkraal</a>
+        <a href="/projects/green-zones/">Green Zones</a>
+      </nav>
+      <nav aria-label="Elsewhere">
+        <h2 class="mini">Elsewhere</h2>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a href={SITE.linkedin} rel="me">LinkedIn</a>
+        <a href={SITE.greenpop}>Greenpop</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </div>
+    <p class="wordmark" aria-hidden="true">Chris : Nash</p>
+    <div class="foot-line">
+      <span>© {new Date().getFullYear()} Chris Nash · Cape Town, South Africa</span>
+      <span>{SITE.tagline}</span>
+    </div>
+    <p class="foot-line">Designed with love by Meredith Detko</p>
+  </footer>
+</body>
+</html>

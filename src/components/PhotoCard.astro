@@ -1,0 +1,17 @@
+---
+// A photo with words on it, the whole card a link. Used for threads and projects.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Picture } from '../data/work';
+interface Props { href: string; photo: Picture; title: string; text?: string; icon?: string; sizes?: string; }
+const { href, photo, title, text, icon, sizes = '(max-width: 560px) 92vw, 460px' } = Astro.props;
+---
+<a class="photo-card" href={href}>
+  <Image src={photo.img} alt="" widths={[460, 920]} sizes={sizes} class="cover" style={photo.focus && `object-position:${photo.focus}`} />
+  {icon && <Icon name={icon} class="big" />}
+  <div class="words">
+    <h3>{title}</h3>
+    {text && <p>{text}</p>}
+    <span class="go" aria-hidden="true">Read more →</span>
+  </div>
+</a>

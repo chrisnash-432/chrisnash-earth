@@ -1,117 +1,186 @@
 ---
-import Base from '../layouts/Base.astro';
-import NewsletterForm from '../components/NewsletterForm.astro';
-import Contour from '../components/Contour.astro';
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import LandscapeRow from '../components/LandscapeRow.astro';
+import LetterCta from '../components/LetterCta.astro';
+import { FACTS } from '../data/facts';
 import { SITE } from '../config';
+import bloom from '../assets/photos/cape-red-bloom.jpg';
+import portrait from '../assets/photos/chris-nash-portrait.jpg';
+import path from '../assets/photos/kiambu-path.jpg';
+import pool from '../assets/photos/mulanje-pool.jpg';
+import channel from '../assets/photos/kraaibosch-channel.jpg';
+import lithos from '../assets/photos/lithos-garden.jpg';
+import city from '../assets/photos/cape-town-last-light.jpg';
+import fern from '../assets/photos/garden-route-fern.jpg';
+import range from '../assets/photos/mulanje-range.jpg';
+import tree from '../assets/photos/crags-yellowwood.jpg';
+import valley from '../assets/photos/hogsback-valley.jpg';
+
+const gallery = [
+  { img: bloom, alt: 'A deep red flower opening from bare sand on the Cape Peninsula' },
+  { img: portrait, alt: 'Chris Nash in a green Greenpop shirt, smiling, with a sunlit forest garden behind' },
+  { img: path, alt: 'A red earth path between rows of bananas, vegetables, flowers and young trees near Nairobi' },
+  { img: pool, alt: 'A waterfall dropping into a clear rock pool below forest on Mulanje Mountain' }
+];
+
+// Meredith's design has eight cards. Two could be read in full; add the others here and they appear.
+const lineages = [
+  { img: range, title: 'Bioregioning', text: 'Working at the scale of a whole watershed, because flood, fire and drought do not stop at a fence. It begins with reading the place. Then come the people: gathering them, sharing what they know, and finding money that can stay in the region.', href: '/threads/bioregional-strategy/', more: 'How I work with bioregions' },
+  { img: tree, title: 'Kincentric leadership', text: 'Giving the more-than-human world a voice in our governance and decisions, so leadership weighs the well-being of all life. I was part of the first international pilot, from 2023 to 2025.', href: '/threads/regenerative-leadership/', more: 'What it brings to how I lead' }
+];
+
+const inner = [
+  { title: 'Depth psychology', text: 'Jungian depth psychology: the conscious and unconscious psyche, and individuation as a lifelong path toward one’s fullest self. It has run in parallel with my own healing and my work.', href: '/landscapes/inner/#depth-psychology', more: 'More on this' },
+  { title: 'The Work That Reconnects & living-systems thinkers', text: 'The work of Joanna Macy, Charles Eisenstein and Daniel Schmachtenberger, on holding grief, meaning and agency in a time of ecological unravelling.' },
+  { title: 'Indigenous knowledge systems & ways of knowing', text: 'Animist worldviews in which a human is part of a living, intelligent whole rather than its sole centre. Less a formal study than a remembering of ways of perceiving.', href: '/landscapes/inner/#ancient-wisdom', more: 'More on this' }
+];
+
+// Dates checked against Chris's training record (course mail, certificates and CVs), 28 December 2026.
+const training = [
+  { group: 'Land, food and settlement', items: [
+    { title: 'Permaculture Design Certificate', text: 'Permaculture South Africa, Addo, 2014. Three courses co-facilitated since' },
+    { title: 'Permaculture facilitators course', text: 'Hope Foundation, Eastern Cape, 2016' },
+    { title: 'Advanced mushroom cultivation', text: 'Mushroom Guru, 2017' },
+    { title: 'Ecovillage Design Education, Gaia Education and the Global Ecovillage Network', text: 'Gaia Ashram, Thailand, 2019. Co-facilitated the Economics module' }
+  ] },
+  { group: 'Sustainable development and bioregions', items: [
+    { title: 'The Age of Sustainable Development', text: 'Columbia University, online, 2014' },
+    { title: 'Social entrepreneurship', text: 'Copenhagen Business School, online, 2014 to 2015' },
+    { title: 'Urban planning tools for land restoration', text: 'Asian Institute of Technology and the G20 Global Land Initiative, 2024' },
+    { title: 'Regional Resilience Fellowship, Open Future Coalition', text: '2025 to 2026, with Greenpop' },
+    { title: 'Bioregioning in Practice 2.0, Gaia Education', text: '2026' }
+  ] },
+  { group: 'Leadership and inner development', items: [
+    { title: 'Conscious Living Program, School of Applied Jungian Studies', text: 'From 2016' },
+    { title: 'Kincentric Leadership programme', text: 'Auroville, India, and online, 2023 to 2025' },
+    { title: 'Theory U facilitation training, Ubuntu.Lab', text: '2024 to 2025' }
+  ] }
+];
 ---
-<Base
+<Site
   title="About"
-  description="Chris Nash is a restoration leader, agroecologist and regenerative-development practitioner based in Cape Town, South Africa. Head of Restoration at Greenpop."
+  description="Chris Nash is a restoration leader and agroecologist based in Cape Town, South Africa, working where ecological restoration and human development meet."
   path="/about/"
+  schema={{ '@type': 'ProfilePage', mainEntity: { '@id': `${SITE.url}/#chris` } }}
 >
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">About</p>
-      <h1 style="max-width:18ch">Restoration leader, agroecologist, <em>Capetonian</em>.</h1>
-      <p class="lede">
-        I'm Chris Nash. I work at the meeting point of ecological restoration and human
-        development: helping organisations and communities bring degraded landscapes back
-        to life, and paying attention to what that work does to the people doing it.
-      </p>
-    </div>
+  <section class="page-head">
+    <p class="tag">About</p>
+    <h1>Restoration leader, agroecologist, Capetonian.</h1>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">The work</span>
-        <h2>From one burnt hillside to four countries.</h2>
+  <div class="gallery">
+    {gallery.map((g) => <Image src={g.img} alt={g.alt} widths={[456, 912]} sizes="(max-width: 900px) 50vw, 25vw" loading="eager" />)}
+  </div>
+
+  <section class="statement">
+    <p class="tag">What I’m about</p>
+    <h2 class="h4">I’m Chris Nash. I help organisations and communities bring damaged land back to life, and I pay attention to what that work does to the people doing it.</h2>
+    <LandscapeRow />
+  </section>
+
+  <section class="splits">
+    <div class="split">
+      <Image src={lithos} alt="A circular vegetable garden at Lithos, with stone-edged beds and mulched paths under pine trees, in 2016" widths={[573, 1146]} sizes="(max-width: 900px) 92vw, 573px" />
+      <div>
+        <p class="tag">The journey</p>
+        <h2 class="h5">From a small wine farm to four countries.</h2>
+        <p>It began at <a href="/projects/lithos/">Lithos</a>, a small wine farm in Sir Lowry’s Pass outside Cape Town. From 2014 to 2018 I managed the vineyards, the cellar and the land, and learned <a href="/threads/ecological-design/#permaculture">permaculture</a> by doing it: swales to slow the water, a vegetable garden under the pines, a first food forest and a tree nursery. Bio-Harmonic Permaculture, my own practice, grew out of that ground.</p>
       </div>
-      <div class="prose">
-        <p>
-          The short version: after the 2018 Garden Route fires I spent years restoring a
-          hillside near Kraaibosch by hand. Eight hectares of invasives cleared, 4,500
-          indigenous trees planted, a food forest of four hundred trees across fifty
-          species. That work grew into the Pachamama Project, and the conviction at the
-          centre of everything I do now: land and people regenerate together, or not at all.
-        </p>
-        <p>
-          Today I'm Head of Restoration at <a href={SITE.greenpop}>Greenpop</a>, where I
-          help run nature-based-solutions programmes across Southern Africa: forest
-          landscape restoration, urban greening and agroforestry. Through those programmes
-          and their partners, around 30,000 trees a year go into the ground, along with
-          hundreds of community greening days and ten urban green zones across South
-          Africa's major cities.
-        </p>
+    </div>
+    <div class="split flip">
+      <Image src={channel} alt="A water channel full after rain, running through green growth toward young trees at Kraaibosch on the Garden Route" widths={[573, 1146]} sizes="(max-width: 900px) 92vw, 573px" />
+      <div>
+        <p>Trees from that nursery went with me to the Garden Route. I first came to <a href="/projects/kraaibosch/">Kraaibosch</a> about three months after the 2018 fires, and spent years in that burnt forest. By hand, and with a great many helpers, we cleared more than a hectare of invasive trees and planted about 4,500, nearly all of them indigenous. Beside them we grew a young <a href="/threads/syntropic-agroforestry/">food forest</a> of about 400 trees of about 50 varieties. That forest became the home of the Pachamama Project. It taught me what I still work from: land and people regenerate together.</p>
       </div>
-      <div class="grid3" style="margin-top:40px">
-        <div>
-          <Contour variant="nairobi" coord="Nairobi, Kenya" height={140} />
-          <p style="font-size:14px;color:var(--ink-soft);margin-top:10px">A flagship syntropic-agroforestry site and training centre, built to be replicated.</p>
-        </div>
-        <div>
-          <Contour variant="mulanje" coord="Mulanje, Malawi" height={140} />
-          <p style="font-size:14px;color:var(--ink-soft);margin-top:10px">Bioregional strategy and restoration-economy value chains in a UNESCO cultural landscape.</p>
-        </div>
-        <div>
-          <Contour variant="uilenkraal" coord="Overberg, South Africa" height={140} />
-          <p style="font-size:14px;color:var(--ink-soft);margin-top:10px">Forest restoration and resilience around Africa's southernmost forest.</p>
-        </div>
+    </div>
+    <div class="split">
+      <Image src={city} alt="Last evening light on Table Mountain and Lion’s Head, seen across dark rock and sea" widths={[640, 1300, 2000]} sizes="(max-width: 900px) 170vw, 1210px" />
+      <div>
+        <p>Today I’m Head of Restoration at <a href={SITE.greenpop}>Greenpop</a>, where I help run programmes across Southern Africa that <a href="/projects/forests-for-life/">restore forests</a>, <a href="/projects/green-zones/">green city neighbourhoods</a> and grow food among trees. Through those programmes and their partners, around {FACTS.treesPerYear} trees a year go into the ground, along with hundreds of community greening days and ten urban green zones across South Africa’s major cities.</p>
+        <p>I think of all of it as one system. Trees need soil, water and neighbours who care. A team needs rest, clarity and each other. I try to change the conditions, so that both can keep growing after I leave.</p>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">The idea</span>
-        <h2>Inner &amp; Outer <em>Landscapes</em></h2>
-      </div>
-      <div class="prose">
-        <p>
-          Every restoration project I've been part of has taught the same lesson twice.
-          The land recovers through soil, water, species and time. The people recover
-          through meaning, connection, capability and each other. Neither holds without
-          the other. <strong>Inner &amp; Outer Landscapes</strong> is my name for
-          practising both restorations as one, and the
-          <a href="/letters/">monthly letters</a> are where the method is being built
-          in public.
-        </p>
-      </div>
-      <blockquote class="pull">"Collaboration is the cornerstone of effective community development."</blockquote>
+  <section class="band-sage">
+    <div class="row top-row">
+      <h2 class="h2">Inner &amp; Outer Landscapes</h2>
+      <p class="tag">The understanding</p>
     </div>
-  </section>
-
-  <section class="band deep">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">Threads I work across</span>
-      </div>
-      <div class="grid3">
-        <div class="card"><h3>Hands in soil</h3><p>Permaculture and syntropic agroforestry practice; years of restoration fieldwork from seedling to canopy.</p></div>
-        <div class="card"><h3>Delivery at scale</h3><p>Multi-country programme leadership: strategy, partnerships, monitoring and the unglamorous work of making restoration stand up to time.</p></div>
-        <div class="card"><h3>Cities and community</h3><p>Urban greening and community-led development across South Africa's major cities.</p></div>
-        <div class="card"><h3>The inner dimension</h3><p>Theory U, the Inner Development Goals and nature connection, woven into how teams and communities do the work.</p></div>
-        <div class="card"><h3>Bioregional thinking</h3><p>Baseline assessments and strategy that start from the whole place: ecology, culture, economy, governance.</p></div>
-        <div class="card dusk"><h3>African-rooted, globally fluent</h3><p>Working from Cape Town, across Southern and East Africa, in conversation with the global regeneration movement.</p></div>
+    <div class="wide-pair">
+      <Image src={fern} alt="A small bright fern growing out of thick moss in a Garden Route forest" widths={[807, 1441]} sizes="(max-width: 900px) 92vw, 807px" />
+      <div>
+        <p>Every restoration project I’ve been part of has taught the same lesson twice. The land recovers through soil, water, species and time. The people recover through meaning, connection, capability and each other. Neither holds without the other. Inner &amp; Outer Landscapes is my name for practising both restorations as one, and the <a href="/letters/">monthly letters</a> are where I am working it out in the open.</p>
+        <blockquote class="h5">“If there’s relationship, if you’re connecting with people … we’re walking our journeys and our paths together, side by side.”</blockquote>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label">Elsewhere</span>
+  <section class="lineages">
+    <p class="tag">The lineages behind the work</p>
+    <h2 class="h3">What shapes how I see a landscape.</h2>
+    <p>What I know comes from projects first, and from the teachers, courses and workshops along the way. These are some I keep going back to.</p>
+    <ul>
+      {lineages.map((l) => (
+        <li>
+          <Image src={l.img} alt="" widths={[573, 1146]} sizes="(max-width: 900px) 92vw, 690px" class="cover" />
+          <h3>{l.title}</h3>
+          <p>{l.text} <a href={l.href}>{l.more}</a></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="ground">
+    <div class="row top-row">
+      <h2 class="h3">The inner work the outer work asks of us.</h2>
+      <p class="tag">The ground beneath the work</p>
+    </div>
+    <p class="lead">These are the teachers and traditions that shape how I understand myself and my place in the world.</p>
+    <dl>
+      {inner.map((i) => <div><dt>{i.title}</dt><dd>{i.text}{i.href && <> <a href={i.href}>{i.more}</a></>}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="band-olive">
+    <div class="row top-row">
+      <h2 class="h3">Knowledge that moves with the work.</h2>
+      <p class="tag on-dark">An emerging edge</p>
+    </div>
+    <div class="wide-pair">
+      <Image src={valley} alt="Homes along a green valley below forested mountains at Hogsback in the Eastern Cape" widths={[807, 1600, 2000]} sizes="(max-width: 900px) 200vw, 1700px" />
+      <div>
+        <p>The newest part of my work is about knowledge, and how AI can help to look after it. How does something one person learns in the field reach the team, the organisation and the next valley, in time to help with a decision? I am <a href="/threads/nature-tech/">building systems for that</a>, mostly for environmental organisations and regional networks.</p>
+        <p>I think a lot about what this technology will do over time. So much power, money and energy is flowing into it. I want to try uses that help create the conditions for life to thrive, and to build and look after them together with the people they are for.</p>
       </div>
-      <div class="prose">
-        <p>
-          I'm most active on <a href={SITE.linkedin} rel="me">LinkedIn</a>, where the field
-          stories land first. For speaking, collaboration or consulting conversations,
-          email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. And the best way to
-          follow the work over time is the letter.
-        </p>
-      </div>
-      <NewsletterForm id="subscribe" compact={true} />
     </div>
   </section>
-</Base>
+
+  <section class="training">
+    <Image src={portrait} alt="" widths={[714, 1079]} sizes="(max-width: 900px) 100vw, 50vw" />
+    <div>
+      <p class="tag on-dark">Training &amp; credentials</p>
+      <h2 class="h4">Trained in permaculture, ecovillage and bioregional design</h2>
+      {training.map((g) => (
+        <section>
+          <h3>{g.group}</h3>
+          <ul>
+            {g.items.map((t) => (
+              <li><Icon name="sprout" /><div><h4>{t.title}</h4><p>{t.text}</p></div></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="connect">
+    <p class="tag">Let’s connect</p>
+    <h2 class="h4">I’m most active on LinkedIn, where the field stories land first. For speaking, advisory or collaboration, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. The best way to follow the work over time is the letter.</h2>
+    <a class="follow" href={SITE.linkedin} rel="me">Follow me on LinkedIn <Icon name="sprout" /></a>
+  </section>
+
+  <LetterCta />
+</Site>

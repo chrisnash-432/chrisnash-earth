@@ -6,18 +6,20 @@ export const SITE = {
   description:
     'Chris Nash is a restoration leader and agroecologist in Cape Town, South Africa. A monthly letter on ecological restoration, inner development and regenerative culture across Africa.',
   url: 'https://chrisnash.earth',
-  email: 'chris@chrisnash.earth',
+  email: 'hi@chrisnash.earth',
   linkedin: 'https://www.linkedin.com/in/christopher-nash-bba628266',
   greenpop: 'https://greenpop.org',
 
-  // Newsletter wiring. Leave kitFormAction empty until the Kit account exists;
-  // the form component then renders the personal-subscribe fallback instead of a dead form.
-  kitFormAction: '', // e.g. 'https://app.kit.com/forms/1234567/subscriptions'
+  // Newsletter wiring: Kit form "Website letters". Kit emails a confirmation link and
+  // nobody is on the list until they click it, then they land on /thanks/.
+  // Leave empty to fall back to an email to Chris.
+  kitFormAction: 'https://app.kit.com/forms/10396854/subscriptions',
   newsletterName: 'Inner & Outer Landscapes',
   newsletterPromise: 'One letter a month. Read in five minutes.',
   antiSpam: 'No noise, no selling, unsubscribe anytime.',
 
   // Role anchor shown near the hero for cold visitors.
+  jobTitle: 'Head of Restoration',
   roleAnchor:
     'Head of Restoration at Greenpop · programmes across South Africa, Malawi, Kenya and Sierra Leone'
 };

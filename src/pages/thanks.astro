@@ -1,19 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
+import LetterCta from '../components/LetterCta.astro';
 ---
-<Base title="Welcome" description="You're on the list for Inner & Outer Landscapes." path="/thanks/">
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">Welcome, traveller</p>
-      <h1 style="max-width:20ch">You're in. The next letter <em>finds you</em>.</h1>
-      <p class="lede">
-        One letter a month: the inner landscape, the outer landscape, and the
-        culture they're growing. While you wait, the first letter is a good place to
-        stand.
-      </p>
-      <p style="margin-top:30px">
-        <a class="btn" href="/letters/001-starting-with-nothing/">Read Letter No. 001</a>
-      </p>
-    </div>
+<Site noindex title="Welcome" description="You're on the list for Inner & Outer Landscapes." path="/thanks/">
+  <section class="page-head note-page">
+    <p class="tag">Welcome, traveller</p>
+    <h1>You're in. The next letter finds you.</h1>
+    <p class="lead">One letter a month: the inner landscape, the outer landscape, and the culture they're growing. While you wait, the first letter is a good place to stand.</p>
+    <p class="btns"><a class="btn dark" href="/letters/001-starting-with-nothing/">Read Letter No. 001</a></p>
   </section>
-</Base>
+  <LetterCta />
+</Site>

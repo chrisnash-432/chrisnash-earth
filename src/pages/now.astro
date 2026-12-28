@@ -1,5 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
+import LetterCta from '../components/LetterCta.astro';
 import { getCollection, render } from 'astro:content';
 
 const entries = (await getCollection('now')).sort(
@@ -10,36 +11,25 @@ const rendered = await Promise.all(
 );
 const updated = entries[0]?.data.date;
 ---
-<Base
+<Site
   title="Now"
-  description="What Chris Nash is working on right now: live restoration projects, the fortnightly letters, and where the work is this season."
+  description="What Chris Nash is working on right now: live restoration projects, the letters, and where the work is this season."
   path="/now/"
 >
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">Now</p>
-      <h1 style="max-width:20ch">What the work is, <em>this season</em>.</h1>
-      <p class="lede">
-        A living page, updated as the season moves.
-        {updated && <> Last updated {updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</>}
-      </p>
-    </div>
+  <section class="page-head">
+    <p class="tag">Now</p>
+    <h1>What the work is, this season.</h1>
+    {updated && <p class="lead">Last updated {updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>}
   </section>
-
-  <section class="band">
-    <div class="wrap">
+  <section class="ground">
+    <dl>
       {rendered.map(({ e, Content }) => (
-        <div class="now-entry">
-          <div class="when">
-            {e.data.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
-            {e.data.place && <span class="place">{e.data.place}</span>}
-          </div>
-          <div class="body">
-            <h3 style="margin-bottom:8px">{e.data.title}</h3>
-            <Content />
-          </div>
+        <div>
+          <dt>{e.data.title}<p class="fine">{e.data.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}{e.data.place && ` · ${e.data.place}`}</p></dt>
+          <dd><Content /></dd>
         </div>
       ))}
-    </div>
+    </dl>
   </section>
-</Base>
+  <LetterCta />
+</Site>

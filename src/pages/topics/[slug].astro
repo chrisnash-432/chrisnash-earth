@@ -1,0 +1,85 @@
+---
+// A topic page: one subject in depth, from Chris's own practice, with its sources named.
+import { Image } from 'astro:assets';
+import Site from '../../layouts/Site.astro';
+import LetterCta from '../../components/LetterCta.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
+import { topics, type Topic } from '../../data/topics';
+import { project, thread } from '../../data/work';
+import Diagram from '../../components/Diagram.astro';
+import { linker } from '../../data/links';
+
+export function getStaticPaths() {
+  return topics.map((t, i) => ({ params: { slug: t.slug }, props: { t, next: topics[(i + 1) % topics.length] } }));
+}
+const { t, next } = Astro.props as { t: Topic; next: Topic };
+const path = `/topics/${t.slug}/`;
+const link = linker(path);
+---
+<Site title={t.title} description={t.lead} path={path} image={t.photo} schema={{ about: t.title }}>
+  <section class="work-head">
+    <Image src={t.photo.img} alt={t.photo.alt} widths={[700, 1100, 1441]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" style={t.photo.focus && `object-position:${t.photo.focus}`} />
+    <div>
+      <p><span class="tag on-dark">From the field</span></p>
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="work-body">
+    <div>
+      <h2 class="h4">{t.opening.title}</h2>
+      <nav class="on-page" aria-label="On this page">
+        <ul>{t.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ul>
+      </nav>
+    </div>
+    <div class="prose">{t.opening.body.map((p) => <p set:html={link(p)} />)}</div>
+  </section>
+
+  {t.sections.map((s) => (
+    <section class="chapter" id={s.id}>
+      <div><h2 class="h4">{s.title}</h2></div>
+      <div class="chapter-words">
+        <div class="prose">{s.body.map((p) => <p set:html={link(p)} />)}</div>
+        {s.steps && <ol class="steps">{s.steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>}
+        {s.link && <p class="chapter-link"><a class="btn dark" href={s.link[1]}>{s.link[0]} →</a></p>}
+      </div>
+      {s.diagrams && <div class="d-set">{s.diagrams.map((d) => <Diagram kind={d} />)}</div>}
+      {s.figures && (
+        <div class="figures">
+          {s.figures.map((f) => (
+            <figure>
+              <Image src={f.img} alt={f.alt} widths={[700, 1300, 2000]} sizes="(max-width: 900px) 92vw, 1392px" />
+              <figcaption>{f.caption} {f.zoom && <a href={f.img.src} target="_blank" rel="noopener">See it larger<span class="vh">: {f.caption}</span></a>}{f.credit && <small>{f.credit}</small>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+  ))}
+
+  <section class="learned">
+    <h2 class="h3">{t.learned.title}</h2>
+    <ol>{t.learned.items.map((l) => <li><h3>{l.title}</h3><p>{l.text}</p></li>)}</ol>
+  </section>
+
+  <section class="question">
+    <p class="tag">A question I am carrying</p>
+    <p class="h4">{t.open}</p>
+    {t.offer && <p class="onward"><a class="btn dark" href={t.offer[1]}>{t.offer[0]} →</a></p>}
+  </section>
+
+  <section class="related">
+    <h2 class="h4">Where it touches the ground</h2>
+    <div class="card-row">
+      {t.projects.map(project).map((p) => <PhotoCard href={`/projects/${p.slug}/`} photo={p.photo} title={p.card} />)}
+      {t.threads.slice(0, 4 - t.projects.length).map(thread).map((h) => <PhotoCard href={`/threads/${h.slug}/`} photo={h.photo} icon={h.icon} title={h.title} />)}
+    </div>
+    {next.slug !== t.slug && <p class="onward"><a class="btn dark" href={`/topics/${next.slug}/`}>Next topic: {next.title} →</a></p>}
+    <div class="sources">
+      <h2>Where this comes from</h2>
+      <ul>{t.sources.map(([text, href]) => <li>{href ? <a href={href}>{text}</a> : text}</li>)}</ul>
+    </div>
+  </section>
+  <LetterCta />
+</Site>

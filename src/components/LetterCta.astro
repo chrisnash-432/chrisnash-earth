@@ -1,0 +1,16 @@
+---
+// The closing invitation to the letter, the same on every page.
+import { Image } from 'astro:assets';
+import EmailField from './EmailField.astro';
+import { SITE } from '../config';
+import fynbos from '../assets/photos/cape-fynbos-sunset.jpg';
+---
+<section class="cta" id="letter">
+  <div>
+    <Image src={fynbos} alt="" widths={[1000, 1700, 2560]} sizes="(max-width: 900px) 300vw, 116vw" class="cover" />
+    <p class="tag on-dark">The letter</p>
+    <h2 class="h3">Follow the work, one letter at a time.</h2>
+    <p>{SITE.newsletterPromise}</p>
+    <EmailField id="email-letter" tone="light" />
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+// A sideways row of photos at one height, each keeping its own shape. Works by touch, wheel, keys and buttons.
+import { Image } from 'astro:assets';
+import type { Reel } from '../data/reels';
+interface Props { reel: Reel; title: string; heading?: string; light?: boolean; }
+const { reel, title, heading = 'In pictures', light = false } = Astro.props;
+---
+<section class:list={['reel', { light }]} aria-labelledby="reel-title">
+  <div class="row">
+    <div>
+      <h2 class="h4" id="reel-title">{heading}</h2>
+      <p>{reel.intro}</p>
+    </div>
+    <div class="reel-side">
+      <button type="button" class="round" data-reel="-1" aria-label="Previous pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+      <button type="button" class="round" data-reel="1" aria-label="More pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+    </div>
+  </div>
+  <ul class="reel-track" tabindex="0" aria-label={`Pictures of ${title}`}>
+    {reel.frames.map((f) => (
+      <li style={`--ar:${(f.img.width / f.img.height).toFixed(3)}`}>
+        <figure>
+          <Image src={f.img} alt={f.alt} widths={[480, 960]} sizes={`(max-width: 700px) ${Math.round(Math.min(86, 58 * f.img.width / f.img.height * 1.4))}vw, ${Math.round(500 * Math.min(1.78, f.img.width / f.img.height))}px`} />
+          <figcaption>{f.caption}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+  <p class="reel-credit">{reel.credit}</p>
+</section>
+<script>
+  const track = document.querySelector<HTMLElement>('.reel-track');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-reel]');
+  if (track) {
+    const update = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      buttons.forEach((b) => { b.disabled = b.dataset.reel === '-1' ? track.scrollLeft < 4 : track.scrollLeft > end - 4; });
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({ left: Number(b.dataset.reel) * track.clientWidth * 0.7, behavior: calm ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>

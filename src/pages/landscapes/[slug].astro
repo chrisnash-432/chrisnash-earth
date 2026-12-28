@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import Site from '../../layouts/Site.astro';
+import LandscapeMark from '../../components/LandscapeMark.astro';
+import LetterCta from '../../components/LetterCta.astro';
+import Landscapes from '../../components/Landscapes.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
+import { linker } from '../../data/links';
+import { landscapes, type Landscape } from '../../data/landscapes';
+import { thread } from '../../data/work';
+
+export function getStaticPaths() {
+  return landscapes.filter((l) => l.page).map((l) => ({ params: { slug: l.slug }, props: { l } }));
+}
+const { l } = Astro.props as { l: Landscape };
+const p = l.page!;
+const link = linker(l.href);
+---
+<Site title={l.title} description={p.lead} path={l.href} parent={['Landscapes', '/#landscapes']} image={p.photo}>
+  <section class="work-head">
+    <Image src={p.photo.img} alt={p.photo.alt} widths={[700, 1100, 1441]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" style={p.photo.focus && `object-position:${p.photo.focus}`} />
+    <div>
+      <p><a class="tag on-dark" href="/#landscapes">One of four landscapes</a></p>
+      <LandscapeMark name={l.slug} />
+      <h1>{l.title}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </section>
+
+  <section class="work-body">
+    <div>
+      <h2 class="h4">What it means to me</h2>
+      {p.photo.credit && <p class="photo-credit">Picture: {p.photo.credit}</p>}
+    </div>
+    <div class="prose">{p.body.map((t) => <p set:html={link(t)} />)}</div>
+  </section>
+
+  <section class="said">
+    <figure>
+      <blockquote class="h3">“{p.quote}”</blockquote>
+      <figcaption>From a conversation about origins, October 2026</figcaption>
+    </figure>
+  </section>
+
+  <section class="learned">
+    <h2 class="h3">{p.partsTitle}</h2>
+    <ol>{p.parts.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p>{x.link && <p><a href={x.link[1]}>{x.link[0]} →</a></p>}</li>)}</ol>
+  </section>
+
+  {p.path && (
+    <section class="path">
+      <header>
+        <h2 class="h3">{p.path.title}</h2>
+        <p>{p.path.text}</p>
+        <ol>{p.path.strands.map((s) => <li><a href={`#${s.id}`}><span>{s.step}</span>{s.title}</a></li>)}</ol>
+      </header>
+      {p.path.strands.map((s) => (
+        <article id={s.id}>
+          <figure>
+            <Image src={s.photo.img} alt={s.photo.alt} widths={[480, 760, 1100]} sizes="(max-width: 900px) 92vw, 36vw" />
+            <figcaption>{s.photo.caption}</figcaption>
+          </figure>
+          <div>
+            <p class="tag">{s.step}</p>
+            <h3 class="h4">{s.title}</h3>
+            <div class="prose">{s.body.map((t) => <p set:html={link(t)} />)}</div>
+            <p class="ask"><span class="tag">A question to sit with</span>{s.ask}</p>
+            {s.links && <ul>{s.links.map(([name, href]) => <li><a href={href} rel="noopener">{name} →</a></li>)}</ul>}
+          </div>
+        </article>
+      ))}
+    </section>
+  )}
+
+  <section class="land-try">
+    <figure>
+      <Image src={p.second.img} alt={p.second.alt} widths={[573, 1146]} sizes="(max-width: 900px) 92vw, 50vw" />
+      <figcaption>{p.second.caption}</figcaption>
+    </figure>
+    <div>
+      <p class="tag">{p.tryTitle}</p>
+      <p class="h5">{p.tryText}</p>
+      <p><a class="btn dark" href={p.more[1]}>{p.more[0]} →</a></p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2 class="h4">Threads that run through it</h2>
+    <div class="card-row">
+      {p.threads.map(thread).map((t) => <PhotoCard href={`/threads/${t.slug}/`} photo={t.photo} icon={t.icon} title={t.title} />)}
+    </div>
+  </section>
+
+  <section class="related">
+    <h2 class="h4">The other landscapes</h2>
+    <Landscapes not={l.slug} />
+  </section>
+  <LetterCta />
+</Site>

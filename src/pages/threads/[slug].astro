@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import LetterCta from '../../components/LetterCta.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
+import { threads, project, type Thread } from '../../data/work';
+import Permaculture from '../../components/Permaculture.astro';
+import Landscapes from '../../components/Landscapes.astro';
+import { journey } from '../../data/journey';
+import Diagram from '../../components/Diagram.astro';
+import { topicsFor } from '../../data/topics';
+import { linker } from '../../data/links';
+import { sections } from '../../data/thread-sections';
+
+export function getStaticPaths() {
+  return threads.map((t, i) => ({ params: { slug: t.slug }, props: { t, next: threads[(i + 1) % threads.length] } }));
+}
+const { t, next } = Astro.props as { t: Thread; next: Thread };
+const path = `/threads/${t.slug}/`;
+const link = linker(path);
+const deeper = topicsFor(t.slug);
+---
+<Site title={t.title} description={t.lead} path={path} parent={['Threads', '/#threads']} image={t.photo}>
+  <section class="work-head">
+    <Image src={t.photo.img} alt={t.photo.alt} widths={[700, 1100, 1441]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" style={t.photo.focus && `object-position:${t.photo.focus}`} />
+    <div>
+      <p><a class="tag on-dark" href="/#threads">One of eight threads</a></p>
+      <Icon name={t.icon} class="big" />
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+    </div>
+  </section>
+
+  <section class="work-body">
+    <div>
+      <h2 class="h4">What {t.slug === 'nature-tech' ? 'nature tech' : t.title.toLowerCase()} means to me</h2>
+      {t.photo.credit && <p class="photo-credit">Picture: {t.photo.credit}</p>}
+    </div>
+    <div class="prose">{t.body.map((p) => <p set:html={link(p)} />)}</div>
+  </section>
+
+  {t.slug === 'ecological-design' && <Permaculture link={link} />}
+
+  {(sections[t.slug] ?? []).map((s) => (<>
+    <section class="chapter" id={s.id}>
+      <div>
+        {s.step && <p class="step-no"><a class="tag" href="#the-journey">Step {s.step} of {journey.length}</a></p>}
+        <h2 class="h4">{s.title}</h2>
+        {s.loop && <Diagram kind="loop" />}
+      </div>
+      <div class="chapter-words">
+        <div class="prose">{s.body.map((p) => <p set:html={link(p)} />)}</div>
+        {s.steps && <ol class="steps">{s.steps.map(([title, text, id]) => <li><h3>{id ? <a href={`#${id}`}>{title}</a> : title}</h3><p>{text}</p></li>)}</ol>}
+        {s.link && <p class="chapter-link"><a class="btn dark" href={s.link[1]}>{s.link[0]} →</a></p>}
+      </div>
+      {s.diagrams && <div class="d-set">{s.diagrams.map((d) => <Diagram kind={d} />)}</div>}
+      {s.figures && (
+        <div class="figures">
+          {s.figures.map((f) => (
+            <figure>
+              {s.link
+                ? <a href={s.link[1]} aria-label={`${s.link[0]}. Picture: ${f.alt}`}><Image src={f.img} alt="" class={f.img.height > f.img.width ? 'tall' : undefined} widths={[700, 1300, 2000]} sizes="(max-width: 900px) 92vw, 1392px" /></a>
+                : <Image src={f.img} alt={f.alt} class={f.img.height > f.img.width ? 'tall' : undefined} widths={[700, 1300, 2000]} sizes="(max-width: 900px) 92vw, 1392px" />}
+              <figcaption>{f.caption} {f.zoom && <a href={f.img.src} target="_blank" rel="noopener">See it larger<span class="vh">: {f.caption}</span></a>}{f.credit && <small>{f.credit}</small>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+  </>))}
+
+  {/* The bioregional journey already says how the work goes, step by step. */}
+  {t.slug !== 'bioregional-strategy' && (
+    <section class="learned">
+      <h2 class="h3">How I work with it</h2>
+      <ol>{t.how.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}</ol>
+    </section>
+  )}
+
+  <section class="question">
+    <p class="tag">A question I am carrying</p>
+    <p class="h4">{t.open}</p>
+  </section>
+
+  {deeper.length > 0 && (
+    <section class="related">
+      <h2 class="h4">Go deeper</h2>
+      <div class="card-row">{deeper.map((d) => <PhotoCard href={`/topics/${d.slug}/`} photo={d.photo} title={d.title} text={d.lead} />)}</div>
+    </section>
+  )}
+
+  <section class="related">
+    <h2 class="h4">Where it touches the ground</h2>
+    <div class="card-row">
+      {t.projects.map(project).map((p) => <PhotoCard href={`/projects/${p.slug}/`} photo={p.photo} title={p.card} />)}
+    </div>
+    <p class="onward"><a class="btn dark" href={`/threads/${next.slug}/`}>Next thread: {next.title} →</a></p>
+  </section>
+  {t.slug === 'nature-tech' && (
+    <section class="related">
+      <h2 class="h4">The other landscapes</h2>
+      <Landscapes not="nature-tech" />
+    </section>
+  )}
+  <LetterCta />
+</Site>

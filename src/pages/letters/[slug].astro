@@ -1,6 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
-import NewsletterForm from '../../components/NewsletterForm.astro';
+import Site from '../../layouts/Site.astro';
+import LetterCta from '../../components/LetterCta.astro';
+import pond from '../../assets/photos/garden-route-pond.jpg';
 import { SITE } from '../../config';
 import { getCollection, render } from 'astro:content';
 
@@ -12,42 +13,27 @@ const { letter } = Astro.props;
 const { Content } = await render(letter);
 const d = letter.data;
 const articleSchema = {
-  '@context': 'https://schema.org',
   '@type': 'Article',
   headline: d.title,
   datePublished: d.date.toISOString(),
-  author: { '@type': 'Person', name: 'Chris Nash', url: SITE.url },
-  publisher: { '@type': 'Person', name: 'Chris Nash' },
-  description: d.summary,
-  mainEntityOfPage: new URL(`/letters/${letter.id}/`, SITE.url).href
+  author: { '@id': `${SITE.url}/#chris` },
+  publisher: { '@id': `${SITE.url}/#chris` },
+  description: d.summary
 };
 ---
-<Base title={d.title} description={d.summary} path={`/letters/${letter.id}/`} ogType="article" schema={articleSchema}>
+<Site title={d.title} description={d.summary} path={`/letters/${letter.id}/`} ogType="article" parent={['Letters', '/letters/']} image={{ img: pond, alt: 'A still pond among young green growth at Kraaibosch on the Garden Route' }} schema={{ mainEntity: articleSchema }}>
   <article class="article">
-    <div class="wrap">
-      <p class="kicker">{SITE.newsletterName} · Letter No. {String(d.number).padStart(3, '0')}</p>
-      <h1 style="max-width:24ch">{d.title}</h1>
-      <p class="meta">
-        {d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} · Chris Nash · read in about 5 minutes
-      </p>
-      <div class="prose">
-        <Content />
-      </div>
-
-      {d.recommendation && (
-        <aside class="rec">
-          <span class="label">This letter's recommendation · {d.recommendation.kind}</span>
-          <div class="t">
-            {d.recommendation.url ? <a href={d.recommendation.url}>{d.recommendation.title}</a> : d.recommendation.title}
-          </div>
-          {d.recommendation.note && <p>{d.recommendation.note}</p>}
-        </aside>
-      )}
-
-      <div style="margin-top:56px;padding-top:36px;border-top:1px solid var(--line)">
-        <h2 style="font-size:24px">Get the next letter</h2>
-        <NewsletterForm id="subscribe" compact={true} />
-      </div>
-    </div>
+    <p class="tag">{SITE.newsletterName} · Letter No. {String(d.number).padStart(3, '0')}</p>
+    <h1 class="h3">{d.title}</h1>
+    <p class="fine">{d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} · Chris Nash · read in about 5 minutes</p>
+    <div class="prose"><Content /></div>
+    {d.recommendation && (
+      <aside class="rec">
+        <p class="tag">This letter’s recommendation · {d.recommendation.kind}</p>
+        <h2 class="h5">{d.recommendation.url ? <a href={d.recommendation.url}>{d.recommendation.title}</a> : d.recommendation.title}</h2>
+        {d.recommendation.note && <p>{d.recommendation.note}</p>}
+      </aside>
+    )}
   </article>
-</Base>
+  <LetterCta />
+</Site>

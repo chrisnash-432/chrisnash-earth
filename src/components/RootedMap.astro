@@ -1,0 +1,97 @@
+---
+// Africa in relief. Choosing a project in the list beside it flies the map to that project's places.
+// Terrain: Mapzen terrain tiles on AWS (SRTM, GMTED2010, ETOPO1). Coast, lakes and rivers: Natural Earth.
+import { Image } from 'astro:assets';
+import africa from '../assets/map/africa-relief.jpg';
+import south from '../assets/map/southern-africa-relief.jpg';
+import { at, overview, trips, type Mark } from '../data/places';
+
+const sets: [string, Mark[]][] = [['all', overview], ...Object.entries(trips).map(([k, t]) => [k, t.marks] as [string, Mark[]])];
+const box = ([w, n, e, s]: number[]) => { const a = at(w, n), b = at(e, s); return [a.x, a.y, b.x, b.y].map((v) => v.toFixed(2)).join(' '); };
+const nw = at(10, -12), se = at(42, -37.4);
+---
+<div class="stage" data-active="all">
+  <div class="world">
+    <Image src={africa} alt="" widths={[800, 1400, 2200]} sizes="(max-width: 900px) 120vw, 1400px" />
+    <Image src={south} alt="" class="near" widths={[1200, 2200]} sizes="(max-width: 900px) 1200px, 2200px" style={`left:${nw.x}%;top:${nw.y}%;width:${se.x - nw.x}%;height:${se.y - nw.y}%`} />
+  </div>
+  <div class="world pins">
+    {sets.map(([key, marks]) => (
+      <ul class="marks" data-set={key} aria-hidden={key === 'all' ? undefined : 'true'} aria-label={key === 'all' ? 'Places on the map' : undefined}>
+        {marks.map((m) => {
+          const p = at(m.lon, m.lat), dx = m.dx ?? 0, dy = m.dy ?? 0;
+          return (
+            <li class:list={['mark', m.side, { minor: m.minor }]} style={`left:${p.x.toFixed(3)}%;top:${p.y.toFixed(3)}%;--dx:${dx}px;--dy:${dy}px`}>
+              <b /><span>{m.label}</span>
+            </li>
+          );
+        })}
+      </ul>
+    ))}
+  </div>
+  <p class="map-note" aria-live="polite"><span data-note>Choose a project to see its places</span></p>
+</div>
+<script type="application/json" id="trips" set:html={JSON.stringify(Object.fromEntries(Object.entries(trips).map(([k, t]) => [k, { caption: t.caption, box: box(t.view) }])))} />
+<script>
+  const section = document.querySelector<HTMLElement>('.rooted');
+  const stage = section?.querySelector<HTMLElement>('.stage');
+  const data = document.getElementById('trips');
+  if (section && stage && data) {
+    const trips: Record<string, { caption: string; box: string }> = JSON.parse(data.textContent || '{}');
+    const world = stage.querySelector<HTMLElement>('.world')!;
+    const note = stage.querySelector<HTMLElement>('[data-note]')!;
+    const rest = note.textContent!;
+    const items = [...section.querySelectorAll<HTMLElement>('[data-trip]')];
+    const narrow = matchMedia('(max-width: 900px)');
+    let active = 'all', pinned = '', timer = 0;
+
+    const place = () => {
+      const W = stage.clientWidth, H = stage.clientHeight - (narrow.matches ? 48 : 0), ww = world.offsetWidth, wh = world.offsetHeight;
+      const [x0, y0, x1, y1] = (trips[active]?.box ?? '0 0 100 100').split(' ').map(Number);
+      const bw = ((x1 - x0) / 100) * ww, bh = ((y1 - y0) / 100) * wh;
+      const k = Math.min(W / bw, H / bh);
+      stage.style.setProperty('--k', String(k));
+      stage.style.setProperty('--tx', `${W / 2 - (((x0 + x1) / 200) * ww) * k}px`);
+      stage.style.setProperty('--ty', `${H / 2 - (((y0 + y1) / 200) * wh) * k}px`);
+    };
+    const show = (key: string) => {
+      const next = trips[key] ? key : 'all';
+      items.forEach((i) => {
+        const on = i.dataset.trip === key;
+        i.classList.toggle('on', on);
+      });
+      if (next === active) return;
+      active = next;
+      stage.dataset.active = next;
+      stage.querySelectorAll<HTMLElement>('.marks').forEach((m) => m.toggleAttribute('aria-hidden', m.dataset.set !== next));
+      stage.querySelectorAll<HTMLElement>('.marks[aria-hidden]').forEach((m) => m.setAttribute('aria-hidden', 'true'));
+      note.textContent = trips[next]?.caption ?? rest;
+      place();
+    };
+    const soon = (key: string, ms: number) => { clearTimeout(timer); timer = window.setTimeout(() => show(key), ms); };
+
+    items.forEach((i) => {
+      const key = i.dataset.trip!;
+      i.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !narrow.matches) soon(key, 140); });
+      const b = i.querySelector('a');
+      b?.addEventListener('focus', () => { if (b.matches(':focus-visible')) soon(key, 0); });
+      i.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) return; pinned = pinned === key ? '' : key; soon(pinned || 'all', 0); });
+    });
+    section.querySelector('ol')?.addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse' && !narrow.matches) soon(pinned || 'all', 350); });
+    section.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pinned = ''; soon('all', 0); } });
+
+    // On a phone the map stays at the top and follows the list as it scrolls.
+    let ticking = false;
+    const follow = () => {
+      ticking = false;
+      if (!narrow.matches) return;
+      const line = stage.getBoundingClientRect().bottom + 90;
+      const here = items.find((i) => { const r = i.getBoundingClientRect(); return r.top <= line && r.bottom > line; });
+      show(here?.dataset.trip ?? 'all');
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(follow); } }, { passive: true });
+    new ResizeObserver(place).observe(stage);
+    place();
+    requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('ready')));
+  }
+</script>
