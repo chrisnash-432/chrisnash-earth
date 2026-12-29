@@ -1,5 +1,6 @@
 // One event of the sky circle, opened: what it is, its themes, how the tradition reads it, and where it falls for the person. Asked for on 29 December 2026.
 // The first part is measured. Everything under "The tradition" is a reading, and is named as one.
+import * as Sm from './symbols.js';
 import * as K from './sky.js';
 import * as Rd from './readings.js';
 import * as Pr from './practice.js';
@@ -44,6 +45,6 @@ function yours(e,r){const c=Pr.ctx();if(!c.own)return`<p class="note"><button cl
   return L.length?`<h4>In your chart</h4><p>${esc(L.join(' '))}</p>`:g?'<h4>In your chart</h4><p>It is not close to any of your birth planets. With an exact birth time you would also see which part of life it falls in.</p>':''}
 // the words of one event. o: {today, page, near:[other events close by], nav}
 export function words(e,o){const r=read(e);if(!r)return'<p>Your birth details may have changed.</p>';return`<p class="sr-w">${e.kind==='mine'?'Your sky':'For everyone'}</p><h3 tabindex="-1">${esc(e.t)}</h3><p class="sr-d">${e.end?`${D(e.day,{day:'numeric',month:'long',year:'numeric'})} to ${D(e.end,{day:'numeric',month:'long',year:'numeric'})}`:D(e.day)}<small>${e.end&&e.day<=o.today&&e.end>=o.today?'happening now':near(e.end&&e.end<o.today?e.end:e.day,o.today)}</small></p>
-  <ul class="sr-t" aria-label="Themes">${[...new Set(r.themes)].map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p>${esc(r.what.trim())}</p><h4>The tradition</h4><p>${esc(r.say.trim())}</p><dl class="sr-g"><div><dt>At its best</dt><dd>${esc(r.best)}</dd></div><div><dt>Watch for</dt><dd>${esc(r.watch)}</dd></div></dl>${yours(e,r)}<p class="q">${esc(r.ask)}</p><div class="sr-a"><button class="lk" data-k="${esc(r.go[1])}">${esc(r.go[0])}</button></div>`}
+  ${Sm.card(Sy.symbol(e),false)}<ul class="sr-t" aria-label="Themes">${[...new Set(r.themes)].map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p>${esc(r.what.trim())}</p><h4>The tradition</h4><p>${esc(r.say.trim())}</p><dl class="sr-g"><div><dt>At its best</dt><dd>${esc(r.best)}</dd></div><div><dt>Watch for</dt><dd>${esc(r.watch)}</dd></div></dl>${yours(e,r)}<p class="q">${esc(r.ask)}</p><div class="sr-a"><button class="lk" data-k="${esc(r.go[1])}">${esc(r.go[0])}</button></div>`}
 // the same as a page of its own, for Plan ahead
 export const page=today=>k=>{const e=find(k);return e?`<div class="sr">${words(e,{today:today()})}<p class="note">The dates are measured. The themes are tradition, a way of looking and not a forecast.</p></div>`:'<h2>Not found</h2><p>Your birth details may have changed.</p>'};

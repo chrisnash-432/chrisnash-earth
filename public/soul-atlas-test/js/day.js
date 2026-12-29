@@ -1,6 +1,7 @@
 import {use as store_} from './local.js';
 // Today: one page a day, held by the moon. Everything else joins it as one signal, one doorway and one question.
 // Dates and positions are astronomy. Each meaning says which tradition it comes from.
+import * as Sm from './symbols.js';
 import * as Lk from './look.js';
 import {inView} from './idle.js';
 import * as A from 'astronomy-engine';
@@ -124,7 +125,7 @@ function draw(){const b=build(key),id='day-'+key,mid=b.m.id,int=Pr.val(mid,'inte
   <div class="read"><p>${esc(Vo.sky(b,[si,S[si]]))}</p><p>${esc(Vo.theme(b))}</p>${me?`<p class="mine">${esc(me[0])}</p>${me[1]==='none'?`<button class="go" data-dr="st">Tell a little of your story</button>`:''}`:''}</div>
   <div class="hand"><dl><div><dt>Carry</dt><dd>${h[0]}</dd></div><div><dt>Put down</dt><dd>${h[1]}</dd></div></dl><p class="note">${Vo.why(b,own)}</p></div>
   <section class="m"><h2>The Moon</h2><p>${turned}${b.turn>=0?'':(n=>`We are ${n===1?'a day':n+' days'} past ${SPAN[b.ph].split(' to ')[0]}, on the way to ${SPAN[b.ph].split(' to ')[1]}. `)(Math.max(1,Math.round((b.n-b.m.q[b.ph])/DAY)))}The Moon is in ${S[si]} until ${hm(t)} ${iso(t)===key?'today':iso(t)===iso(b.n+DAY)?(key===iso(Date.now())?'tomorrow':'the next day'):'on '+D(t,{weekday:'long'})}.</p>${int?`<p class="kept"><small>Your intention this moon</small>${esc(int)}</p>`:''}</section>
-  <section class="s"><h2>${esc(b.s.t)}</h2><small class="tag">${b.s.tag}</small><p>${esc(b.s.x)}</p>${also.length?`<p class="also">More quietly: ${also.map(q=>esc(low1(q.t))).join('; ')}.</p>`:''}<button class="go" data-dr="${b.s.go}">${b.s.go[0]==='@'?'See it':'Learn more'}</button></section>
+  <section class="s"><h2>${esc(b.s.t)}</h2><small class="tag">${b.s.tag}</small>${/^Astro/.test(b.s.tag)?Sm.card(Sm.read(b.s.t,b.n)):''}<p>${esc(b.s.x)}</p>${also.length?`<p class="also">More quietly: ${also.map(q=>esc(low1(q.t))).join('; ')}.</p>`:''}<button class="go" data-dr="${b.s.go}">${b.s.go[0]==='@'?'See it':'Learn more'}</button></section>
   <section class="z"><h2>${H().own?'Against your birth chart':'Around the zodiac'}</h2><small class="tag">Seasonal zodiac. Positions are measured, meanings are astrology</small>${(()=>{const M=moonDay(key);return M.length?`<h3>The Moon’s day</h3><ul class="md">${M.map(q=>`<li><time>${hm(q.t)}</time><button data-dr="${q.go}">${up1(q.x)}</button></li>`).join('')}</ul>`:`<p>${H().own?'The Moon makes no exact contact with your birth planets today, and stays in one sign.':'The Moon stays in one sign today.'}</p>`})()}
   <h3>Where everything stands</h3><ul class="zl">${b.ag.map(q=>`<li><button data-dr="p:${q.p}"><i style="color:${PCOL[q.p]}">${PGL[q.i]}</i><span><b>${q.p} in ${S[q.s]}, ${Math.floor(q.l%30)}°</b>${q.best?`<small>${up1(q.best.v)} your birth ${SKYN[q.best.j]}, ${q.best.e<.5?'almost exact':'within '+Math.ceil(q.best.e)+'°'}</small>`:''}</span></button></li>`).join('')}</ul>${H().own?H().MUSE?'<p class="note">Your birth time is a guess, so times that touch your chart are close, not exact.</p>':'':''}</section>
   <section class="d"><h2>${esc(b.door.t)}</h2><small class="tag">${b.door.tag||'Number tradition'}</small><p>${esc(b.door.x)}</p><button class="go" data-dr="${b.door.go}">${b.door.l}</button></section>
