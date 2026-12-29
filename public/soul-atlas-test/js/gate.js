@@ -146,7 +146,7 @@ export const view = () => !now() ? '' : `<div id="account"><h3>Your account</h3>
   <div class="acc"><button data-acc="down">Download everything I wrote</button><button data-acc="up">Bring in a download</button><button data-acc="out">Sign out</button><button data-acc="del">Delete my account</button></div><div id="accf"></div><p class="note" id="accs" role="status"></p></div>`;
 // for someone without an account: a button on the sky and at the top of every room, a card on Homebase, and a question when they first go to write
 const word = () => localStorage.getItem(HAD) ? 'Sign in' : 'Create account';
-export const card = () => isGuest() && X?.url ? `<section class="cd c7"><h3>Keep your story</h3><p>${localStorage.getItem(HAD) ? 'Sign in to open what you saved in your account.' : 'What you write stays only in this browser. With an account you can come back to it, here or on another device.'}</p><button class="big" data-acc="want">${word()}</button></section>` : '';
+export const card = () => isGuest() && X?.url ? `<section class="cd slim"><div><h3>Keep your story</h3><p>${localStorage.getItem(HAD) ? 'Sign in to open what you saved in your account.' : 'What you write stays only in this browser. With an account you can come back to it, here or on another device.'}</p></div><div class="acts"><button class="big" data-acc="want">${word()}</button></div></section>` : '';
 const WRITE = 'textarea,input:not([type=search],[type=range],[type=checkbox],[type=radio],[type=file],[type=button],[type=submit])';
 function invite() {
   const b = id => Object.assign(document.createElement('button'), { id, type: 'button', textContent: word() }), top = b('acct'), room = b('lacct'); top.dataset.acc = room.dataset.acc = 'want';

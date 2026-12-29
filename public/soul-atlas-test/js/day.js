@@ -17,7 +17,7 @@ import {due} from './walk.js';
 const {R,DAY,TAU,mod,wrap,clamp}=K,$=i=>document.getElementById(i),esc=Rd.esc,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const {YR,PL,NO,AN,SKYN}=Rd.DX,S=Rd.SIGNS,up1=Rd.up1,D=(t,o)=>new Date(t).toLocaleDateString('en-GB',o||{day:'numeric',month:'long'}),hm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),my=t=>D(t,{month:'long',year:'numeric'});
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},noon=k=>+new Date(k+'T12:00'),an=w=>(/^[aeiou]/.test(w)?'An ':'A ')+w;
-const TINT=['#8fc7a8','#ffb765','#e9e4d6','#e0957a'],NOUN=Vo.PARTS.map(q=>q.toLowerCase()),SPAN=['new moon to first quarter','first quarter to full moon','full moon to last quarter','last quarter to new moon'];
+const TINT=['#8fc7a8','#ffb765','#e9e4d6','#e0957a'],NOUN=['germination','growth','flowering','seeding'],SPAN=['new moon to first quarter','first quarter to full moon','full moon to last quarter','last quarter to new moon'];
 // one question for each planet in each phase
 const ASK={
 Sun:['What would you begin if nobody had to approve of it?','Where is your energy real today, and where are you only performing it?','What are you ready to be seen for?','Which role has grown too small for you?'],
@@ -111,7 +111,7 @@ export function build(k){if(built[k+H().stamp])return built[k+H().stamp];const n
 
 /* the page */
 const prettyDay=k=>{const t=iso(Date.now());return k===t?'Today':k===iso(Date.now()+DAY)?'Tomorrow':k===iso(Date.now()-DAY)?'Yesterday':D(noon(k),{weekday:'long'})};
-function draw(){const b=build(key),id='day-'+key,mid=b.m.id,int=Pr.val(mid,'intention'),turned=b.turn>=0?['The Moon is new','The Moon reaches first quarter','The Moon is full','The Moon reaches last quarter','The Moon is new'][b.turn]+` at ${hm(b.m.q[b.turn])}. `:'';const si=Math.floor(K.lon('Moon',b.n)/30),sp=Pr.val(id,'spoke');
+function draw(){const b=build(key),id='day-'+key,mid=b.m.id,int=Pr.val(mid,'intention'),turned=b.turn>=0?['Germinating begins with the new Moon','Growth begins with the first quarter','Flowering begins with the full Moon','Seeding begins with the last quarter','Germinating begins with the new Moon'][b.turn]+` at ${hm(b.m.q[b.turn])}. `:'';const si=Math.floor(K.lon('Moon',b.n)/30),sp=Pr.val(id,'spoke');
   let t=b.n;const s0=si;for(let i=0;i<70&&Math.floor(K.lon('Moon',t)/30)===s0;i++)t+=36e5;{let u=t-36e5;for(let i=0;i<14;i++){const m=(u+t)/2;Math.floor(K.lon('Moon',m)/30)===s0?u=m:t=m}}
   $('dday').innerHTML=`<b>${prettyDay(key)}</b><span>${D(b.n,{day:'numeric',month:'long',year:'numeric'})}</span>`;$('day').style.setProperty('--tint',Lk.c(TINT[b.ph]));
   const also=b.L.slice(1).filter(q=>q.s>=38).slice(0,2),own=H().own,back=before(key),more=$('dmore')?.open;b.today=key===iso(Date.now());const h=Vo.hand(b),me=Vo.own(b,Hd.calm(H()),int);

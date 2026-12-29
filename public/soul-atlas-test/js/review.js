@@ -84,7 +84,7 @@ function view(a){const [q,k]=String(a||'').split('|'),y=/^\d{4}$/.test(q)?+q:cur
 
 /* ---------- the homebase ---------- */
 // from November to January it is a door. Once there is something in it, it carries the word, the feeling and the lesson through the year
-export function card(){const c=cur(),m=new Date().getMonth(),y=has(c)?c:has(c-1)?c-1:0,open=m>9||m<1,see=(k,t)=>`<button class="lk" data-k="${k}">${t}</button>`,K=(t,x,go)=>`<section class="cd yvc"><header><h3>${t}</h3>${go}</header>${x}</section>`;
+export function card(){const c=cur(),m=new Date().getMonth(),y=has(c)?c:has(c-1)?c-1:0,open=m>9||m<1,see=(k,t)=>`<button class="lk" data-k="${k}">${t}</button>`,K=(t,x,go)=>`<section class="cd yvc"><header><h3>${t}</h3></header>${x}<p class="cdf">${go}</p></section>`;
   if(open&&!has(c))return K(`Your ${c} in review`,`<p>Highlights, hard parts, what you learned, and what you want next. Five or fifteen minutes.</p><button class="big" data-k="${at(c,'start')}">Begin</button>`,'');
   if(!y)return'';const w=said(y,'m17'),f=said(y,'m16'),l=said(y,'m8'),s=said(y,'m11'),S=steps(y),rest=S.filter(q=>!q[4].some(b=>said(y,b[0]))).length;
   return K(w?`Your word for ${ahead(y).y}`:`From your ${y} in review`,`${w?`<p class="yvh">${esc(w)}</p>`:''}${[[f,'How you want to feel'],[s,'What needs to shift'],[l,`What ${y} taught you`]].filter(q=>q[0]).slice(0,2).map(q=>`<p><small>${q[1]}</small>${esc(cut(q[0],160))}</p>`).join('')}${open&&y===c&&rest&&!s&&!w?`<button class="big" data-k="${at(y,'start')}">Carry on</button>`:''}`,see(at(y,'read'),'Open'))}
