@@ -1135,3 +1135,11 @@ a.out::after { content: "\2060\00a0↗"; font-size: .72em; vertical-align: .12em
   .close .mark.l span { translate: calc(-100% - 8px) -50%; }
   .stage[data-active='greenZones'] .map-note { top: auto; right: auto; left: var(--gut); padding: 0; background: none; }
 }
+
+/* Fine lines on the page colour, in place of a filled block */
+.numbers.fine, .learned.fine { background: none; }
+.numbers.fine { padding-top: 24px; }
+.learned.fine { padding-top: 48px; }
+.numbers.fine strong, .learned.fine li::before { color: var(--olive-ink); }
+.numbers.fine dl div, .learned.fine li { border-top-color: rgb(18 18 18 / .22); }
+.learned.fine li:last-child { border-bottom: 1px solid rgb(18 18 18 / .22); }

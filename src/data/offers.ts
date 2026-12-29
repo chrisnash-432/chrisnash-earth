@@ -118,9 +118,10 @@ export const offers: Offer[] = [
     servicesTitle: 'What I can hold for you',
     services: [
       { title: 'A vision workshop', text: 'For a team or a group of partners who need a shared direction. We listen, name the future people want, and work backwards from it.', leave: 'A vision in your own words, and the first few steps with a name beside each one.', format: 'One or two days' },
-      { title: 'A project opening', text: 'For a new project with many partners. Everyone meets, hears what the others need, walks the site and agrees what the work is for.', leave: 'A shared picture of the project, the open questions, and who carries what.', format: 'One day, on site where we can' },
+      { title: 'Project inception', text: 'For a new project with many partners. Everyone meets, hears what the others need, walks the site and agrees what the work is for.', leave: 'A shared picture of the project, the open questions, and who carries what.', format: 'One day, on site where we can' },
       { title: 'A longer change process', text: 'For stakeholders in one landscape, or one organisation at a turning point. A series of sessions that moves from listening to small experiments.', leave: 'A direction people helped to make, and early trials to learn from.', format: 'Several sessions over some months' },
-      { title: 'Community and ecovillage design', text: 'For people who want to live or work together on land. We look at the social, economic, ecological and cultural sides as one design.', leave: 'Agreements on how you decide and repair things, and a first design to work from.', format: 'A weekend, or a series' }
+      { title: 'Community and ecovillage design', text: 'For people who want to live or work together on land. We look at the social, economic, ecological and cultural sides as one design.', leave: 'Agreements on how you decide and repair things, and a first design to work from.', format: 'A weekend, or a series' },
+      { title: 'Stakeholder engagement', text: 'For work that touches many people. We find out who is affected and who is missing, meet them where they are, and bring them together to shape the plan before it is fixed.', leave: 'A map of who is involved, what each group hopes for and worries about, and how they will stay part of the work.', format: 'One meeting, or a series through the project' }
     ],
     stepsTitle: 'How it works',
     steps: [

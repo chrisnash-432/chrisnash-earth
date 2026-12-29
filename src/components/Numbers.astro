@@ -1,10 +1,10 @@
 ---
 // Headline figures: a large figure, what it counts, and a line about it.
 import type { Numbers } from '../data/work';
-interface Props { n: Numbers; }
-const { n } = Astro.props;
+interface Props { n: Numbers; fine?: boolean; }
+const { n, fine = false } = Astro.props;
 ---
-<section class="numbers">
+<section class:list={['numbers', { fine }]}>
   <h2 class="h3">{n.title}</h2>
   <dl>{n.list.map(([figure, what, note]) => <div><dt>{what}</dt><dd><strong>{figure}</strong><span>{note}</span></dd></div>)}</dl>
   <p class="credit">{n.source}</p>

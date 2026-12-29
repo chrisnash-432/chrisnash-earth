@@ -25,6 +25,8 @@ const path = `/projects/${p.slug}/`;
 const link = linker(path, (p.links ?? []).map(([, href]) => href));
 const buttons: [string, string][] = [...(p.links ?? []), ...(onGreenpop[p.slug] ? [['On Greenpop’s site', onGreenpop[p.slug]] as [string, string]] : [])];
 const deeper = topicsFor(p.slug);
+// Green Zones is drawn with fine lines on the page colour, without filled blocks (Chris, December 2026).
+const fine = p.slug === 'green-zones';
 const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1] };
 ---
 <Site title={p.title} description={p.lead} path={path} parent={['Projects', '/#field-notes']} image={p.photo} schema={{ contentLocation: place }}>
@@ -48,7 +50,7 @@ const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1]
     </div>
   </section>
 
-  {p.numbers && <Numbers n={p.numbers} />}
+  {p.numbers && <Numbers n={p.numbers} fine={fine} />}
 
   {(sections[p.slug] ?? []).map((s) => <Chapter s={s} link={link} />)}
 
@@ -81,9 +83,9 @@ const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1]
     </section>
   )}
 
-  {reels[p.slug] && <Reel reel={reels[p.slug]} title={p.title} />}
+  {reels[p.slug] && <Reel reel={reels[p.slug]} title={p.title} light={fine} />}
 
-  <section class="learned">
+  <section class:list={['learned', { fine }]}>
     <h2 class="h3">What I learned along the way</h2>
     <ol>{p.learned.map((l) => <li><h3>{l.title}</h3><p>{l.text}</p></li>)}</ol>
   </section>
