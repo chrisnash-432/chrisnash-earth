@@ -216,7 +216,7 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .lands .earth .tag, .lands .olive .tag { border-color: rgb(255 253 246 / .6); }
 
 /* A new edge */
-.edge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 681px); gap: 40px; margin: 86px var(--gut) 0; padding: 32px 0 48px; border-top: 1px solid rgb(18 18 18 / .16); }
+.edge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(681px, 56%)); gap: 40px; margin: 86px var(--gut) 0; padding: 32px 0 48px; border-top: 1px solid rgb(18 18 18 / .16); }
 .edge .h2 { margin-top: 20px; max-width: 6.6em; }
 .edge > div > p:not(.tag) { font-size: 19px; line-height: 28px; }
 .edge .built { grid-column: 1 / -1; min-width: 0; margin-top: 24px; }
@@ -419,7 +419,7 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .lineages { padding: 160px var(--gut) 80px; text-align: center; }
 .lineages > .h3 { max-width: 802px; margin: 16px auto 24px; }
 .lineages > p:not(.tag) { max-width: 802px; margin: 0 auto; font-size: 18px; line-height: 27px; }
-.lineages ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 573px)); justify-content: center; gap: 12px; margin-top: 80px; text-align: left; }
+.lineages ul { display: grid; grid-template-columns: repeat(2, minmax(0, 573px)); justify-content: center; gap: 12px; margin-top: 80px; text-align: left; }
 .lineages li { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r); min-height: 680px; padding: 24px; display: flex; flex-direction: column; justify-content: end; gap: 10px; color: var(--light); background: var(--ground); font-size: 17px; line-height: 26px; }
 .lineages .cover { z-index: -2; }
 .lineages li::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(24 28 18 / .1) 25%, rgb(24 28 18 / .86) 72%); }
@@ -519,12 +519,12 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .work-head .icon { color: var(--sage); }
 .work-head h1 { font-size: clamp(44px, 5.4vw, 80px); overflow-wrap: break-word; }
 .work-head .lead { margin: 0; font-size: 21px; line-height: 30px; color: var(--pale); }
-.work-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px); gap: 40px; padding: 120px var(--gut) 100px; }
+.work-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(760px, 60%)); gap: 40px; padding: 120px var(--gut) 100px; }
 .work-body .prose { margin: 0; }
 .work-body dl { display: grid; gap: 20px; align-content: start; max-width: 400px; }
 .work-body dt { font: 500 12px/16px var(--body); letter-spacing: .07em; text-transform: uppercase; color: #57524c; }
 .work-body dd { margin-top: 6px; font-size: 18px; line-height: 26px; }
-.learned { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px); gap: 40px; padding: 120px var(--gut); background: var(--sage); color: var(--ground); }
+.learned { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(760px, 60%)); gap: 40px; padding: 120px var(--gut); background: var(--sage); color: var(--ground); }
 .learned .h3 { max-width: 8em; }
 .learned ol { counter-reset: n; }
 .learned li { counter-increment: n; position: relative; padding: 24px 0 28px 64px; border-top: 1px solid rgb(18 18 18 / .28); }
@@ -534,14 +534,23 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .question { padding: 120px var(--gut) 0; text-align: center; }
 .question .h4 { max-width: 900px; margin: 24px auto 0; text-wrap: balance; }
 .related { padding: 100px var(--gut) 0; }
-.card-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 40px; }
-.card-row .photo-card { max-width: 700px; }
-/* Four cards: one row, or two rows of two, so no card is left alone */
-.card-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 1240px) { .card-row.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card-row.four .photo-card { max-width: none; } }
-@media (max-width: 640px) { .card-row.four { grid-template-columns: minmax(0, 1fr); } }
+/* Card rows count their own cards, so every row is full at every window size:
+   3 stay in one row, then 1 over 2; 4 go to 2 and 2; 5 are 2 over 3; phones get one column. */
+.card-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+.card-row > * { grid-column: span 4; }
+.card-row > :only-child { grid-column: 1 / -1; }
+.card-row:where(:has(> :nth-child(2):last-child)) > *, .card-row:where(:has(> :nth-child(5):last-child)) > :nth-child(-n + 2) { grid-column: span 6; }
+.card-row:where(:has(> :nth-child(4):last-child)) > * { grid-column: span 3; }
+@media (max-width: 1240px) { .card-row:where(:has(> :nth-child(4):last-child)) > * { grid-column: span 6; } }
+@media (max-width: 960px) {
+  .card-row > :nth-child(n) { grid-column: span 6; }
+  .card-row > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) { .card-row > :nth-child(n), .card-row > :first-child:nth-last-child(odd) { grid-column: 1 / -1; } }
 .onward { margin-top: 32px; }
 
+@media (max-width: 1000px) { .triad { display: grid; grid-template-columns: 1fr 1fr; } }
+@media (max-width: 360px) { .lands h3 { font-size: 20px; line-height: 26px; } .triad { font-size: 17px; } .triad a { padding-inline: 4px; } }
 @media (max-width: 1080px) { .talks ul { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 901px) and (max-width: 1080px) { .lands { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) {
@@ -567,13 +576,14 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
   .work-body, .learned { padding-block: 72px; }
   .question, .related { padding-top: 72px; }
 }
+@media (max-width: 640px) { .lineages ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
   .talks ul, .ground dl div { grid-template-columns: minmax(0, 1fr); }
   .talks .photo-card { min-height: 360px; }
 }
 
 /* Thread chapters and photo reels */
-.chapter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px); gap: 40px; margin: 0 var(--gut); padding: 72px 0 88px; border-top: 1px solid rgb(18 18 18 / .16); }
+.chapter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(760px, 60%)); gap: 40px; margin: 0 var(--gut); padding: 72px 0 88px; border-top: 1px solid rgb(18 18 18 / .16); }
 .chapter .h4 { max-width: 9em; }
 .chapter .prose { margin: 0; }
 .steps { counter-reset: s; margin-top: 32px; }
@@ -725,7 +735,7 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .services .format { margin-top: 10px; font-size: 15px; line-height: 22px; color: #57524c; }
 .services li > p, .services .leave p { font-size: 18px; line-height: 28px; }
 .services h4 { margin: 0 0 6px; font: 500 12px/16px var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--olive-ink); }
-.send { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px); gap: 40px; padding: 120px var(--gut); background: var(--brown); color: var(--light); }
+.send { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(760px, 60%)); gap: 40px; padding: 120px var(--gut); background: var(--brown); color: var(--light); }
 .send .h3 { color: var(--pale); }
 .send p { margin: 16px 0 28px; max-width: 24em; font-size: 18px; line-height: 28px; }
 .send .address { margin: 16px 0 0; font-size: 16px; }
@@ -773,14 +783,14 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 
 /* The path: longer strands on a landscape page */
 .path { padding: 120px var(--gut) 0; }
-.path header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px); gap: 28px 40px; }
+.path header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(760px, 60%)); gap: 28px 40px; }
 .path header h2 { max-width: 8em; }
 .path header p { font-size: 22px; line-height: 33px; }
-.path header ol { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 36px; }
+.path header ol { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
 .path header li a { display: block; height: 100%; padding: 18px 0; border-top: 1px solid currentColor; font: 500 22px/28px var(--head); letter-spacing: -.02em; text-decoration: none; }
 .path header li a:hover { text-decoration: underline; }
 .path header li span { display: block; margin-bottom: 8px; font: 500 14px/20px var(--body); letter-spacing: 0; color: var(--olive-ink); }
-.path article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px); gap: 40px clamp(40px, 7vw, 110px); padding-top: 110px; scroll-margin-top: 40px; }
+.path article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(760px, 60%)); gap: 40px clamp(40px, 7vw, 110px); padding-top: 110px; scroll-margin-top: 40px; }
 .path figure { position: sticky; top: 110px; align-self: start; }
 .path figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); }
 .path figcaption { margin-top: 12px; font-size: 15px; line-height: 22px; }
@@ -792,6 +802,7 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 @media (max-width: 900px) {
   .path { padding-top: 72px; }
   .path header, .path article { grid-template-columns: minmax(0, 1fr); }
+  .path header ol { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .path article { gap: 28px; padding-top: 72px; }
   .path figure { position: static; }
   .path figure img { aspect-ratio: 4 / 3; }
@@ -802,7 +813,7 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 
 /* The permaculture card on Ecological Design */
 .pmc { margin: 0 var(--gut) 100px; padding: 56px 0 40px; background: var(--pale); border-radius: var(--r); overflow: hidden; scroll-margin-top: 24px; }
-.pmc-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 700px); gap: 40px; padding: 0 48px; }
+.pmc-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(700px, 58%)); gap: 40px; padding: 0 48px; }
 .pmc-head h2 { margin-top: 20px; max-width: 6em; }
 .pmc .prose { margin: 0; }
 .pmc .row { margin-top: 40px; padding: 32px 48px 0; }
@@ -816,7 +827,7 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .pmc-track p { margin-top: 6px; font-size: 17px; line-height: 26px; }
 .pmc-credit { margin-top: 24px; padding: 0 48px; font-size: 13px; line-height: 18px; color: #57524c; }
 .pmc-credit a { text-decoration: underline; text-underline-offset: 2px; }
-.pmc-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 700px); gap: 40px; align-items: center; margin-top: 56px; padding: 0 48px; }
+.pmc-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(700px, 58%)); gap: 40px; align-items: center; margin-top: 56px; padding: 0 48px; }
 .pmc-wheel { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
 .pmc-wheel text { font: 600 21px/1 var(--body); fill: var(--ink); text-anchor: middle; }
 .w-ring { fill: none; stroke: var(--olive); stroke-width: 1.5; }
