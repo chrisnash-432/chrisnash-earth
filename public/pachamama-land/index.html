@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>The planted land through the years</title>
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<div id="stage" tabindex="0" role="application" aria-roledescription="3D view" aria-label="The planted land from above, in 3D" aria-describedby="keys">
+<canvas id="c" aria-hidden="true"></canvas>
+<img id="flat" alt="" hidden>
+<p id="load" role="status">Loading the land</p>
+</div>
+<div id="bar">
+<div class="set" role="group" aria-label="Year">
+<button type="button" data-y="2022" aria-pressed="true">2022</button>
+<button type="button" data-y="2024" aria-pressed="false">2024</button>
+<button type="button" data-y="2025" aria-pressed="false">2025</button>
+</div>
+<div class="set" id="move" role="group" aria-label="Move the view">
+<button type="button" data-m="left" aria-label="Turn left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+<button type="button" data-m="right" aria-label="Turn right"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+<button type="button" data-m="up" aria-label="Look from higher"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 12.5 6-6 6 6"/></svg></button>
+<button type="button" data-m="down" aria-label="Look from lower"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7.5 6 6 6-6"/></svg></button>
+<button type="button" data-m="in" aria-label="Closer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+<button type="button" data-m="out" aria-label="Further away"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+</div>
+<p id="cap" aria-live="polite"></p>
+<p id="keys">Drag to turn, pinch to come closer. <span>With a keyboard, use the arrow keys, plus and minus, and 1, 2 or 3 for the year.</span></p>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

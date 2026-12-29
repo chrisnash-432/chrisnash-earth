@@ -9,10 +9,8 @@ import Permaculture from '../../components/Permaculture.astro';
 import Wheel from '../../components/Wheel.astro';
 import Connects from '../../components/Connects.astro';
 import Landscapes from '../../components/Landscapes.astro';
-import Compare from '../../components/Compare.astro';
 import Reel from '../../components/Reel.astro';
-import { journey } from '../../data/journey';
-import Diagram from '../../components/Diagram.astro';
+import Chapter from '../../components/Chapter.astro';
 import { topicsFor } from '../../data/topics';
 import { linker } from '../../data/links';
 import { sections } from '../../data/thread-sections';
@@ -48,32 +46,7 @@ const deeper = topicsFor(t.slug);
   {t.slug === 'ecological-design' && <Permaculture link={link} />}
 
   {(sections[t.slug] ?? []).map((s) => (<>
-    <section class="chapter" id={s.id}>
-      <div>
-        {s.step && <p class="step-no"><a class="tag" href="#the-journey">Step {s.step} of {journey.length}</a></p>}
-        <h2 class="h4">{s.title}</h2>
-        {s.loop && <Diagram kind="loop" />}
-      </div>
-      <div class="chapter-words">
-        <div class="prose">{s.body.map((p) => <p set:html={link(p)} />)}</div>
-        {s.steps && <ol class="steps">{s.steps.map(([title, text, id]) => <li><h3>{id ? <a href={`#${id}`}>{title}</a> : title}</h3><p>{text}</p></li>)}</ol>}
-        {s.link && <p class="chapter-link"><a class="btn dark" href={s.link[1]}>{s.link[0]} →</a></p>}
-      </div>
-      {s.diagrams && <div class="d-set">{s.diagrams.map((d) => <Diagram kind={d} />)}</div>}
-      {s.figures && (
-        <div class="figures">
-          {s.figures.map((f) => (
-            <figure>
-              {s.link
-                ? <a href={s.link[1]} aria-label={`${s.link[0]}. Picture: ${f.alt}`}><Image src={f.img} alt="" class={f.img.height > f.img.width ? 'tall' : undefined} widths={[700, 1300, 2000]} sizes="(max-width: 900px) 92vw, 1392px" /></a>
-                : <Image src={f.img} alt={f.alt} class={f.img.height > f.img.width ? 'tall' : undefined} widths={[700, 1300, 2000]} sizes="(max-width: 900px) 92vw, 1392px" />}
-              <figcaption>{f.caption} {f.zoom && <a href={f.img.src} target="_blank" rel="noopener">See it larger<span class="vh">: {f.caption}</span></a>}{f.credit && <small>{f.credit}</small>}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
-      {s.pairs?.map((p) => <Compare pair={p} />)}
-    </section>
+    <Chapter s={s} link={link} />
     {s.reel && <Reel reel={s.reel} title="the Uilenkraal baseline" heading="Inside a baseline" />}
     {s.id === 'baseline' && <Wheel />}
     {s.id === 'baseline-assessment' && <Connects />}

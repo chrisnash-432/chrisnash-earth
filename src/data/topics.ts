@@ -161,7 +161,7 @@ export const topics: Topic[] = [
         figures: [
           { img: cleared, alt: 'Bare mulched ground between tall gum trees, with the first beds marked out', caption: 'Kraaibosch, October 2019: cleared ground under a mulch of its own branches.' },
           { img: youngTrees, alt: 'Fresh green growth and small trees filling a clearing edged with logs', caption: 'October 2022: grass, pioneers and young trees.' },
-          { img: pond, alt: 'A still pond with young shrubs around it and forest behind, in early light', caption: 'The pond in June 2025.' }
+          { img: pond, alt: 'A still pond with young shrubs around it and forest behind, in early light', caption: 'A newer dam at Kraaibosch, June 2025.' }
         ]
       },
       {

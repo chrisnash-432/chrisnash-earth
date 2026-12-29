@@ -1,0 +1,40 @@
+---
+// One chapter of a thread or project page: words on the right, then drawings, pictures, a slider, a film or the 3D land.
+import { Image } from 'astro:assets';
+import Compare from './Compare.astro';
+import Diagram from './Diagram.astro';
+import Film from './Film.astro';
+import Land from './Land.astro';
+import { journey } from '../data/journey';
+import type { Section } from '../data/thread-sections';
+interface Props { s: Section; link: (text: string) => string; }
+const { s, link } = Astro.props;
+---
+<section class="chapter" id={s.id}>
+  <div>
+    {s.step && <p class="step-no"><a class="tag" href="#the-journey">Step {s.step} of {journey.length}</a></p>}
+    <h2 class="h4">{s.title}</h2>
+    {s.loop && <Diagram kind="loop" />}
+  </div>
+  <div class="chapter-words">
+    <div class="prose">{s.body.map((p) => <p set:html={link(p)} />)}</div>
+    {s.steps && <ol class="steps">{s.steps.map(([title, text, id]) => <li><h3>{id ? <a href={`#${id}`}>{title}</a> : title}</h3><p>{text}</p></li>)}</ol>}
+    {s.link && <p class="chapter-link"><a class="btn dark" href={s.link[1]}>{s.link[0]} →</a></p>}
+  </div>
+  {s.film && <Film film={s.film} />}
+  {s.diagrams && <div class="d-set">{s.diagrams.map((d) => <Diagram kind={d} />)}</div>}
+  {s.figures && (
+    <div class:list={['figures', s.even && 'even']}>
+      {s.figures.map((f) => (
+        <figure>
+          {s.link && !s.even
+            ? <a href={s.link[1]} aria-label={`${s.link[0]}. Picture: ${f.alt}`}><Image src={f.img} alt="" class={f.img.height > f.img.width ? 'tall' : undefined} widths={[700, 1300, 2000]} sizes="(max-width: 900px) 92vw, 1392px" /></a>
+            : <Image src={f.img} alt={f.alt} class={f.img.height > f.img.width ? 'tall' : undefined} widths={s.even ? [480, 960] : [700, 1300, 2000]} sizes={s.even ? '(max-width: 640px) 92vw, 460px' : '(max-width: 900px) 92vw, 1392px'} />}
+          <figcaption>{f.caption} {f.zoom && <a href={f.img.src} target="_blank" rel="noopener">See it larger<span class="vh">: {f.caption}</span></a>}{f.credit && <small>{f.credit}</small>}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+  {s.pairs?.map((p) => <Compare pair={p} />)}
+  {s.land && <Land />}
+</section>

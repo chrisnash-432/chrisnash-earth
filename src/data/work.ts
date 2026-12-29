@@ -22,6 +22,7 @@ import room from '../assets/photos/saca-room.jpg';
 import farmCoast from '../assets/reels/plett-coast.jpg';
 import farmGrass from '../assets/reels/plett-grass.jpg';
 import farmModel from '../assets/figures/farm-water.jpg';
+import afterFire from '../assets/photos/kraaibosch-after-fire.jpg';
 import settlement from '../assets/photos/kraaibosch-settlement.jpg';
 
 export interface Picture { img: ImageMetadata; alt: string; focus?: string; credit?: string; painted?: boolean; }
@@ -30,6 +31,8 @@ export interface Project {
   slug: string; trip?: string; title: string; card: string; tags: string[]; photo: Picture; lead: string;
   facts: [string, string][]; body: string[]; learned: { title: string; text: string }[]; threads: string[]; links?: [string, string][];
   moment?: { tag: string; title: string; body: string[]; photos: Shot[]; credit: string };
+  /** The headline figures: [figure, what it counts, a line about it] */
+  numbers?: { title: string; list: [string, string, string][]; source: string };
 }
 export interface Shot { img: ImageMetadata; alt: string; caption: string }
 
@@ -197,18 +200,19 @@ export const projects: Project[] = [
   },
   {
     slug: 'kraaibosch', trip: 'pachamama', title: 'Pachamama, Kraaibosch', card: 'Kraaibosch: starting with nothing in a burnt forest', tags: ['Garden Route', 'Forest restoration'],
-    photo: { img: beds, alt: 'A young banana beside freshly dug and staked beds at Kraaibosch, with someone standing in the beds beyond', focus: '50% 45%' },
+    photo: { img: afterFire, alt: 'Fresh green shoots and ferns covering a burnt forest floor, between blackened trunks at Kraaibosch', focus: '50% 60%', credit: 'The Pachamama Project' },
     lead: 'After the 2018 Garden Route fires, we began to help a burnt forest return, and to build a place of learning around it.',
     facts: [['Where', 'Kraaibosch, Garden Route, Western Cape, South Africa'], ['When', '2019 to 2022'], ['My role', 'Initiator and project manager'], ['With', 'The Pachamama Project, Greenpop, and many volunteers']],
     body: [
       'I first visited about three months after the fire. The land lies right beside ancient indigenous forest, and the fire had pushed its fingers deep into the forest edge. Pioneer species were already coming back there. The invasive trees were germinating too, as if marching to take the ground the fire had opened.',
       'By hand, and with a great many helpers, we cleared more than a hectare of invasive trees, planted about 4,500 trees, nearly all indigenous, and set up an agroforestry system of about 400 trees of about 50 varieties.',
-      'Around the planting grew a living learning centre: a nursery, a small sawmill that turned cleared wood into something useful, permaculture courses, and an ecovillage design process with the people who lived there.',
-      'The land answered in its own way. When Greenpop returned in 2024, one planting had turned mostly to fynbos, another was patchy, and the third was growing well. That is a truer picture than any planting number, and I have learned more from it.'
+      'Around the planting grew a living learning centre: a nursery, a small sawmill that turned cleared wood into something useful, permaculture courses, and an ecovillage design process with the people who lived there.'
     ],
     learned: [
       { title: 'Survey before you clear', text: 'How thick the invasive stand is decides the time and the cost. Walk it and measure it first.' },
       { title: 'Tag trees from day one', text: 'Early counts flatter. Only the same tree, found again years later, tells you what happened.' },
+      { title: 'Leave one plot alone', text: 'Without an untouched piece beside your planting, you cannot tell your own work from the land’s recovery.' },
+      { title: 'Go back within four months', text: 'The seeds of invasive trees wait in the soil. Pull the seedlings while a hand can still do it.' },
       { title: 'Neighbouring slopes recover differently', text: 'Site by site, the land chose between fynbos and young forest. Plan for more than one outcome.' },
       { title: 'Agree in writing, early', text: 'Roles, ownership and who carries the work next should be settled before the trees go in.' },
       { title: 'Share the load', text: 'Too much rested on one person. Restoration needs paid roles and more than one pair of shoulders.' },
@@ -223,10 +227,22 @@ export const projects: Project[] = [
     facts: [['Where', 'Cape Town, Johannesburg, Pretoria and Durban, South Africa'], ['When', '2023 to 2026'], ['My role', 'Project manager for Greenpop'], ['With', 'Ten community organisations and Heineken Beverages South Africa']],
     body: [
       'Ten green zones, each led by a community organisation already doing the work: a youth centre in Lawley, a city farm in Durban, a training hub in Ga-Rankuwa, an adventure park in Inanda. Five opened in 2024 and five more in 2025.',
-      'Each has its own shape, and all of them share a few things: a lawn to play on, a biodiversity or medicinal garden, seating, shade and water, and a mural by local artists. Together the zones cover about 3.65 hectares and hold about 6,300 documented plants. At least 104 people were paid for work on the builds, and each zone had a local caretaker, paid monthly.',
+      'Each has its own shape, and all of them share a few things: a lawn to play on, a biodiversity or medicinal garden, seating, shade and water, and a mural by local artists. Together the zones cover about 3.65 hectares.',
       'The change people spoke about most was one we had not thought to measure. In Eldorado Park, on what used to be a dumpsite, residents told us that families now walk at night. In Lavender Hill, four young men from the building team moved into steady jobs.',
-      'Alongside the building came a course, Community-Led Strategies for Lasting Change, the first programme of the Greenpop Academy. More than 50 people from all ten organisations learned together for eleven weeks in 2026, and seven of the ten finished with a full action plan of their own.'
+      'Alongside the building came a course, Community-Led Strategies for Lasting Change, the first programme of the Greenpop Academy. People from all ten organisations learned together for eleven weeks in 2026.'
     ],
+    numbers: {
+      title: 'The headline figures', source: 'From Greenpop’s Heineken Green Zones report, read in December 2026.',
+      list: [
+        ['10', 'Grassroots champions', 'A local community organisation leads each zone, and uses it in its own work.'],
+        ['10', 'Green zones', 'Five built in 2024 and five in 2025 and 2026. Every one was delivered.'],
+        ['4', 'Metros', 'Cape Town, Johannesburg, Tshwane (Pretoria) and eThekwini (Durban).'],
+        ['5,250', 'Plants and trees', 'Of 193 species, with 133 indigenous trees and 218 fruit and nut trees. At least 7,472 food seedlings came on top.'],
+        ['104+', 'People paid on the builds', 'Every zone also had a local caretaker, paid for two years.'],
+        ['50+', 'People in the course', 'From all ten partners, over eleven weeks.'],
+        ['7 of 10', 'Partners who finished it', 'Each with a revised strategy and an action plan.']
+      ]
+    },
     learned: [
       { title: 'Community-led lasts', text: 'A garden handed to people fades. A garden they decided on, step by step, gets defended.' },
       { title: 'Choose the partner before the plot', text: 'A committed local group matters more than a perfect site.' },

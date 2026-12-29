@@ -1,8 +1,13 @@
 ---
 import { journey } from '../data/journey';
 // The drawings on the thread pages. Real text throughout, so they read aloud and resize.
-interface Props { kind: 'loop' | 'growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession'; }
+interface Props { kind: 'loop' | 'growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter'; }
 const { kind } = Astro.props;
+const matter = [
+  ['Clear', 'Invasive trees come down.'], ['Sort', 'Timber, firewood, chips and charcoal.'],
+  ['Compost', 'Chips and charcoal go into compost and mulch.'], ['Raise', 'Compost feeds the nursery and the food garden.'],
+  ['Plant', 'Young trees go in where the invasive ones stood.'], ['Return', 'Pull the new invasive seedlings while they are small.']
+];
 
 // The journey as a circle. Each step links to its own section, and its label sits outside the number.
 const C = [300, 245], R = 138, N = 23, COUNT = journey.length;
@@ -176,5 +181,13 @@ const sides: [string, string, string[]][] = [
       ))}
     </ul>
     <figcaption>A drawing of the idea, not a planting plan. The years change with the climate, the soil and the species, and everything is pruned along the way.</figcaption>
+  </figure>
+)}
+
+{kind === 'matter' && (
+  <figure class="d-card d-matter">
+    <h3>One tree, all the way round</h3>
+    <ol>{matter.map(([name, text]) => <li><h4>{name}</h4><p>{text}</p></li>)}</ol>
+    <p class="d-back">Then the circle begins again on the next piece of ground</p>
   </figure>
 )}

@@ -72,9 +72,10 @@ export const reels: Record<string, Reel> = {
     ]
   },
   kraaibosch: {
-    intro: 'From cleared ground to pond, 2019 to 2025.', credit: 'Photos: Chris Nash',
+    intro: 'From cleared ground to new water, 2019 to 2025.', credit: 'Photos: Chris Nash and the Pachamama Project',
     frames: [
       f('kra-cleared-2019', 'Cleared ground, October 2019', 'Bare mulched ground between tall gum trees, with the first beds marked out'),
+      f('kra-set-out', 'Trees set out beside their holes, November 2021', 'Young trees in black bags standing next to rows of freshly dug holes'),
       f('kra-food-forest', 'The food forest, July 2022', 'Bananas, vegetables and young trees growing together in a sunny clearing'),
       f('kra-beds-marked', 'New beds, August 2022', 'Dark, freshly dug soil edged with logs, with a banana tree beside it'),
       f('kra-beds-ready', 'Fed and ready to plant, August 2022', 'Long beds topped with dark compost, running toward the trees'),
@@ -83,7 +84,8 @@ export const reels: Record<string, Reel> = {
       f('kra-young-trees', 'Grass and young trees, October 2022', 'Fresh green growth and small trees filling a clearing edged with logs'),
       f('kra-lily', 'A water lily, October 2022', 'A deep pink water lily, fully open'),
       f('kra-banana', 'First bananas, July 2023', 'A purple banana flower hanging in the sun'),
-      f('kra-pond', 'The pond, June 2025', 'A still pond with young shrubs around it and forest behind, in early light')
+      f('kra-pond', 'A newer dam, dug after my time there, June 2025', 'A still pond with young shrubs around it and forest behind, in early light'),
+      f('kra-fungi', 'Fungi in the wood chips, June 2025', 'Small mushrooms growing out of old wood chips')
     ]
   },
   'forests-for-life': {
@@ -124,7 +126,7 @@ export const homeReel: Reel = {
     f('mulanje-massif', 'Tea below Mulanje, Malawi, August 2025', 'Tea fields in soft light with the long wall of Mulanje behind'),
     f('kraaibosch-seed', 'Mixed seed, Kraaibosch', 'An open hand holding mixed seed for sowing'),
     f('auro-matrimandir', 'The Matrimandir, Auroville, India, December 2023', 'A great golden dome among trees and lawns, with red earth in front and white cloud behind'),
-    f('garden-route-pond', 'The pond at Kraaibosch, June 2025', 'A still pond with young shrubs around it and forest behind, in early light'),
+    f('garden-route-pond', 'The newer dam at Kraaibosch, June 2025', 'A still pond with young shrubs around it and forest behind, in early light'),
     f('nbo-chameleon', 'A neighbour, Limuru, Kenya, 2026', 'A small chameleon walking over red soil'),
     f('hgz-durban-farm', 'Sisonke City Farm, Durban, November 2024', 'Rows of young vegetables and papaya trees with city towers behind'),
     f('gaia-rice', 'Rice fields by Gaia Ashram, Thailand, August 2019', 'Bright green young rice standing in water, with trees and a small shelter beyond'),

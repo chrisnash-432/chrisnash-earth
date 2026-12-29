@@ -8,6 +8,10 @@ import Compare from '../../components/Compare.astro';
 import { greenPairs } from '../../data/pairs';
 import Reel from '../../components/Reel.astro';
 import { reels } from '../../data/reels';
+import Chapter from '../../components/Chapter.astro';
+import Film from '../../components/Film.astro';
+import { films } from '../../data/films';
+import { sections } from '../../data/thread-sections';
 import { topicsFor } from '../../data/topics';
 import { linker, onGreenpop } from '../../data/links';
 import { projects, thread, type Project } from '../../data/work';
@@ -43,6 +47,16 @@ const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1]
     </div>
   </section>
 
+  {p.numbers && (
+    <section class="numbers">
+      <h2 class="h3">{p.numbers.title}</h2>
+      <dl>{p.numbers.list.map(([n, what, note]) => <div><dt>{what}</dt><dd><strong>{n}</strong><span>{note}</span></dd></div>)}</dl>
+      <p class="credit">{p.numbers.source}</p>
+    </section>
+  )}
+
+  {(sections[p.slug] ?? []).map((s) => <Chapter s={s} link={link} />)}
+
   {p.moment && (
     <section class="moment">
       <div class="moment-text">
@@ -64,7 +78,9 @@ const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1]
 
   {p.slug === 'green-zones' && (
     <section class="pairs">
-      <h2 class="h3">Before and after</h2>
+      <h2 class="h3">See it grow</h2>
+      <Film film={films.philippi} />
+      <h3 class="h4">Before and after</h3>
       <p>Three of the ten, each from close to the same spot. Drag across a picture, or use the arrow keys.</p>
       <div class="pairs-set">{greenPairs.map((g) => <Compare pair={g} />)}</div>
     </section>

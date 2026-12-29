@@ -22,7 +22,7 @@ export interface Strand {
 export interface Landscape {
   slug: string; href: string; tone: string; no: string; icon: string; title: string; text: string;
   page?: {
-    photo: Picture; lead: string; body: string[]; quote: string;
+    photo: Picture; lead: string; body: string[]; quote: string; quoteFrom?: string;
     partsTitle: string; parts: { title: string; text: string; link?: [string, string] }[];
     second: Picture & { caption: string }; tryTitle: string; tryText: string;
     threads: string[]; more: [string, string];
@@ -132,7 +132,7 @@ export const landscapes: Landscape[] = [
         'I see it in small places. Neighbours who share a firebreak and a nursery. A garden that belongs to the street it stands on. A project that carries on when the funding pauses, because the people in it like and trust each other.',
         'I don’t have a finished picture of it. This is where I ask the bigger questions out loud, and I would love to hear how you answer them.'
       ],
-      quote: 'If there’s relationship, if you’re connecting with people … we’re walking our journeys and our paths together, side by side.',
+      quote: 'The landscapes and spaces that we design and transform, change us in return, shaping our behaviours, the way we think, and the way we live.', quoteFrom: '/letters/001-starting-with-nothing/',
       partsTitle: 'Questions I keep coming back to',
       parts: [
         { title: 'What do we count as wealth?', text: 'Soil, clean water, skill, trust and time are all wealth. What would change if we looked after them the way we look after money?' },

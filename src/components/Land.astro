@@ -1,0 +1,23 @@
+---
+// The planted land in 3D, from public/pachamama-land. About 1 MB, so it loads only when pressed.
+import { Image } from 'astro:assets';
+import still from '../assets/figures/pachamama-land.jpg';
+---
+<figure class="land-view">
+  <div class="land-box">
+    <Image src={still} alt="Part of the planted land seen from above in October 2022: rows of young plants on bare ground, with green patches between logs laid along the slope" widths={[700, 1300, 1600]} sizes="(max-width: 900px) 92vw, 1392px" />
+    <button type="button" class="btn dark" data-land>Turn the land, 2022 to 2025</button>
+  </div>
+  <figcaption>One part of the planted land, about 40 by 60 metres, in 2022, 2024 and 2025. The shape of the ground was measured in 2022, and the trees lie flat on it.<small>Made from drone pictures by Greenpop and Hanno Herselman</small></figcaption>
+</figure>
+<script>
+  document.querySelector('[data-land]')?.addEventListener('click', (e) => {
+    const box = (e.currentTarget as HTMLElement).parentElement!;
+    const frame = document.createElement('iframe');
+    frame.src = '/pachamama-land/index.html';
+    frame.title = 'The planted land in 3D, 2022 to 2025';
+    box.classList.add('open');
+    box.replaceChildren(frame);
+    frame.focus();
+  });
+</script>

@@ -7,6 +7,8 @@ const pair = (name: string, from: string, to: string, place: string, text: strin
   if (!before || !after) throw new Error(`No pair called ${name}`);
   return { before, after, from, to, place, text, altBefore, altAfter, credit };
 };
+export const bedsPair = pair('beds', 'Just made', 'By November 2021', 'New beds at Kraaibosch', 'The same beds, fed with chips and compost from the cleared trees. Look for the big gum tree behind them.',
+  'Long beds of fresh wood chips and dark soil below a tall gum tree', 'The same beds green with vegetables and young trees, with the gum tree behind', 'Photos: the Pachamama Project');
 export const greenPairs: Pair[] = [
   pair('eldorado', 'February 2024', 'November 2026', 'Go Green Go Clean, Eldorado Park', 'The ground under the power line had been a dumpsite. Look for the pylon, which stays where it was.',
     'Rough grass scattered with litter under a power line, with bare walls on both sides',

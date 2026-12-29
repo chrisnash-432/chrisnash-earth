@@ -16,13 +16,109 @@ import { baselineReel, type Reel } from './reels';
 import gaiaPlanting from '../assets/reels/gaia-planting.jpg';
 import banyan from '../assets/reels/auro-banyan.jpg';
 import kiambu from '../assets/photos/kiambu-agroforestry.jpg';
-import { greenPairs, type Pair } from './pairs';
+import { greenPairs, bedsPair, type Pair } from './pairs';
+import { films, type Film } from './films';
+import logs from '../assets/reels/kra-logs.jpg';
+import chipper from '../assets/reels/kra-chipper.jpg';
+import planks from '../assets/reels/kra-planks.jpg';
+import compost from '../assets/reels/kra-compost.jpg';
+import nursery from '../assets/reels/kra-nursery.jpg';
+import forestGarden from '../assets/reels/kra-forest-garden.jpg';
 import plantingDay from '../assets/reels/kra-planting-day.jpg';
 
 export interface Figure { img: ImageMetadata; alt: string; caption: string; credit?: string; zoom?: boolean; }
-export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession')[]; }
+export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter')[]; film?: Film; land?: boolean; even?: boolean; }
 
 export const sections: Record<string, Section[]> = {
+  // A project page. The facts come from the February 2019 strategy, the project's reports and the review of the organic matter model.
+  kraaibosch: [
+    {
+      id: 'film', title: 'The film',
+      body: ['A five-minute film about the project, the land and the people who came to help, published in March 2023. The Ecosystem Restoration Communities, then called Camps, were among the partners.'],
+      film: films.pachamama
+    },
+    {
+      id: 'the-plan', title: 'The plan on paper, February 2019',
+      body: [
+        'In January 2019 I offered to design a plan for the land. I presented it in February, and moved there in March. I called it a holistic regeneration strategy. It opened with our own relationship to the land, and went on from there to roads, water and trees.',
+        'Much of it came to life: the sawmill, the nursery, the compost, the food forest and the courses. Some of it stayed on paper in my time, such as the mushroom farm and the larger dams and swales.'
+      ],
+      steps: [
+        ['Read the place', 'Slope, sun, water, roads, the paths that animals use, and the neighbours. All of this before the first drawing.'],
+        ['Put the bones in', 'Water, access, and somewhere to work the wood that would come out of the clearing.'],
+        ['Let each part feed the next', 'Sawmill, nursery, compost, food garden and bees, placed so that what one leaves over another can use.'],
+        ['Open the gate', 'Courses, volunteers and small enterprises, so that people could learn there and the place could begin to earn.']
+      ]
+    },
+    {
+      id: 'organic-matter', title: 'From a cleared tree to a new forest',
+      body: [
+        'The common way to deal with cleared trees is to burn them. We wanted to keep that goodness on the land, so in our plans the word waste became the word matter.',
+        'The best trunks were milled into timber. The rest was chipped, chopped for firewood or charred. Chips and charcoal went into compost and mulch, and the compost fed the nursery, the food garden and the next planting. In 2021 we made about 15 cubic metres of it.',
+        'What came from the wood helped, though it never paid for the restoration by itself. It is slower than a fire, and it needs machines, hands and somebody to look after the whole circle.'
+      ],
+      diagrams: ['matter'], even: true,
+      figures: [
+        { img: logs, alt: 'A stack of cut pine logs in front of an open sawmill shed', caption: 'Pine logs at the sawmill.' },
+        { img: planks, alt: 'Three stacks of planks drying outdoors with thin sticks between the layers', caption: 'Planks stacked to dry.' },
+        { img: chipper, alt: 'An orange machine throwing an arc of wood chips onto a tall pale heap', caption: 'The chipper at work on the thinner wood.' },
+        { img: compost, alt: 'A wheelbarrow full of dark compost beside a large heap with a spade in it', caption: 'Compost, ready to go out.' },
+        { img: nursery, alt: 'Rows of leafy young trees in black bags', caption: 'Young trees in the nursery.' },
+        { img: forestGarden, alt: 'Bananas, shrubs and young trees growing close together in the sun', caption: 'The food forest.', credit: 'Photos: the Pachamama Project' }
+      ]
+    },
+    {
+      id: 'what-the-land-did', title: 'What the land did',
+      body: [
+        'On the first site, open ground went from 68 percent in July 2020 to about 12 percent two years later. In October 2022 more than a hundred people planted 1,000 trees on the land in a single day.',
+        'The land answered in its own way. When Greenpop returned in 2024, one planting had turned mostly to fynbos, another was patchy, and the third was growing well. That is a truer picture than any planting number, and I have learned more from it.',
+        'From above you can see the green come back. You cannot see which of the planted trees lived. For that, someone has to walk the rows and count.'
+      ],
+      pairs: [bedsPair], land: true
+    }
+  ],
+  // After the first module of Greenpop Academy's course, in my own words. The course text belongs to Greenpop.
+  'regenerative-leadership': [
+    {
+      id: 'the-question', title: 'A different question',
+      body: [
+        'Sustainability asks how we keep what we have without making things worse. Regeneration asks how we restore and strengthen whatever life depends on. Both matter, and the second asks more of the person leading.',
+        'Here is one to take to your own team. If you kept on working exactly as you do now for ten years, what would have grown stronger, and what would be worn out? Ask it about the land and the money. Then ask it about the people, and their dignity.'
+      ]
+    },
+    {
+      id: 'past-one-person', title: 'So that it lasts beyond one person',
+      body: ['When one leader holds every relationship, every decision and all of the memory, the organisation lasts for as long as that person stays. Sharing the work is part of the work.'],
+      steps: [
+        ['See the whole', 'Food, water, jobs, safety and trust pull on each other. Look at how they connect before choosing where to begin.'],
+        ['Share the ownership', 'Let the people who will live with a decision help to make it, and let several people know how things run.'],
+        ['Start from what is there', 'Every community already has skills, groups and ideas that work. The job is often to back them.'],
+        ['Look after the people too', 'A project that wears out its team is using up the very thing it runs on.']
+      ]
+    },
+    {
+      id: 'what-wants-to-begin', title: 'Leading from what wants to begin',
+      body: [
+        'Otto Scharmer, who developed Theory U, calls it leading from the emerging future. Most plans repeat the past with small changes. Here you listen first, for long enough that something new can show itself, and then try it out while it is still small.',
+        'Doubt usually turns up about then. The course has a sentence to finish on paper: “When I think about making a difference, I notice that I worry…” Written down, a worry is easier to look at, and to talk over with someone.',
+        'After that comes a vision. A good one is plain enough for others to gather around, and has room for them to add to it.'
+      ],
+      diagrams: ['u'],
+      link: ['Theory U, step by step', '/topics/theory-u/']
+    },
+    {
+      id: 'the-course', title: 'Where we teach it',
+      body: [
+        'Regenerative leadership is the first module of Community-Led Strategies for Lasting Change, a Greenpop Academy course that I co-facilitate. In about an hour and a half it goes from the question above to a vision of your own.',
+        'More than 50 people from the ten Green Zones partners took the course in 2026, over eleven weeks, online and then in person in Cape Town, Pretoria and Durban.'
+      ],
+      steps: [
+        ['A question to begin with', 'Which of these qualities do you already bring to the people around you?'],
+        ['And one to act on', 'What is one small practice that you could start today?']
+      ],
+      link: ['Visit the Greenpop Academy', 'https://hgz-programme.learnworlds.com']
+    }
+  ],
   'bioregional-strategy': [
     {
       id: 'the-journey', title: 'Students of the land before authors',
