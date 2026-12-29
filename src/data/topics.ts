@@ -165,6 +165,21 @@ export const topics: Topic[] = [
         ]
       },
       {
+        id: 'technical', title: 'The same model, in technical terms',
+        body: [
+          'Everything above can be said more precisely, and it helps to know the terms when you talk to an engineer, a soil scientist or a funder. This part is for people who want to design one.',
+          'In the language of the circular economy this is a cascade. Biomass is turned into a product, used, and used again as material or energy. Most cascades end in a boiler. In this one the last step is soil, and the nutrients and carbon that reach it start the next round of growth.'
+        ],
+        steps: [
+          ['Service to product', 'The paper calls this a service to product model. Clearing, firebreaks and chipping are sold first, as services. They bring in cash early, and the feedstock arrives at little or no cost. That income then pays for the secondary and tertiary stages, where value and energy density are higher and the set-up costs more.'],
+          ['Carbon to nitrogen ratio', 'Microbes work best when a heap starts near 30 parts carbon to 1 part nitrogen by weight. Wood chips sit somewhere between 100 and 500 to 1, so chip alone stays cool and rots slowly. Manure and kitchen scraps supply the missing nitrogen. As the heap matures, about two thirds of the carbon leaves as carbon dioxide, and the ratio settles at around 10 to 15 to 1.'],
+          ['Thermophilic composting', 'A well-built heap passes through a hot phase, between about 40 and 60 °C, and then a slower curing phase. It wants 50 to 60 percent moisture and enough air in the pores. Holding it above 55 °C for part of the hot phase is what brings pathogens down. A thermometer and a squeeze of the hand tell you most of what you need.'],
+          ['Pyrolysis', 'Heat wood with very little oxygen and it cannot burn properly. Gases leave, and a porous solid rich in carbon stays behind. That carbon is slow to break down. A review of 24 studies put 97 percent of it in a pool that lasts for about 556 years on average. The rest is gone within months.'],
+          ['Inoculation', 'Fresh char has a very large inner surface and few nutrients, so it can take nitrogen up from the soil before it gives any back. Composting it first, or soaking it in worm leachate or compost tea, fills the pores with nutrients and microbes. In the paper that is the line between raw char, a primary product, and biochar, a secondary one.'],
+          ['Nitrogen immobilisation', 'The same carbon to nitrogen gap matters on the ground. As fresh chip breaks down, its microbes draw in nitrogen from around it. Spread on the surface, that can be useful. After logging in a New York forest, wood chips held back part of the nitrate that would have washed away. Dug into a vegetable bed, the same effect can starve the crop, so fresh chip belongs on top, around trees and on paths.']
+        ]
+      },
+      {
         id: 'fireside', title: 'The longer version, by the fire',
         body: ['In February 2023 I walked through the whole value chain with John D. Liu and the Ecosystem Restoration Communities, on one of their monthly fireside chats. The trial was in its fourth year. The findings on this page come from going back through the records since.'],
         film: films.fireside
@@ -202,12 +217,13 @@ export const topics: Topic[] = [
         id: 'the-soil', title: 'Did it heal the soil?',
         body: [
           'A huge amount of organic matter was processed at Pachamama, cycled, and returned to the landscape. Early on, most of the open ground on the first site was covered with woodchip mulch. In 2021 we made about fifteen cubic metres of compost for the nursery, the beds and the new trees. Compost feeds the life in the soil, mulch protects bare ground, and both help the land to hold more water. So I believe that it did build soil health.',
-          'What we lack is the proof, because our monitoring had gaps. We timed water soaking into the ground at eighteen points in 2021 and went back in early 2023, and those readings showed no clear change. Much of what we returned was never weighed. We also left no piece of land untouched to compare with, so I cannot say how much would have grown back without us.'
+          'What we lack is the proof, because our monitoring had gaps. We timed water soaking into the ground at eighteen points in 2021 and went back in early 2023, and those readings showed no clear change. Much of what we returned was never weighed. We also left no piece of land untouched to compare with, so I cannot say how much would have grown back without us.',
+          'In monitoring terms, we had a before and after design without a control. A stronger one is called BACI: before, after, control, impact. You measure the treated plot and an untreated one, both before the work and after it, and the difference between the two changes is your effect. Bulk density, infiltration rate and soil organic carbon, taken at fixed points and fixed depths, would have answered most of what I still wonder about.'
         ]
       },
       {
         id: 'the-books', title: 'How did we keep track?',
-        body: ['I had started a set of books at the wine farm. At Pachamama two volunteers who understood money helped me rebuild them, so that they showed how each part of the place supported the others. It was one of the most useful things we made.'],
+        body: ['I had started a set of books at the wine farm. At Pachamama two volunteers who understood money helped me rebuild them, so that they showed how each part of the place supported the others. It was one of the most useful things we made.', 'An accountant would call it double entry with internal transfer prices. Each enterprise is its own cost centre, and what passes between them is priced as if it had been bought. That is how you find a part of the system that looks like a cost in the bank account and is holding up three others.'],
         steps: [
           ['Give each part its own page', 'Sawmill, soils, nursery, garden, kitchen and forest.'],
           ['Write every exchange down twice', 'When compost goes to the nursery, the soils page gains and the nursery page pays, even though no money moves.'],
@@ -241,6 +257,11 @@ export const topics: Topic[] = [
       ['My own papers on the model, June 2017 and March 2019, and the Pachamama Project’s records, 2019 to 2023.'],
       ['Income: the project’s own yearly books and annual reports, 2019 to 2022. They were working books, and were not audited. Borrowed money is left out.'],
       ['Ground cover, planting and the water test: monitoring by Greenpop and the Pachamama Project, 2020 to 2023.'],
+      ['The carbon to nitrogen ratio and compost chemistry: Cornell Waste Management Institute', 'https://www.css.cornell.edu/cwmi/compost/chemistry.html'],
+      ['Heat, moisture and air in a compost heap: Cornell Waste Management Institute', 'https://www.css.cornell.edu/cwmi/compost/physics.html'],
+      ['How long biochar lasts: Wang, Xiong and Kuzyakov, “Biochar stability in soil”, 2016', 'https://research.bangor.ac.uk/en/publications/biochar-stability-in-soil-meta-analysis-of-decomposition-and-prim/'],
+      ['Wood chips and nitrogen: Homyak and others, Forest Ecology and Management, 2008', 'https://www.esf.edu/srm/yanai/documents/homyak-2008-forecolmanage.pdf'],
+      ['Cascading use of wood: Forest Information System for Europe', 'https://forest.eea.europa.eu/resources/glossary/cascading/'],
       ['Fireside Chat with John D. Liu and Pachamama, Ecosystem Restoration Communities, 15 February 2023', 'https://www.youtube.com/watch?v=Uqp52T4AUvs']
     ],
     projects: ['kraaibosch', 'lithos'], threads: ['landscape-restoration', 'ecological-design']
