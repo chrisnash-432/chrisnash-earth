@@ -1,0 +1,31 @@
+---
+// Before and after: two photos of one view, with a slider between them. The slider is a plain range input,
+// so touch, mouse and the arrow keys all work. Without scripts both halves still show.
+import { Image } from 'astro:assets';
+import type { Pair } from '../data/pairs';
+interface Props { pair: Pair; }
+const { pair: p } = Astro.props;
+const sizes = '(max-width: 900px) 92vw, 1392px';
+const widths = [600, 1000, 1600].filter((w) => w <= p.before.width);
+---
+<figure class="compare">
+  <div class="compare-box" style={`--ar:${p.before.width / p.before.height}`}>
+    <Image src={p.after} alt={`${p.to}: ${p.altAfter}`} widths={widths} sizes={sizes} />
+    <Image src={p.before} alt={`${p.from}: ${p.altBefore}`} widths={widths} sizes={sizes} class="compare-before" />
+    <span class="compare-tag" aria-hidden="true">{p.from}</span>
+    <span class="compare-tag to" aria-hidden="true">{p.to}</span>
+    <span class="compare-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" /></svg></span>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label={`${p.place}: slide between ${p.from} and ${p.to}`} aria-valuetext={`Half ${p.from}, half ${p.to}`} data-from={p.from} data-to={p.to} />
+  </div>
+  <figcaption><strong>{p.place}.</strong> {p.text}<small>{p.credit}</small></figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLInputElement>('.compare-box input').forEach((i) => {
+    const set = () => {
+      i.parentElement!.style.setProperty('--at', `${i.value}%`);
+      i.setAttribute('aria-valuetext', `${i.value} percent ${i.dataset.from}, the rest ${i.dataset.to}`);
+    };
+    i.addEventListener('input', set);
+    set();
+  });
+</script>

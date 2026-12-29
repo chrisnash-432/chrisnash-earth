@@ -14,7 +14,7 @@ import beds from '../assets/photos/kraaibosch-beds.jpg';
 import rows from '../assets/photos/kiambu-agroforestry.jpg';
 import path from '../assets/photos/kiambu-path.jpg';
 import mural from '../assets/photos/urban-mural.jpg';
-import garden from '../assets/photos/lithos-garden.jpg';
+import garden from '../assets/reels/lit-garden-2017.jpg';
 import facilitating from '../assets/photos/saca-facilitating.jpg';
 import flipchart from '../assets/photos/saca-flipchart.jpg';
 import farmWalk from '../assets/photos/saca-farm-walk.jpg';
@@ -126,7 +126,7 @@ export const threads: Thread[] = [
     lead: 'A forest feeds itself. Syntropic agroforestry asks what happens when we plant food the way a forest grows.',
     body: [
       'Syntropic agroforestry is a way of growing food crops and trees together in dense layers, so that the planting makes its own soil and shade. The method was developed by Ernst Götsch in Brazil. Species are placed by the layer of light they need and the moment in succession when they thrive. They are planted close, and pruned often, so that the prunings feed the soil.',
-      'I first planted this way at Kraaibosch, with about 400 trees of about 50 varieties. Now I am helping to develop a demonstration, research and education programme with Greenpop, across Nairobi and South Africa.'
+      'I first planted this way in 2019, on a course at Gaia Ashram in Thailand, and then at Kraaibosch, with about 400 trees of about 50 varieties. Now I am helping to develop a demonstration, research and education programme with Greenpop, across Nairobi and South Africa.'
     ],
     how: [
       { title: 'Layer', text: 'Fill every level of light, from ground cover to the tallest tree.' },
@@ -175,7 +175,7 @@ export const threads: Thread[] = [
 export const projects: Project[] = [
   {
     slug: 'lithos', trip: 'lithos', title: 'Lithos wine farm', card: 'Lithos: where it began, on a small wine farm', tags: ['Sir Lowry’s Pass', 'Permaculture'],
-    photo: { img: garden, alt: 'A circular vegetable garden at Lithos, with stone-edged beds and mulched paths under pine trees, in 2016' },
+    photo: { img: garden, alt: 'Log-edged vegetable beds fanning out from a round bed ringed with stones, with tall pines behind, at Lithos in 2017', focus: '50% 55%' },
     lead: 'Four years on a small family wine farm outside Cape Town, learning permaculture by doing it.',
     facts: [['Where', 'Sir Lowry’s Pass, Cape Town, South Africa'], ['When', '2014 to 2018'], ['My role', 'Farm manager, and founder of Bio-Harmonic Permaculture']],
     body: [

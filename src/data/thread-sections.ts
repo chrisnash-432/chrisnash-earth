@@ -13,10 +13,14 @@ import foodForest from '../assets/reels/kra-food-forest.jpg';
 import facilitating from '../assets/photos/saca-facilitating.jpg';
 import { journey } from './journey';
 import { baselineReel, type Reel } from './reels';
+import gaiaPlanting from '../assets/reels/gaia-planting.jpg';
+import banyan from '../assets/reels/auro-banyan.jpg';
+import kiambu from '../assets/photos/kiambu-agroforestry.jpg';
+import { greenPairs, type Pair } from './pairs';
 import plantingDay from '../assets/reels/kra-planting-day.jpg';
 
 export interface Figure { img: ImageMetadata; alt: string; caption: string; credit?: string; zoom?: boolean; }
-export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession')[]; }
+export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession')[]; }
 
 export const sections: Record<string, Section[]> = {
   'bioregional-strategy': [
@@ -116,6 +120,32 @@ export const sections: Record<string, Section[]> = {
       ],
       diagrams: ['succession'],
       link: ['Inside a food forest', '/topics/food-forests/']
+    },
+    {
+      id: 'where-i-learned-it', title: 'Where I have learned it',
+      body: [
+        'I keep meeting this way of planting in new places. Each one has changed how I do it.'
+      ],
+      steps: [
+        ['Gaia Ashram, Thailand, 2019', 'During the ecovillage design course we planted a syntropic plot together, in open ground.'],
+        ['Pachamama, Kraaibosch', 'Then I tried it at home, on ground where gum trees had just come down. About 400 trees of about 50 varieties went in, with vegetables between them for the first seasons.'],
+        ['Auroville, India, 2023', 'I walked through a syntropic planting in a community that has been bringing forest back to bare red earth for more than fifty years.'],
+        ['Kiambu and Limuru, Kenya, 2026', 'Farmers above Nairobi are growing kale under bananas, and bananas under tall trees. The project I am helping to develop there begins by learning from them.']
+      ],
+      figures: [
+        { img: gaiaPlanting, alt: 'People in sun hats digging and planting young trees and tall leafy plants in open, freshly turned soil', caption: 'Planting at Gaia Ashram, August 2019.', credit: 'From the course' },
+        { img: foodForest, alt: 'Bananas, vegetables and young trees growing together in a sunny clearing', caption: 'The food forest at Kraaibosch, July 2022.', credit: 'Chris Nash' },
+        { img: banyan, alt: 'A wide old banyan tree with a curtain of hanging roots and climbing plants', caption: 'A banyan in Auroville, December 2023.', credit: 'Chris Nash' },
+        { img: kiambu, alt: 'Rows of kale and leafy crops between bananas and tall young trees', caption: 'Every layer at work, Kiambu, 2026.', credit: 'Greenpop' }
+      ]
+    }
+  ],
+  'urban-greening': [
+    {
+      id: 'before-and-after', title: 'The same spot, before and after',
+      body: ['A green zone starts with somewhere people have learned to walk past. Slide across to see one of them change.'],
+      pairs: [greenPairs[0]],
+      link: ['See more of the green zones', '/projects/green-zones/']
     }
   ],
   'nature-tech': [

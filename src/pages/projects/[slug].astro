@@ -4,6 +4,8 @@ import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import LetterCta from '../../components/LetterCta.astro';
 import PhotoCard from '../../components/PhotoCard.astro';
+import Compare from '../../components/Compare.astro';
+import { greenPairs } from '../../data/pairs';
 import Reel from '../../components/Reel.astro';
 import { reels } from '../../data/reels';
 import { topicsFor } from '../../data/topics';
@@ -56,6 +58,14 @@ const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1]
           </figure>
         ))}
       </div>
+    </section>
+  )}
+
+  {p.slug === 'green-zones' && (
+    <section class="pairs">
+      <h2 class="h3">Before and after</h2>
+      <p>Three of the ten, each from close to the same spot. Drag across a picture, or use the arrow keys.</p>
+      <div class="pairs-set">{greenPairs.map((g) => <Compare pair={g} />)}</div>
     </section>
   )}
 

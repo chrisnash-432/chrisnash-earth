@@ -27,8 +27,9 @@ export const reels: Record<string, Reel> = {
     ]
   },
   lithos: {
-    intro: 'Building soil, water and gardens on the farm, 2014 to 2016.', credit: 'Photos: Bio-Harmonic Permaculture',
+    intro: 'Building soil, water and gardens on the farm, 2014 to 2017.', credit: 'Photos: Bio-Harmonic Permaculture',
     frames: [
+      f('lit-garden-2017', 'The garden at Lithos, November 2017', 'Log-edged vegetable beds fanning out from a round bed ringed with stones, with tall pines behind'),
       f('lit-vineyard', 'Morning over the vines, February 2015', 'Netted vines in the foreground, pine trees and fields beyond, and the sun coming over a dark line of mountains'),
       f('lit-pond', 'A planted island on the farm pond, October 2014', 'Reeds, rushes and water plants growing on a floating island in a green pond with a stony bank'),
       f('lit-sunflower', 'A sunflower on bare, stony ground, February 2015', 'One large yellow sunflower in front of a bare block of orange, stony soil, with pines behind'),
@@ -114,18 +115,22 @@ export const reels: Record<string, Reel> = {
 
 // Home, below "One letter, four landscapes": the work and the land it happens in. No one is recognisable in these.
 export const homeReel: Reel = {
-  intro: 'Gardens, forests and mountains, from the Cape to Kenya.', credit: 'Photos: Chris Nash, Greenpop and Bio-Harmonic Permaculture',
+  intro: 'Gardens, forests and mountains, from the Cape to Kenya, India and Thailand.', credit: 'Photos: Chris Nash, Greenpop, Bio-Harmonic Permaculture and friends from Gaia Ashram',
   frames: [
     f('escarpment-light-rays', 'Light through the cloud', 'Light breaking through cloud over a wide green valley, with mountains behind'),
     f('kiambu-agroforestry', 'Every layer at work, Kiambu, Kenya, 2026', 'Rows of kale and leafy crops between bananas and tall young trees'),
-    f('lit-circular-garden', 'The circular garden at Lithos, June 2016', 'Round vegetable beds edged in stone, with woodchip paths between them and tall pines behind'),
+    f('gaia-planting', 'Planting on the ecovillage course, Gaia Ashram, Thailand, August 2019', 'People in sun hats digging and planting young trees and tall leafy plants in open, freshly turned soil'),
+    f('lit-garden-2017', 'The garden at Lithos, November 2017', 'Log-edged vegetable beds fanning out from a round bed ringed with stones, with tall pines behind'),
     f('mulanje-massif', 'Tea below Mulanje, Malawi, August 2025', 'Tea fields in soft light with the long wall of Mulanje behind'),
     f('kraaibosch-seed', 'Mixed seed, Kraaibosch', 'An open hand holding mixed seed for sowing'),
+    f('auro-matrimandir', 'The Matrimandir, Auroville, India, December 2023', 'A great golden dome among trees and lawns, with red earth in front and white cloud behind'),
     f('garden-route-pond', 'The pond at Kraaibosch, June 2025', 'A still pond with young shrubs around it and forest behind, in early light'),
     f('nbo-chameleon', 'A neighbour, Limuru, Kenya, 2026', 'A small chameleon walking over red soil'),
     f('hgz-durban-farm', 'Sisonke City Farm, Durban, November 2024', 'Rows of young vegetables and papaya trees with city towers behind'),
+    f('gaia-rice', 'Rice fields by Gaia Ashram, Thailand, August 2019', 'Bright green young rice standing in water, with trees and a small shelter beyond'),
     f('uil-evening', 'Evening in the Uilenkraal valley, October 2025', 'A narrow path through thick green growth toward a hill, with the sun low behind cloud'),
     f('ffl-mistbelt-view', 'Hogsback, April 2025', 'A wooden deck looking across forest to a mountain in evening sun'),
+    f('auro-banyan', 'A banyan in Auroville, India, December 2023', 'A wide old banyan tree with a curtain of hanging roots and climbing plants'),
     f('mulanje-pool', 'Where the water starts, Mulanje', 'A small waterfall dropping into a clear green rock pool'),
     f('kra-food-forest', 'The food forest at Kraaibosch, July 2022', 'Bananas, vegetables and young trees growing together in a sunny clearing'),
     f('crags-yellowwood', 'Garden Route forest, April 2026', 'A very tall old tree with evening light on its trunk and crown'),
