@@ -34,7 +34,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(o.subject)}`;
 
   <section class="work-body">
     <dl>
-      {o.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      {o.facts.map(([k, v]) => <div><dt>{k}</dt><dd set:html={link(v, true)} /></div>)}
       {o.photo.credit && <div><dt>Photo</dt><dd>{o.photo.credit.replace('Photo: ', '')}</dd></div>}
     </dl>
     <div class="prose">{o.body.map((t) => <p set:html={link(t)} />)}</div>

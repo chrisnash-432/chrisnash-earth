@@ -17,7 +17,9 @@ import Landscapes from '../components/Landscapes.astro';
 import Reel from '../components/Reel.astro';
 import { homeReel } from '../data/reels';
 import Built from '../components/Built.astro';
+import { linker } from '../data/links';
 
+const link = linker('/');
 const places = [
   { trip: 'lithos', title: 'Lithos Wine Farm, Sir Lowry’s Pass, Cape Town, South Africa (2014 to 2018)', text: 'Where it began: building soil, growing food and medicine, running a nursery, and teaching permaculture, herbalism and plant propagation.' },
   { trip: 'pachamama', title: 'Pachamama Forest Restoration Project, Kraaibosch, Garden Route, South Africa (2019 to 2022)', text: 'Restoring a post-fire landscape, with a living learning centre, permaculture design courses and ecovillage design processes.' },
@@ -101,7 +103,7 @@ const places = [
         {places.map((p) => (
           <li id={p.id} data-trip={p.trip}>
             <Icon name="sprout" />
-            <div><h3><a href={`/projects/${projects.find((x) => x.trip === p.trip)!.slug}/`}>{p.title}</a></h3><p>{p.text}</p></div>
+            <div><h3><a href={`/projects/${projects.find((x) => x.trip === p.trip)!.slug}/`}>{p.title}</a></h3><p set:html={link(p.text, true)} /></div>
           </li>
         ))}
       </ol>
@@ -163,10 +165,8 @@ const places = [
   </section>
 
   <section class="edge">
-    <div>
-      <p class="tag">A new edge</p>
-      <h2 class="h2">Nature tech, in service of life.</h2>
-    </div>
+    <p class="tag">A new frontier</p>
+    <h2 class="h2">Nature tech<span class="vh">,</span> <span>in service of life</span></h2>
     <div>
       <p>By nature tech I mean technology that strengthens the living systems it touches. In my work that is knowledge bases, maps and monitoring for the people doing the restoration. They can see their land clearly, and build on what they know instead of repeating a mistake made nearby ten years ago. I care as much about how it is built. Who owns the data? Who does it serve? Does it leave people more capable, or more dependent? I would love to work those out together.</p>
     </div>

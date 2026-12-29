@@ -7,6 +7,7 @@ import range from '../assets/photos/mulanje-range.jpg';
 import view from '../assets/reels/ffl-mistbelt-view.jpg';
 import round from '../assets/reels/hgz-philippi-above.jpg';
 import planting from '../assets/reels/kra-planting-day.jpg';
+import table from '../assets/photos/saca-room.jpg';
 import tallTree from '../assets/reels/ffl-tall-tree.jpg';
 import compostBeds from '../assets/reels/kra-beds-ready.jpg';
 import regrowth from '../assets/reels/uil-regrowth.jpg';
@@ -25,6 +26,7 @@ export interface Landscape {
     partsTitle: string; parts: { title: string; text: string; link?: [string, string] }[];
     second: Picture & { caption: string }; tryTitle: string; tryText: string;
     threads: string[]; more: [string, string];
+    feature?: { id: string; title: string; body: string[]; links: [string, string][]; photo: Picture & { caption: string } };
     path?: { title: string; text: string; strands: Strand[] };
   };
 }
@@ -138,7 +140,18 @@ export const landscapes: Landscape[] = [
         { title: 'Can money belong to a place?', text: 'Restoration takes decades, and most grants last two or three years. What would funding look like if it moved at the speed of a forest?', link: ['Bioregional Strategy', '/threads/bioregional-strategy/'] },
         { title: 'What do we celebrate?', text: 'Planting days, harvests, a tree that made it through its fifth summer. A culture is partly the things it stops work for.' }
       ],
-      second: { img: planting, alt: 'Many people planting young trees on a mulched slope below tall gum trees', caption: 'A planting day at Kraaibosch, October 2022.' },
+      feature: {
+        id: 'festivals-of-action', title: 'Festivals of action',
+        body: [
+          'Greenpop has a good name for one kind of celebration: a festival of action. People come together for a few days of music, food, talks and workshops, and in the middle of it everybody goes out to plant trees.',
+          'In October 2022 the Eden Festival of Action came to us at Kraaibosch, and planted about 1,000 trees in a day.',
+          'Reforest Fest is the longest running of them. It began in 2011 and is held at Bodhi Khaya, near Gansbaai. On the Saturday morning the music pauses, and people plant between 5,000 and 10,000 indigenous trees for the forest in the Uilenkraal valley. The next one is in 2028.',
+          'For me this is what a regenerative culture can look like for a few days: work, food and music in the same field. What would your valley stop work to celebrate?'
+        ],
+        links: [['Reforest Fest', 'https://www.greenpop.org/reforest-fest'], ['Greenpop’s festivals and events', 'https://www.greenpop.org/our-work/events']],
+        photo: { img: planting, alt: 'Many people planting young trees on a mulched slope below tall gum trees', caption: 'Festival planting day at Kraaibosch, October 2022.' }
+      },
+      second: { img: table, alt: 'About a dozen people around long wooden tables in a bright room with forest outside the windows', caption: 'Farmers, foresters, researchers and educators at one table. Limuru, Kenya, July 2026.' },
       tryTitle: 'One thing to try', tryText: 'Ask someone you work with: would we still be doing this together if the money stopped? See where the conversation goes.',
       threads: ['regenerative-leadership', 'ecovillage-design', 'bioregional-strategy'], more: ['See how we could work together', '/work-with-me/']
     }

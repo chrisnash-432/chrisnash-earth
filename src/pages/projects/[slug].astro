@@ -31,7 +31,7 @@ const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1]
 
   <section class="work-body">
     <dl>
-      {p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      {p.facts.map(([k, v]) => <div><dt>{k}</dt><dd set:html={link(v, true)} /></div>)}
       {p.photo.credit && <div><dt>Photo</dt><dd>{p.photo.credit}</dd></div>}
     </dl>
     <div class="prose">

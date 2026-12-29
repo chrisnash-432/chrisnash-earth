@@ -226,10 +226,12 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .lands .earth a { background: #6b594b; color: var(--light); }
 .lands .earth .tag, .lands .olive .tag { border-color: rgb(255 253 246 / .6); }
 
-/* A new edge */
+/* A new frontier */
 .edge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(681px, 56%)); gap: 40px; margin: 86px var(--gut) 0; padding: 32px 0 48px; border-top: 1px solid rgb(18 18 18 / .16); }
-.edge .h2 { margin-top: 20px; max-width: 6.6em; }
-.edge > div > p:not(.tag) { font-size: 19px; line-height: 28px; }
+.edge > .tag { grid-column: 1 / -1; justify-self: start; margin-bottom: -20px; }
+.edge .h2 { white-space: nowrap; }
+.edge .h2 span:not(.vh) { display: block; margin-top: .2em; font-size: .62em; line-height: 1.1; letter-spacing: -.035em; }
+.edge > div > p { margin-top: 10px; font-size: 19px; line-height: 28px; }
 .edge .built { grid-column: 1 / -1; min-width: 0; margin-top: 24px; }
 .built .round { background: rgb(18 18 18 / .08); color: var(--ground); }
 .built .round:hover { background: rgb(18 18 18 / .16); }
@@ -808,6 +810,9 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .path figcaption { margin-top: 12px; font-size: 15px; line-height: 22px; }
 .path h3 { margin: 16px 0 28px; max-width: 14em; }
 .path .prose { margin: 0; }
+.path.feature { padding-top: 96px; }
+.path.feature article { padding-top: 0; }
+.path.feature h2 { margin: 0 0 28px; }
 .path .ask { margin-top: 36px; padding-top: 24px; border-top: 1px solid rgb(18 18 18 / .16); font: 500 28px/34px var(--head); letter-spacing: -.02em; }
 .path .ask .tag { display: block; width: fit-content; margin-bottom: 14px; }
 .path article ul { margin-top: 28px; display: grid; gap: 8px; }

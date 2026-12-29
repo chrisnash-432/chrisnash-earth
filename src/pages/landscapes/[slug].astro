@@ -48,6 +48,22 @@ const link = linker(l.href);
     <ol>{p.parts.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p>{x.link && <p><a href={x.link[1]}>{x.link[0]} →</a></p>}</li>)}</ol>
   </section>
 
+  {p.feature && (
+    <section class="path feature">
+      <article id={p.feature.id}>
+        <figure>
+          <Image src={p.feature.photo.img} alt={p.feature.photo.alt} widths={[480, 760, 1100]} sizes="(max-width: 900px) 92vw, 36vw" />
+          <figcaption>{p.feature.photo.caption}</figcaption>
+        </figure>
+        <div>
+          <h2 class="h3">{p.feature.title}</h2>
+          <div class="prose">{p.feature.body.map((t) => <p set:html={link(t)} />)}</div>
+          <ul>{p.feature.links.map(([name, href]) => <li><a href={href} rel="noopener">{name} →</a></li>)}</ul>
+        </div>
+      </article>
+    </section>
+  )}
+
   {p.path && (
     <section class="path">
       <header>
