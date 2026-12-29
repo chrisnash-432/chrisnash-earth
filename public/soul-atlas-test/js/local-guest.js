@@ -45,6 +45,6 @@ const sweep=()=>{for(const k of Object.keys(localStorage))if(/^(soul-atlas-tryou
 // other open tabs still hold the old words, and would write them back. They stop writing and open again
 let line=null;try{line=new BroadcastChannel('soul-atlas-tryout');line.onmessage=()=>{if(now())return;close();location.reload()}}catch{}
 const hail=t=>{try{line?.postMessage(t)}catch{}};
-export async function wipe(){close();sweep();hail('cleared');addEventListener('pagehide',sweep);try{await wait(shelf().clear())}catch{}}
+export async function wipe(){close();sweep();try{indexedDB.deleteDatabase('soul-atlas-tryout-body')}catch{}hail('cleared');addEventListener('pagehide',sweep);try{await wait(shelf().clear())}catch{}}
 // the words are in an account now. The page goes on, so nothing is closed here, unlike after a clearing
 export async function moved(){sweep();hail('cleared');if(box)try{await wait(shelf().clear())}catch{}}
