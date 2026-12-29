@@ -6,8 +6,8 @@ import waters from '../assets/figures/mulanje-waters.jpg';
 import valley from '../assets/figures/uilenkraal-landscape.jpg';
 import network from '../assets/figures/knowledge-network.jpg';
 import baselineScreen from '../assets/figures/baseline-screen-uilenkraal.png';
-import farmWater from '../assets/figures/cairnbrogie-water.jpg';
-import farmStorm from '../assets/figures/cairnbrogie-storm.jpg';
+import farmWater from '../assets/figures/farm-water.jpg';
+import farmStorm from '../assets/figures/farm-storm.jpg';
 import portfolio from '../assets/figures/portfolio-home.jpg';
 import foodForest from '../assets/reels/kra-food-forest.jpg';
 import facilitating from '../assets/photos/saca-facilitating.jpg';
@@ -206,11 +206,11 @@ export const sections: Record<string, Section[]> = {
       id: 'simulator',
       title: 'Asking a farm “what if?”',
       body: [
-        'Cairnbrogie is a working farm on the coast near Plettenberg Bay. For its baseline we built a small simulator, so the people planning there could try an idea on the screen before anyone moves soil.',
+        'For the baseline of a working farm on the coast near Plettenberg Bay, we built a small simulator, so the people planning there could try an idea on the screen before anyone moves soil.',
         'You turn the land in your hands and choose what to lay over it: water, sun, wind and shelter, what grows there now. Then you send a storm across it, or a dry year, and watch where the water goes. It is a model, and it says so on the page. The people who walk the farm still have the better eye.'
       ],
       figures: [
-        { img: farmWater, alt: 'The Cairnbrogie simulator. A three-dimensional farm sits above the sea cliffs, its wet ground and streams in blue, with the path of the sun drawn over it. Controls for layers and scenarios are on the left.', caption: 'Where water gathers and runs, with the path of the sun in June.', credit: 'Greenpop', zoom: true },
+        { img: farmWater, alt: 'The farm simulator. A three-dimensional farm sits above the sea cliffs, its wet ground and streams in blue, with the path of the sun drawn over it. Controls for layers and scenarios are on the left.', caption: 'Where water gathers and runs, with the path of the sun in June.', credit: 'Greenpop', zoom: true },
         { img: farmStorm, alt: 'The same farm in the flood scenario, with thin blue sheets of water in its valleys and a chart of the rain on the left', caption: 'A storm of 160 mm in a day. Plettenberg Bay measured about that much over four days in May 2026.', credit: 'Greenpop. A rain on terrain model, not yet calibrated in the field.', zoom: true }
       ]
     },
