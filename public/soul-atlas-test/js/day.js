@@ -1,3 +1,4 @@
+import * as More from './more.js';
 import {use as store_} from './local.js';
 // Today: one page a day, held by the moon. Everything else joins it as one signal, one doorway and one question.
 // Dates and positions are astronomy. Each meaning says which tradition it comes from.
@@ -132,7 +133,7 @@ function draw(){const b=build(key),id='day-'+key,mid=b.m.id,int=Pr.val(mid,'inte
   <section class="b"><h2>A day of ${b.num}</h2><p>The bright figure in the minute of breath comes from the date. ${sum(key)}, which gives ${NUM[b.num][2]}. ${b.num===1?['In the minute of breath you hear the moon’s own note, alone.','One is the moon’s own note, and in the minute of breath it sounds by itself.'][Math.round(Date.parse(b.k+'T00:00Z')/DAY)%2]:Math.round(Date.parse(b.k+'T00:00Z')/DAY)%2?`In the minute of breath, ${b.num} is ${[2,4,8].includes(b.num)?'an octave':HAR[b.num]} above the moon’s own note${b.num===7?', a little outside our scales':''}.`:`The minute of breath sounds the moon’s own note, and ${b.num} over it as ${[2,4,8].includes(b.num)?'an octave':HAR[b.num]}.`}</p></section>
   <section class="w"><h2>Where today sits</h2><ul>${b.where.map(q=>`<li style="--c:${q[2]}"><b>${q[0]}</b><span>${q[1]}</span></li>`).join('')}</ul>${due()?`<button class="go" data-dr="wa">${due().a?'Carry on with':'Walk back through'} ${due().y}</button>`:''}</section>
   
-  <section class="v"><h2>What spoke to you today?</h2><div class="spoke" role="group" aria-label="What spoke to you today?">${[['moon','The Moon'],['signal','The sky'],[b.d,DOOR[b.d]],['none','Nothing today']].map(([v,l])=>`<button data-sp="${v}" aria-pressed="${sp===v}">${l}</button>`).join('')}</div><p class="note">Every third day, the reading below the zodiac goes back to the kind you have picked most often here.</p></section></details></div>
+  <section class="v"><h2>What spoke to you today?</h2><div class="spoke" role="group" aria-label="What spoke to you today?">${[['moon','The Moon'],['signal','The sky'],[b.d,DOOR[b.d]],['none','Nothing today']].map(([v,l])=>`<button data-sp="${v}" aria-pressed="${sp===v}">${l}</button>`).join('')}</div><p class="note">Every third day, the reading below the zodiac goes back to the kind you have picked most often here.</p></section>${More.put('day',{b,key,int})}</details></div>
   <p class="note end">Where the planets are is astronomy. What they mean is tradition, offered for reflection. Nothing here says what will happen, or what to do.</p>`;
   T0=performance.now();fadeIn=still?1:0;Td.paint();ring()}
 // what was written at this same point of the moon before, so that a page can answer an older one

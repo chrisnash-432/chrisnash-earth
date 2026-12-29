@@ -1,3 +1,4 @@
+import * as More from './more.js';
 import {shelf as kept_} from './session.js';
 import * as Sm from './symbols.js';
 import * as Pl from './plain.js';
@@ -501,7 +502,7 @@ V.rd=()=>{if(!own)return`<h2>Deep reading</h2><p>Add your birth date, time and p
   setTimeout(()=>{const e=$('wvt');if(e&&WV)render(e,WV)});
   return`<h2>Deep reading</h2><p class="note">Born ${new Date($('bd').value+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}${c.A===null?`. ${missing()}`:`, read for ${tm()}.`}</p>
   ${g&&c.A!==null?`<div class="tz nc"><p><b>Your time is a guess.</b> Signs and most angles hold all day. The rising sign, houses and leading light depend on the time. Try another and see which rings true. That is a feeling, not proof.</p><label>Read it as<select id="rzs">${Rz.map((r,i)=>`<option value="${r.a<=at&&at<=r.b+1?'':Math.round((r.a+r.b)/2/2)*2}" ${(zt??at)>=r.a&&(zt??at)<=r.b+1?'selected':''}>${S[r.s]} rising, ${hm(r.a)} to ${hm(Math.min(1439,r.b+2))}</option>`).join('')}</select></label></div>`:''}
-  <div id="rdt">${fold(page(c))}</div><div class="wb nc"><button id="rdc">Copy the reading</button></div>
+  <div id="rdt">${fold(page(c))}</div><div class="wb nc"><button id="rdc">Copy the reading</button></div>${More.put('reading',{weave})}
   <details class="nc"><summary>How this is put together</summary><p>It follows the order used by traditional readers: rising sign, day or night, the ruler of the rising sign, Sun and Moon, helper and teacher, then close angles and patterns.</p><p>Signs ruled, exaltations, and day and night planets follow Ptolemy, second century. The birth Moon phase follows Dane Rudhyar, twentieth century. The two sides of each pair draw on planet themes from the Archai school around Richard Tarnas. The wording is this app's own, and so is the weighing of which planets carry most.</p></details>
   <p class="note">Offered for reflection. Controlled tests have not shown that charts reveal character or predict events. A line that fits may fit many people. ${TX('b:6','More on that')}</p>`};
 const brief=c=>{const L=useLife?LIFE.filter(e=>e.kind==='chapter'&&!Hd.quiet(e)).map(e=>`${e.start}${e.end?' to '+e.end:''}: ${e.title}`).join('\n'):'';return`You are writing a birth chart reading for one adult, in plain warm British English, second person.

@@ -1,6 +1,7 @@
 // One loop at every size of time: plant, tend, share, gather, and plant again with what was learned.
 // Plan ahead (pn), one seed (am), lessons from chapters and relationships (ls), and the long threads of a life (th).
 // Everything is a document in the practice store, so it saves as you write and only the owner can read it.
+import * as More from './more.js';
 import * as Sm from './symbols.js';
 import * as K from './sky.js';
 import {under,hit} from './wheel.js';
@@ -116,7 +117,7 @@ function learn(id){const L=Pr.ctx().LIFE.filter(e=>!e.planned&&e.ta<=Date.now())
 function one(e){if(!e)return'<h2>Not found</h2>';const id='learn-'+e.id,rel=isRel(e),same=lessons().filter(l=>l.id!==id&&l.area.some(a=>(e.areas||[]).includes(a))).slice(0,4);
   return`<h2>${esc(e.title)}</h2><p class="ld">${e.about?'About ':''}${Rd.said(e.start)}${e.kind==='chapter'?' to '+(e.end?Rd.said(e.end):'now'):''}</p><p class="note">${rel?'Write only your own side. Leave anything blank, or stop whenever you like.':'Leave anything blank. One line is plenty.'}</p>
   <form class="pf">${F(id,'gave',rel?'What did this relationship give you?':'What did this time give you?','',3)}${F(id,'asked',rel?'Who were you in it?':'What did it ask of you?','',3)}${F(id,'again','What have you met before, or since, that feels the same?','',3)}${F(id,'learnt','What did you learn?','The one line you want to keep.',2)}${F(id,'carry','What do you carry on from it, and what can you put down?','',3)}</form>${Pr.status()}
-  <div class="wnav"><button class="big" data-pl="from|${esc(e.id)}">Plant a seed from this</button></div>${same.length?`<h3>Other lessons near this one</h3>${same.map(lesson).join('')}`:''}<div class="wnav"><button data-k="ls">All lessons</button><button data-k="le:${esc(e.id)}">The entry</button></div>`}
+  <div class="wnav">${More.put('event',e)}<button class="big" data-pl="from|${esc(e.id)}">Plant a seed from this</button></div>${same.length?`<h3>Other lessons near this one</h3>${same.map(lesson).join('')}`:''}<div class="wnav"><button data-k="ls">All lessons</button><button data-k="le:${esc(e.id)}">The entry</button></div>`}
 
 /* ---------- threads: the few things that keep coming back ---------- */
 const things=()=>[...Pr.ctx().LIFE.map(e=>({id:e.id,n:e.title,s:String(e.start),k:'le:'+e.id,about:e.about,pl:e.planned,fold:Hd.folded(e)})),...C.inner().filter(n=>!Hd.under(n)).map(n=>({id:n.id,n:n.text,s:String(n.start||''),k:'in:'+n.id,about:n.about,inner:1}))].sort((a,b)=>a.s<b.s?-1:1);

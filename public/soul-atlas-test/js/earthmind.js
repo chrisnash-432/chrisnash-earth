@@ -1,6 +1,6 @@
-// The doorway to Earthmind, the sister app, at the foot of Learn's first page. Earthmind has no public address yet.
-// When it has one, write it here, in this one place. Until then the doorway says "Coming soon" and goes nowhere. Never put a private link here.
-const ADDRESS='';
+// The doorway to Earthmind, the sister app, at the foot of Learn's first page. Its public address is written here, in this one place.
+// Without an address the doorway says "Coming soon" and goes nowhere. Never put a private link here.
+const ADDRESS='https://earthmind.chrisnash.earth/';
 const at=/^https:\/\//.test(ADDRESS)?ADDRESS:'';
 // One picture for each part of Earthmind: file, what it shows, name, what you can do there. Only parts and peoples that will be open to everyone.
 const PICS=[['earth','The whole Earth in space, turned to Africa','The Earth map','Turn the whole Earth in your hands, and go to any place or time.'],

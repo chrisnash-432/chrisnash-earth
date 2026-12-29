@@ -1,5 +1,6 @@
 // The life under the sky: every year, what was lived beside what the slow planets were doing to the birth chart.
 // Things marked as a hard time stay folded until asked for. The sky is never given as a reason for them, or for an ending. What is hard is decided in hard.js.
+import * as More from './more.js';
 import * as Rd from './readings.js';
 import * as Pr from './practice.js';
 import * as Mp from './map.js';
@@ -57,8 +58,8 @@ export function view(){if(!C.ctx().own)return'<h2>My story, with the sky</h2><p>
 /* ---------- adding to one thing: a few open questions under it. Kept in the practice store as 'refl-<id>', saved as you write ---------- */
 const opened=new Set,rid=e=>'refl-'+e.id,asks=e=>e.planned?[['more','What do you picture?'],['felt','How does it feel to look towards it?'],['now','What would help it along?']]:Hd.isHard(e)?[['more','What do you want to set down about it?','Only as much as feels right.'],['felt','Who or what helped?'],['now','How do you hold it now?']]:e.kind==='chapter'?[['more','What filled this time?','Places, people, ordinary days.'],['felt','What was it like to be you then?'],['now','What do you see in it now?']]:[['more','What else do you remember?','Who was there, what was said, small details.'],['felt','What was it like to be you then?'],['now','What do you see in it now?']];
 export const written=e=>asks(e).map(([k,q])=>[q,String(Pr.val(rid(e),k)).trim()]).filter(q=>q[1]);
-const write=(e,inList)=>`<form class="pf rfl">${asks(e).map(q=>Pr.field(rid(e),q,3)).join('')}<p class="note prs" role="status">${esc(Pr.note())}</p>${inList?`<div class="acts"><button type="button" data-rfx="${esc(e.id)}">Done</button></div>`:''}</form>`;
-const inner1=e=>opened.has(e.id)?write(e,1):written(e).map(([q,v])=>`<p><small>${q}</small>${esc(v)}</p>`).join(''),under=e=>`<div class="rfw" data-rf="${esc(e.id)}">${inner1(e)}</div>`,find=id=>Rd.get().LIFE.find(e=>e.id===id);
+const write=(e,inList)=>`<form class="pf rfl">${asks(e).map(q=>Pr.field(rid(e),q,3)).join('')}<p class="note prs" role="status">${esc(Pr.note())}</p>${inList?`<div class="acts"><button type="button" data-rfx="${esc(e.id)}">Done</button>${More.put('entry-write',e)}</div>`:''}</form>`;
+const inner1=e=>opened.has(e.id)?More.put('entry-note',e)+write(e,1):written(e).map(([q,v])=>`<p><small>${q}</small>${esc(v)}</p>`).join(''),under=e=>`<div class="rfw" data-rf="${esc(e.id)}">${inner1(e)}</div>`,find=id=>Rd.get().LIFE.find(e=>e.id===id);
 function toggle(id){const e=find(id),li=document.querySelector(`.tl li[data-i="${CSS.escape(id)}"]`);if(!e||!li)return;const on=!opened.has(id);on?opened.add(id):opened.delete(id);if(!on)Pr.flush();li.querySelector('.rfw').innerHTML=inner1(e);const b=li.querySelector('[data-l]');b.setAttribute('aria-expanded',on);if(!on)b.focus({preventScroll:true})}
 // words that arrive from the store fill in, and never write over the box being typed in
 export function refresh(){document.querySelectorAll('#ltext .rfl textarea').forEach(t=>{if(t!==document.activeElement){const [i,f]=t.dataset.pf.split('|');t.value=Pr.val(i,f)}});document.querySelectorAll('.tl .rfw').forEach(d=>{const e=!opened.has(d.dataset.rf)&&find(d.dataset.rf);if(e)d.innerHTML=inner1(e)})}
