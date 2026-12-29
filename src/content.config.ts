@@ -20,14 +20,4 @@ const letters = defineCollection({
   })
 });
 
-const now = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/now' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    place: z.string().optional(),
-    coords: z.string().optional()
-  })
-});
-
-export const collections = { letters, now };
+export const collections = { letters };
