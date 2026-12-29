@@ -57,6 +57,8 @@ export const trips: Record<string, Trip> = {
     ]
   },
   nairobi: { caption: 'One method, two countries', view: [6, 8, 54, -38], marks: [{ lon: 36.75, lat: -1.2, label: 'Nairobi', side: 'r' }, { lon: 18.95, lat: -33.88, label: 'Cape Winelands', side: 'r' }] },
+  // Town level only: the mark is Plettenberg Bay, not the farm.
+  'plett-farm': { caption: 'One farm', view: [17.5, -30, 28.5, -36.4], marks: [{ lon: 23.37, lat: -34.05, label: 'Plettenberg Bay', side: 'r' }] },
   // Country level only: the mark is the middle of Sierra Leone, not the project site.
   matamp: { caption: 'One city, marked by country', view: [-19, 18, 5, 0], marks: [{ lon: -11.8, lat: 8.5, label: 'Sierra Leone', side: 'r' }] }
 };

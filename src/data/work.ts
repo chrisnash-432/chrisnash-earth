@@ -19,6 +19,9 @@ import facilitating from '../assets/photos/saca-facilitating.jpg';
 import flipchart from '../assets/photos/saca-flipchart.jpg';
 import farmWalk from '../assets/photos/saca-farm-walk.jpg';
 import room from '../assets/photos/saca-room.jpg';
+import farmCoast from '../assets/reels/plett-coast.jpg';
+import farmGrass from '../assets/reels/plett-grass.jpg';
+import farmModel from '../assets/figures/farm-water.jpg';
 import settlement from '../assets/photos/kraaibosch-settlement.jpg';
 
 export interface Picture { img: ImageMetadata; alt: string; focus?: string; credit?: string; painted?: boolean; }
@@ -80,7 +83,7 @@ export const threads: Thread[] = [
       { title: 'Design for the caretaker', text: 'Every living system needs a steward. The design should name who that is, and what supports them.' }
     ],
     open: 'How do we design places that still thrive when the designer has gone home?',
-    projects: ['lithos', 'kraaibosch']
+    projects: ['lithos', 'kraaibosch', 'farm-near-plettenberg-bay']
   },
   {
     slug: 'ecovillage-design', icon: 'house', title: 'Ecovillage Design',
@@ -320,6 +323,36 @@ export const projects: Project[] = [
       { title: 'Pruning is the work', text: 'These systems run on skilled hands. Plan for the labour as carefully as the species list.' }
     ],
     threads: ['syntropic-agroforestry', 'ecological-design'], links: [['My post after the workshop', 'https://www.linkedin.com/feed/update/urn:li:activity:7492189026230272000']]
+  },
+  {
+    slug: 'farm-near-plettenberg-bay', trip: 'plett-farm', title: 'A farm near Plettenberg Bay', card: 'Designing with a working farm by the sea', tags: ['Plettenberg Bay', 'Ecological design'],
+    photo: { img: farmCoast, alt: 'White surf running into a rocky bay below orange cliffs, with low green fynbos in front', focus: '55% 50%', credit: 'The coast near Plettenberg Bay, November 2026. Chris Nash' },
+    lead: 'A landscape design for a working farm on the coast, made with the people who farm it.',
+    facts: [['Where', 'Near Plettenberg Bay, Garden Route, South Africa'], ['When', '2026, under way'], ['My role', 'Project lead, for Greenpop'], ['With', 'The farm’s owners and team, and Greenpop’s landscape architect']],
+    body: [
+      'This is a working farm on the coast near Plettenberg Bay, with pasture, and fynbos along the sea. Its owners want to farm in a way that leaves the land healthier than they found it.',
+      'We began with a baseline: soil, water, plants and the shape of the land, gathered into maps the farm can use. The design is next, and it starts with water.',
+      'It is early days. I will share more here as the work grows, together with the farm.'
+    ],
+    moment: {
+      tag: 'Two days on the farm', title: 'We brought questions. They had better ones.',
+      body: [
+        'In November 2026 we took the first baseline back to the farm. I came with a list of questions. The team had their own agenda, and it turned out to be the better one.',
+        'We spent the first afternoon out on the land together. The next morning we stood around the maps and worked through them in order: water, then roads and paths, then soil and grazing.'
+      ],
+      photos: [
+        { img: farmGrass, alt: 'Long green grass behind a thin wire fence, running to a low rise with the sea beyond', caption: 'Grass all the way to the sea.' },
+        { img: farmModel, alt: 'A three-dimensional model of the farm on screen, with wet ground and streams in blue', caption: 'The farm on screen, with its water drawn in.' }
+      ],
+      credit: 'Photo: Chris Nash, 2026. Screen: Greenpop'
+    },
+    learned: [
+      { title: 'Let the farm set the agenda', text: 'The people who work the land every day know which question comes first.' },
+      { title: 'Start with water', text: 'Decide where water should go, and the roads, trees and fences have something to follow.' },
+      { title: 'Try it small, beside a control', text: 'Change one block and leave the one next to it as it was. Then give it two years before deciding.' },
+      { title: 'Talk to the neighbours', text: 'Water and seed cross the fence, so the design has to look over it too.' }
+    ],
+    threads: ['ecological-design', 'nature-tech', 'landscape-restoration'], links: [['Try an idea on the farm simulator', '/threads/nature-tech/#simulator']]
   },
   {
     slug: 'matamp', trip: 'matamp', title: 'Matamp City', card: 'Matamp City: reading a whole place before building in it', tags: ['Sierra Leone', 'Baseline'],
