@@ -27,12 +27,13 @@ import settlement from '../assets/photos/kraaibosch-settlement.jpg';
 
 export interface Picture { img: ImageMetadata; alt: string; focus?: string; credit?: string; painted?: boolean; }
 export interface Thread { slug: string; icon: string; title: string; text: string; photo: Picture; lead: string; body: string[]; how: { title: string; text: string }[]; open: string; projects: string[]; }
+export interface Numbers { title: string; list: [string, string, string][]; source: string; }
 export interface Project {
   slug: string; trip?: string; title: string; card: string; tags: string[]; photo: Picture; lead: string;
   facts: [string, string][]; body: string[]; learned: { title: string; text: string }[]; threads: string[]; links?: [string, string][];
   moment?: { tag: string; title: string; body: string[]; photos: Shot[]; credit: string };
   /** The headline figures: [figure, what it counts, a line about it] */
-  numbers?: { title: string; list: [string, string, string][]; source: string };
+  numbers?: Numbers;
 }
 export interface Shot { img: ImageMetadata; alt: string; caption: string }
 

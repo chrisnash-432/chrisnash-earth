@@ -9,6 +9,7 @@ import { greenPairs } from '../../data/pairs';
 import Reel from '../../components/Reel.astro';
 import { reels } from '../../data/reels';
 import Chapter from '../../components/Chapter.astro';
+import Numbers from '../../components/Numbers.astro';
 import Film from '../../components/Film.astro';
 import { films } from '../../data/films';
 import { sections } from '../../data/thread-sections';
@@ -47,13 +48,7 @@ const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1]
     </div>
   </section>
 
-  {p.numbers && (
-    <section class="numbers">
-      <h2 class="h3">{p.numbers.title}</h2>
-      <dl>{p.numbers.list.map(([n, what, note]) => <div><dt>{what}</dt><dd><strong>{n}</strong><span>{note}</span></dd></div>)}</dl>
-      <p class="credit">{p.numbers.source}</p>
-    </section>
-  )}
+  {p.numbers && <Numbers n={p.numbers} />}
 
   {(sections[p.slug] ?? []).map((s) => <Chapter s={s} link={link} />)}
 

@@ -27,7 +27,7 @@ import forestGarden from '../assets/reels/kra-forest-garden.jpg';
 import plantingDay from '../assets/reels/kra-planting-day.jpg';
 
 export interface Figure { img: ImageMetadata; alt: string; caption: string; credit?: string; zoom?: boolean; }
-export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter')[]; film?: Film; land?: boolean; even?: boolean; }
+export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter' | 'chain' | 'trend')[]; film?: Film; land?: boolean; even?: boolean; }
 
 export const sections: Record<string, Section[]> = {
   // A project page. The facts come from the February 2019 strategy, the project's reports and the review of the organic matter model.
@@ -57,7 +57,7 @@ export const sections: Record<string, Section[]> = {
         'The best trunks were milled into timber. The rest was chipped, chopped for firewood or charred. Chips and charcoal went into compost and mulch, and the compost fed the nursery, the food garden and the next planting. In 2021 we made about 15 cubic metres of it.',
         'What came from the wood helped, though it never paid for the restoration by itself. It is slower than a fire, and it needs machines, hands and somebody to look after the whole circle.'
       ],
-      diagrams: ['matter'], even: true,
+      diagrams: ['matter'], even: true, link: ['The Holistic Organic Matter Management Model, stage by stage', '/topics/organic-matter/'],
       figures: [
         { img: logs, alt: 'A stack of cut pine logs in front of an open sawmill shed', caption: 'Pine logs at the sawmill.' },
         { img: planks, alt: 'Three stacks of planks drying outdoors with thin sticks between the layers', caption: 'Planks stacked to dry.' },

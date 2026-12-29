@@ -20,6 +20,7 @@ const words: [RegExp, string][] = [
   [/\b(?:bioregional )?financing facilit(?:y|ies)\b/i, '/topics/bioregional-financing/'],
   [/\bBioHubs?\b|\b(?:living |bioregional )?learning centres?\b/i, '/topics/learning-centres/'],
   [/\b(?:burnt|burned) forest\b|\bforest after fire\b/i, '/topics/forest-after-fire/'],
+  [/\b(?:Holistic )?[Oo]rganic [Mm]atter (?:[Mm]anagement )?[Mm]odel\b/, '/topics/organic-matter/'],
   [/\bcompost(?: heaps?|ing)?\b|\b(?:living|healthy) soil\b/i, '/topics/soil-and-compost/'],
   [/\bbioregional (?:strategy|baselines?|assessments?)\b|\bbioregioning\b|\bbioregion\b/i, '/threads/bioregional-strategy/'],
   [/\becovillage(?: design)?\b/i, '/threads/ecovillage-design/'],

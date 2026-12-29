@@ -9,6 +9,7 @@ export const seo: Record<string, { title: string; description: string }> = {
   '/check-your-email/': { title: 'Check your email · Chris Nash', description: 'One more click and you’re on the list for Inner & Outer Landscapes.' },
 
   '/topics/soil-and-compost/': { title: 'Soil and compost: how living soil is made · Chris Nash', description: 'How to make a compost heap, start a no-dig bed and feed tired ground, with lessons from two pieces of land in the Western Cape, including what did not work.' },
+  '/topics/organic-matter/': { title: 'Holistic Organic Matter Management Model · Chris Nash', description: 'Primary, secondary and tertiary: a circular value chain that turns cleared invasive trees into timber, biochar, compost and new forest, and what four years at Pachamama showed.' },
   '/topics/forest-after-fire/': { title: 'Forest after fire: restoring burnt land · Chris Nash', description: 'Does a forest come back after fire? What returns by itself, when to plant, and what Kraaibosch and Uilenkraal in the Western Cape have taught me.' },
   '/topics/food-forests/': { title: 'Food forests: how to begin one in Africa · Chris Nash', description: 'What a food forest is, how to begin one in a dry Cape summer, what the evidence says, and what two plantings in the Western Cape have taught me.' },
   '/topics/tree-nurseries-and-seed/': { title: 'Tree nurseries and seed saving · Chris Nash', description: 'How to run a small tree nursery, choose between seed and cuttings, and start saving seed. Lessons from Lithos, Platbos and the growers around Hogsback.' },

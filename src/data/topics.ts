@@ -1,7 +1,11 @@
 // Topic pages: one subject each, drawn from Chris's own field notes and records, with outside sources named.
 // To add one: an entry here, a line in seo.ts and links.ts, and a line in public/llms.txt.
-import type { Picture } from './work';
+import type { Numbers, Picture } from './work';
 import type { Section } from './thread-sections';
+import { films } from './films';
+import logs from '../assets/reels/kra-logs.jpg';
+import planks from '../assets/reels/kra-planks.jpg';
+import setOut from '../assets/reels/kra-set-out.jpg';
 import bedsReady from '../assets/reels/kra-beds-ready.jpg';
 import bedsMarked from '../assets/reels/kra-beds-marked.jpg';
 import sunflower from '../assets/reels/lit-sunflower.jpg';
@@ -28,6 +32,7 @@ import facilitating from '../assets/photos/saca-facilitating.jpg';
 export interface Topic {
   slug: string; title: string; photo: Picture; lead: string;
   opening: { title: string; body: string[] };
+  numbers?: Numbers;
   sections: Section[];
   learned: { title: string; items: { title: string; text: string }[] };
   open: string;
@@ -82,6 +87,7 @@ export const topics: Topic[] = [
           'At Lithos, in Sir Lowry’s Pass, we began on bare, stony ground. Sunflowers went in first, to cover it, and we buried whole logs in the trenches we dug to hold water. That winter we sowed a cover crop. On 25 August 2015 we planted the kitchen garden, and in under four weeks it was full. Our young family ate from it.',
           'The trees taught me something harder. On one terrace the planting was weak, and when I looked at why, I wrote that the soil had needed far more compost, woodchip and ground cover before any tree went in.',
           'At Kraaibosch the topsoil is thin, over heavy clay. There we tried to waste nothing that was cleared. Invasive trees became planks, poles and firewood, and what was left became woodchip, charcoal and compost. In 2021 we made about fifteen cubic metres of compost, most of it with the help of chickens scratching through woodchip.',
+          'I had a name for that way of working, the Holistic Organic Matter Management Model, and it has a page of its own.',
           'Did it heal the soil? I would love to say so. We timed how fast water sank in at eighteen points in 2021, and went back in early 2023. Eight were faster, six were slower, and the rest were the same or could not be compared. So I can tell you what we did, and I am still learning what it did.'
         ],
         figures: [
@@ -115,6 +121,126 @@ export const topics: Topic[] = [
       ['Compost tea and harvests: Curadelli and others, 2023, Sustainability', 'https://mdpi.com/2071-1050/15/2/1357']
     ],
     projects: ['lithos', 'kraaibosch'], threads: ['ecological-design', 'syntropic-agroforestry']
+  },
+  {
+    slug: 'organic-matter', title: 'Holistic Organic Matter Management Model',
+    photo: { img: logs, alt: 'A stack of cut pine logs in front of an open sawmill shed at Kraaibosch', focus: '50% 70%', credit: 'The Pachamama Project' },
+    lead: 'A cleared tree is stored sunlight. This is a model for keeping that energy in the landscape, adding value to it at each stage, and putting the value back into restoration.',
+    opening: {
+      title: 'Energy is never lost, only transformed',
+      body: [
+        'Energy cannot be created or destroyed. It can only change form. Nature catches it, stores it in leaves, wood and soil, and passes it on from one life to the next. That is where my paper on this model begins, and everything else in it follows from there.',
+        'Now picture a piece of land being cleared of pine, eucalyptus and wattle. The usual choice is to burn the piles where they lie, or to pay someone to cart them away. Either way the land loses the energy it spent years gathering, and the landowner is left with a bill.',
+        'I first wrote an answer down in June 2017, for Sir Lowry’s Pass, and called it waste management. By the second version, in March 2019, the word waste had become matter. That same month I moved to Pachamama, on the Garden Route, and we spent the next four years trying it on real land.'
+      ]
+    },
+    numbers: {
+      title: 'What came off the land, and what went back',
+      list: [
+        ['20 m³', 'Timber milled', 'In 2021 and 2022, from cleared trees.'],
+        ['15 m³', 'Compost made', 'In 2021, the one year with a figure.'],
+        ['4,500', 'Trees planted', 'On three sites with Greenpop, from 2020 to 2022.']
+      ],
+      source: 'Rounded, from the project’s own reports and Greenpop’s records. Much else was never weighed.'
+    },
+    sections: [
+      {
+        id: 'the-idea', title: 'What is the model?',
+        body: [
+          'It is a value chain that bends round into a circle. Organic matter comes in at one end as a problem, and moves through primary, secondary and tertiary processes. At every step something is made that can be used on the land or sold, and what it earns goes back into the clearing and planting where it all began.',
+          'The vision, as I wrote it in 2019, was “a holistic and circular system in which the full potential of the energy stored in organic matter is realised”. I hoped it would create economic value, build a healthy and balanced soil ecology, strengthen food security, store carbon, and bring indigenous landscapes back.',
+          'Raw woodchip is worth very little. Compost made from that woodchip is worth more, and a tree raised in that compost is worth more again. The further along the chain the matter travels, the more value and energy it holds.'
+        ],
+        diagrams: ['chain']
+      },
+      {
+        id: 'the-stages', title: 'What happens at each stage?',
+        body: ['Each stage feeds the next. A project can stop at any of them, and still be better off than with a bonfire. Working across all of them is what gives it flexibility: when one product sells slowly, the same wood can take another path.'],
+        steps: [
+          ['Primary: clearing and sorting', 'Invasive trees are felled and sorted by what they are good for. Straight trunks are kept as logs. Thinner wood is chopped for firewood. Branches go through the chipper, and what cannot be chipped, such as half-burnt wood after a fire, is charred with very little oxygen. Logs, firewood, woodchip and raw char carry the least value in the chain, but they can be sold quickly, and everything later depends on them.'],
+          ['Secondary: transforming', 'The logs are milled into beams and planks, and stacked to dry. Woodchip is composted, together with manure, kitchen scraps and char. Char is mostly empty pores, and in the compost those pores fill with nutrients and microbes. That is when it becomes biochar. Worms make castings, and coarse chip becomes mulch. Woodchip can also grow mushrooms, which on paper was the most valuable step of all.'],
+          ['Tertiary: growing and making', 'The compost feeds a nursery, which raises trees, herbs and food plants. It feeds gardens and agroforestry, which feed people. The planks go to the carpentry workshop, and become buildings and furniture. The paper also had room for teas, tinctures and soaps from the herb garden. These are the most valuable things in the chain, and they need the most skill and care.'],
+          ['Reinvestment: back to the land', 'Young trees go into the ground where the invasive ones stood, with mulch and compost around them. Income from the other stages helps to pay for the next piece of clearing.'],
+          ['Alongside: services', 'Clearing, chipping, firebreaks and landscaping can be offered to neighbours. Courses, volunteers and visitors bring in people who learn by doing the work, and they bring income too.']
+        ]
+      },
+      {
+        id: 'fireside', title: 'The longer version, by the fire',
+        body: ['In February 2023 I walked through the whole value chain with John D. Liu and the Ecosystem Restoration Communities, on one of their monthly fireside chats. The trial was in its fourth year. The findings on this page come from going back through the records since.'],
+        film: films.fireside
+      },
+      {
+        id: 'the-trial', title: 'What did we try at Pachamama?',
+        body: [
+          'Most of the chain. The primary stage ran every year. In the secondary stage we milled timber and made compost, biochar and worm castings. In the tertiary stage the nursery, the food gardens and the agroforestry all took root, and some of our own planks went into the kitchen, as cladding, cupboards and shelves. Mushrooms never got as far as a sale.',
+          'The loop closed. Cleared trees became mulch and compost, the compost fed the nursery, and young trees went back into the ground they had come from.'
+        ],
+        even: true,
+        figures: [
+          { img: planks, alt: 'Three stacks of planks drying outdoors with thin sticks between the layers', caption: 'Planks from cleared trees, stacked to dry.' },
+          { img: bedsReady, alt: 'Long beds topped with dark compost, running toward the trees', caption: 'Compost on the new beds.' },
+          { img: setOut, alt: 'Young trees in black bags set out beside freshly dug holes', caption: 'Young trees, set out for planting.', credit: 'Photos: the Pachamama Project' }
+        ]
+      },
+      {
+        id: 'what-grew', title: 'What grew?',
+        body: [
+          'The project’s income did. In 2021 it was well over twice what it had been in 2019. That is everything the place brought in: visitors, courses, grants, members’ contributions and wood. In 2022 it dipped, mostly because there was no permaculture course that year, and it still came to double the first year.',
+          'The part that came from the wood grew fastest. We milled about 70 percent more timber in 2022 than in 2021, and timber sales went up four times. What we sold covered 3 percent of the cash cost of the work in 2020, then 30 percent, then 40.',
+          'The land filled in as well. On the first site, open ground went from 68 percent in July 2020 to about 12 percent two years later. In 2021 the space for growing food became four times larger, and early in 2022 the nursery raised its biggest batch of seedlings so far. By then 31 people had finished a permaculture design course there.'
+        ],
+        diagrams: ['trend']
+      },
+      {
+        id: 'did-it-pay', title: 'Did it pay for the restoration?',
+        body: [
+          'Part of it, and a larger part each year. At that size it did not pay for all of it. Timber sold best, and it was also costly to make. Firewood barely covered the work of cutting it. Grants, volunteers and a partner’s machines carried the rest.',
+          'Some parts earned money, and others did a job that the whole place needed. The nursery, the soils and the garden, taken together, ended four years with a small surplus. The land needs clearing either way, and the wood can help to pay for that. I would not plan on it paying for the whole forest.'
+        ]
+      },
+      {
+        id: 'the-soil', title: 'Did it heal the soil?',
+        body: ['I cannot tell you that it did. We timed water soaking into the ground at eighteen points in 2021 and went back in early 2023, and there was no clear change. We also left no piece of land untouched to compare with, so I do not know how much would have grown back without us.']
+      },
+      {
+        id: 'the-books', title: 'How did we keep track?',
+        body: ['I had started a set of books at the wine farm. At Pachamama two volunteers who understood money helped me rebuild them, so that they showed how each part of the place supported the others. It was one of the most useful things we made.'],
+        steps: [
+          ['Give each part its own page', 'Sawmill, soils, nursery, garden, kitchen and forest.'],
+          ['Write every gift down twice', 'When compost goes to the nursery, the soils page gains and the nursery page pays, even though no money moves.'],
+          ['Look at both totals', 'One with money only, and one with everything the parts gave each other. The difference shows who is quietly carrying whom.']
+        ]
+      },
+      {
+        id: 'the-people', title: 'What held it back?',
+        body: [
+          'People, more than wood. Somebody has to run the mill, turn the heap, water the nursery and write it all down. Those roles kept changing hands, and we had little money to pay for them.',
+          'I said so that evening by the fire: a place like this needs to be able to carry on without one or two key people. We were still trying to solve it.'
+        ]
+      },
+      {
+        id: 'a-whole-landscape', title: 'Could it work across a whole landscape?',
+        body: ['That was where my talk ended up. One property struggles to keep a sawmill and a chipper busy, and a valley might not. Neighbours could share the machines, the compost yard and the buyers, perhaps through a cooperative that belongs to them. Our trial never got to test this, so for now it is only an idea.']
+      }
+    ],
+    learned: {
+      title: 'If you want to try it',
+      items: [
+        { title: 'Walk it before you quote', text: 'How thick the trees stand decides the time, the cost and what you can make from them.' },
+        { title: 'Know what a plank costs you', text: 'Work out each batch before you mill it. Treat firewood as a way to clear the site.' },
+        { title: 'Pay the people who hold it', text: 'One to manage and one to run the machines, before anything else is bought.' },
+        { title: 'Weigh things from day one', text: 'We wrote down less as we got busier, and those numbers cannot be got back.' },
+        { title: 'Leave one piece alone', text: 'It is the only way to know what your compost and mulch really did.' }
+      ]
+    },
+    open: 'What would change in your valley if nothing that was cleared had to be burnt?',
+    sources: [
+      ['My own papers on the model, June 2017 and March 2019, and the Pachamama Project’s records, 2019 to 2023.'],
+      ['Income: the project’s own yearly books and annual reports, 2019 to 2022. They were working books, and were not audited. Borrowed money is left out.'],
+      ['Ground cover, planting and the water test: monitoring by Greenpop and the Pachamama Project, 2020 to 2023.'],
+      ['Fireside Chat with John D. Liu and Pachamama, Ecosystem Restoration Communities, 15 February 2023', 'https://www.youtube.com/watch?v=Uqp52T4AUvs']
+    ],
+    projects: ['kraaibosch', 'lithos'], threads: ['landscape-restoration', 'ecological-design']
   },
   {
     slug: 'forest-after-fire', title: 'Forest after fire',

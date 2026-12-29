@@ -1,8 +1,21 @@
 ---
 import { journey } from '../data/journey';
 // The drawings on the thread pages. Real text throughout, so they read aloud and resize.
-interface Props { kind: 'loop' | 'growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter'; }
+interface Props { kind: 'loop' | 'growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter' | 'chain' | 'trend'; }
 const { kind } = Astro.props;
+// After "Holistic Organic Matter Management Model", March 2019: [stage, in a word, processes, products]
+const chain: [string, string, string[], string[]][] = [
+  ['Raw material', 'What arrives as a problem', ['Alien clearing', 'Tree felling and pruning', 'Clean-up after fire', 'Food and farm waste'], ['Whole trees and branches', 'Partly burnt wood', 'Scraps and manure']],
+  ['Primary', 'Clear and sort', ['Felling', 'Chopping', 'Chipping', 'Charring'], ['Logs', 'Firewood', 'Woodchip', 'Raw char']],
+  ['Secondary', 'Transform', ['Milling', 'Composting', 'Charging the biochar', 'Growing mushrooms'], ['Beams and planks', 'Compost and mulch', 'Biochar and worm castings', 'Mushrooms and spawn']],
+  ['Tertiary', 'Grow and make', ['Tree nursery', 'Gardens and agroforestry', 'Carpentry', 'Herbal products'], ['Trees and seedlings', 'Food and medicine', 'Buildings and furniture', 'Teas, tinctures and soaps']]
+];
+// From the project's yearly books. Income is set against 2019 and leaves out borrowed money.
+const trend: [string, string, number, [string, number, string][]][] = [
+  ['Income of the whole project', 'For every R100 in 2019', 236, [['2019', 100, 'R100'], ['2020', 161, 'R161'], ['2021', 236, 'R236'], ['2022', 202, 'R202']]],
+  ['Timber milled', 'Cubic metres', 12.8, [['2021', 7.45, '7.5'], ['2022', 12.8, '12.8']]],
+  ['Cost covered by sales', 'Share of the cash cost of the work', 100, [['2020', 3, '3%'], ['2021', 30, '30%'], ['2022', 40, '40%']]]
+];
 const matter = [
   ['Clear', 'Invasive trees come down.'], ['Sort', 'Timber, firewood, chips and charcoal.'],
   ['Compost', 'Chips and charcoal go into compost and mulch.'], ['Raise', 'Compost feeds the nursery and the food garden.'],
@@ -189,5 +202,37 @@ const sides: [string, string, string[]][] = [
     <h3>One tree, all the way round</h3>
     <ol>{matter.map(([name, text]) => <li><h4>{name}</h4><p>{text}</p></li>)}</ol>
     <p class="d-back">Then the circle begins again on the next piece of ground</p>
+  </figure>
+)}
+
+{kind === 'chain' && (
+  <figure class="d-card d-chain">
+    <h3>The value chain</h3>
+    <ol>
+      {chain.map(([name, word, processes, products], i) => (
+        <li style={`--step:${i}`}>
+          <div><h4>{name}</h4><p>{word}</p></div>
+          <div><h5>{i ? 'What happens' : 'Where it comes from'}</h5><ul>{processes.map((t) => <li>{t}</li>)}</ul></div>
+          <div><h5>{i ? 'What it makes' : 'What it is'}</h5><ul>{products.map((t) => <li>{t}</li>)}</ul></div>
+        </li>
+      ))}
+    </ol>
+    <p class="d-back">The value goes back into the land: more clearing, more planting, and the circle begins again</p>
+    <figcaption>Redrawn from my 2019 paper. Value and energy build up with each stage. Not everything here was tried at Pachamama.</figcaption>
+  </figure>
+)}
+
+{kind === 'trend' && (
+  <figure class="d-card d-trend">
+    <h3>Four years, year by year</h3>
+    <div>
+      {trend.map(([name, unit, top, years]) => (
+        <section>
+          <h4>{name}</h4><p>{unit}</p>
+          <ul>{years.map(([year, value, label]) => <li><span>{year}</span><i aria-hidden="true" style={`--w:${(value / top * 100).toFixed(1)}%`}></i><strong>{label}</strong></li>)}</ul>
+        </section>
+      ))}
+    </div>
+    <figcaption>From the project’s own books, which were not audited. Income is everything the place brought in, apart from borrowed money. Each of the project’s years ran from March to February.</figcaption>
   </figure>
 )}

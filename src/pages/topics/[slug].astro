@@ -8,6 +8,8 @@ import PhotoCard from '../../components/PhotoCard.astro';
 import { topics, type Topic } from '../../data/topics';
 import { project, thread } from '../../data/work';
 import Diagram from '../../components/Diagram.astro';
+import Film from '../../components/Film.astro';
+import Numbers from '../../components/Numbers.astro';
 import { linker } from '../../data/links';
 
 export function getStaticPaths() {
@@ -37,6 +39,8 @@ const link = linker(path);
     <div class="prose">{t.opening.body.map((p) => <p set:html={link(p)} />)}</div>
   </section>
 
+  {t.numbers && <Numbers n={t.numbers} />}
+
   {t.sections.map((s) => (
     <section class="chapter" id={s.id}>
       <div><h2 class="h4">{s.title}</h2></div>
@@ -45,9 +49,10 @@ const link = linker(path);
         {s.steps && <ol class="steps">{s.steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>}
         {s.link && <p class="chapter-link"><a class="btn dark" href={s.link[1]}>{s.link[0]} →</a></p>}
       </div>
+      {s.film && <Film film={s.film} />}
       {s.diagrams && <div class="d-set">{s.diagrams.map((d) => <Diagram kind={d} />)}</div>}
       {s.figures && (
-        <div class="figures">
+        <div class:list={['figures', s.even && 'even']}>
           {s.figures.map((f) => (
             <figure>
               <Image src={f.img} alt={f.alt} widths={[700, 1300, 2000]} sizes="(max-width: 900px) 92vw, 1392px" />

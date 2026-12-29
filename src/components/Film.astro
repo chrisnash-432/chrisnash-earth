@@ -4,11 +4,11 @@ import { Image } from 'astro:assets';
 import type { Film } from '../data/films';
 interface Props { film: Film; }
 const { film: f } = Astro.props;
-const href = `https://www.youtube.com/watch?v=${f.id}`;
+const href = `https://www.youtube.com/watch?v=${f.id}${f.start ? `&t=${f.start}s` : ''}`;
 ---
 <figure class="film">
   <div class="film-box">
-    <a href={href} data-film={f.id} data-title={f.title}>
+    <a href={href} data-film={f.id} data-start={f.start} data-title={f.title}>
       <Image src={f.still} alt="" widths={[700, 1300, 2000]} sizes="(max-width: 900px) 92vw, 1392px" />
       <span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg><span>Play the film<span class="vh">: {f.title}</span></span><span class="film-time">{f.length}</span></span>
     </a>
@@ -20,7 +20,7 @@ const href = `https://www.youtube.com/watch?v=${f.id}`;
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     const frame = document.createElement('iframe');
-    frame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.film}?autoplay=1&rel=0`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.film}?autoplay=1&rel=0${a.dataset.start ? `&start=${a.dataset.start}` : ''}`;
     frame.title = a.dataset.title!;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';

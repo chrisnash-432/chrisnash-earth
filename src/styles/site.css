@@ -1005,6 +1005,7 @@ a.out::after { content: "\2060\00a0↗"; font-size: .72em; vertical-align: .12em
 .land-box iframe { display: block; width: 100%; height: min(680px, 88svh); border: 0; }
 .figures.even { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 12px; }
 .figures.even img { aspect-ratio: 3 / 2; object-fit: cover; }
+@media (min-width: 901px) { .figures.even figure:first-child:nth-last-child(3) { grid-column: auto; } }
 .numbers { padding: 96px var(--gut); background: var(--sage); color: var(--ground); }
 .numbers dl { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; margin-top: 48px; }
 .numbers dl div { grid-column: span 3; display: grid; grid-template-rows: auto auto 1fr; padding-top: 18px; border-top: 1px solid rgb(18 18 18 / .28); }
@@ -1018,12 +1019,22 @@ a.out::after { content: "\2060\00a0↗"; font-size: .72em; vertical-align: .12em
 .d-matter > ol > li { counter-increment: m; padding: 24px; border: 1px solid rgb(255 253 246 / .28); border-radius: var(--r); }
 .d-matter > ol > li::before { content: counter(m); display: block; margin-bottom: 12px; font: 500 30px/1 var(--head); color: var(--sage); }
 .d-matter > ol p { margin-top: 6px; }
+.d-chain > ol { display: grid; gap: 12px; }
+.d-chain > ol > li { display: grid; grid-template-columns: 5fr 6fr 6fr; gap: 24px; padding: 24px 28px; border: 1px solid rgb(255 253 246 / .28); border-left: calc(4px + 5px * var(--step)) solid var(--sage); border-radius: var(--r); }
+.d-chain h4 { font-size: 26px; line-height: 32px; }
+.d-chain h5 { margin: 4px 0 8px; font: 600 15px/22px var(--body); color: var(--sage); }
+.d-chain ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.d-trend > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.d-trend ul { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.d-trend li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) 3.2em; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; }
+.d-trend i { height: 22px; border-radius: 0 4px 4px 0; background: linear-gradient(var(--sage), var(--sage)) 0 / var(--w) 100% no-repeat, rgb(255 253 246 / .1); }
 .quote-from { margin-top: auto; }
 .quote-from figcaption { margin-top: 14px; font-size: 15px; line-height: 22px; }
 @media (max-width: 900px) {
   .numbers { padding-block: 64px; }
   .numbers dl div, .numbers dl div:nth-child(-n + 3) { grid-column: span 6; }
   .figures.even, .d-matter > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-trend > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .numbers dl { gap: 28px 16px; margin-top: 32px; }
@@ -1033,5 +1044,7 @@ a.out::after { content: "\2060\00a0↗"; font-size: .72em; vertical-align: .12em
   .figures.even { gap: 24px 10px; }
   .figures.even figcaption { font-size: 14px; line-height: 20px; }
   .d-matter > ol { grid-template-columns: minmax(0, 1fr); }
+  .d-chain > ol > li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 20px 16px; }
+  .d-chain > ol > li > div:first-child { grid-column: 1 / -1; }
   .film-play { padding: 10px 18px 10px 12px; font-size: 17px; }
 }
