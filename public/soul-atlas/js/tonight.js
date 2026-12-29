@@ -7,7 +7,7 @@ let X=null,hid=false,F=null,W=null;
 export function guessPlace(){let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch{}const q=Rd.PLACES.find(p=>p[3]===z);return q?{name:q[0],la:q[1],lo:q[2],tz:q[3]}:null}
 // hours from UTC on this device, on a day long ago. It stands in when no birthplace is given
 export const zoneThen=(y,m,d)=>-new Date(y,m-1,d,12).getTimezoneOffset()/60;
-const read=()=>{const v=i=>$(i).value;return{y:+v('wy'),m:+v('wm'),d:+v('wd'),t:v('wt'),bp:'',g:v('wg'),...place(+v('wy'),+v('wm'),+v('wd'),v('wt'))}};
+const read=()=>{const v=i=>$(i).value;return{y:+v('wy'),m:+v('wm'),d:+v('wd'),t:v('wtm'),bp:'',g:v('wg'),...place(+v('wy'),+v('wm'),+v('wd'),v('wtm'))}};
 const place=(y,m,d,t)=>{const p=W.get();if(!p)return{loose:W.loose()};const h=y&&m&&d?Town.hours(p.tz,y,m,d,t):null;return{bp:'x',la:p.la,lo:p.lo,bz:h??'',pn:p.n,tz:p.tz}};
 const whole=o=>{const x=new Date(Date.UTC(o.y,o.m-1,o.d));return o.y>=1900&&o.y<=2100&&x.getUTCMonth()===o.m-1&&x.getUTCDate()===o.d&&+x<=Date.now()};
 // what is already known while the form is being filled in. A sign that changed during the hours that fit is given as either
@@ -16,7 +16,7 @@ export function early(o){if(!whole(o))return'';const p=o.bp==='x'&&o.bz!=='',wal
   return`Sun in ${say('Sun')}. Moon in ${say('Moon')}.${o.t&&p?` ${signOf(Rd.angles(ms,o.la,o.lo)[0])} rising.`:''}`}
 export function init(x){X=x;F=document.createElement('form');F.id='wel';F.noValidate=true;F.hidden=true;F.setAttribute('aria-labelledby','welh');
   F.innerHTML=`<p id="welh">When were you born?</p><div class="d3"><label>Day<input id="wd" type="number" inputmode="numeric" min="1" max="31"></label><label>Month<select id="wm"><option value="">Choose</option>${MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></label><label>Year<input id="wy" type="number" inputmode="numeric" min="1900" max="2100"></label></div>
-  <div id="wmore" hidden><div class="d2"><label>Time, if known<input id="wt" type="time"></label><label class="wg">Gender, if you like<select id="wg"><option value="">Rather not say</option><option value="f">Female</option><option value="m">Male</option><option value="x">Another</option></select></label><i id="wpat" hidden></i></div><p class="note" id="wgn" role="status"></p></div>
+  <div id="wmore" hidden><div class="d2"><label>Time, if known<input id="wtm" type="time"></label><label class="wg">Gender, if you like<select id="wg"><option value="">Rather not say</option><option value="f">Female</option><option value="m">Male</option><option value="x">Another</option></select></label><i id="wpat" hidden></i></div><p class="note" id="wgn" role="status"></p></div>
   <p id="wsay" role="status"></p><div class="go1"><button class="big" type="submit">Show my chart</button><button type="button" id="wlook">Just look around</button></div><p class="note">It stays in this browser. <button type="button" class="lk" id="wabout">What this is</button></p>`;
   $('acts').after(F);W=Town.box(w=>$('wpat').replaceWith(w),{name:'Birthplace, if known',id:'wp',none:'',on(){}});{const b=document.createElement('button');b.type='button';b.className='lk';b.id='whand';b.textContent='Type the coordinates by hand';b.onclick=()=>X.form(read());W.el.append(b)}
   // the account asks its own question at the first box someone writes in. A birth form is not that moment
