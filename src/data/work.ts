@@ -325,6 +325,23 @@ export const projects: Project[] = [
     threads: ['syntropic-agroforestry', 'ecological-design'], links: [['My post after the workshop', 'https://www.linkedin.com/feed/update/urn:li:activity:7492189026230272000']]
   },
   {
+    slug: 'matamp', trip: 'matamp', title: 'Matamp City', card: 'Matamp City: reading a whole place before building in it', tags: ['Sierra Leone', 'Baseline'],
+    photo: { img: matampRegion, focus: '58% 50%', alt: 'The Matamp bioregion from above, outlined in pale yellow: green lowland and a winding river, with forested hills on its eastern side. The land around it is darkened.', credit: 'The working bioregion, seven watersheds joined, from Greenpop’s baseline. Painted relief from satellite land cover and the Copernicus terrain model. The edge is a first version, for the people there to test' },
+    lead: 'A bioregional baseline across seven dimensions, so that a new city can begin by understanding the land it stands on.',
+    facts: [['Where', 'Sierra Leone'], ['When', '2026'], ['My role', 'Bioregional baseline, with Greenpop'], ['With', 'The Matamp City team']],
+    body: [
+      'Before a place is planned, it deserves to be read. This baseline brings together 250 map layers and a wide review of the literature to describe the bioregion as one living system.',
+      'It looks at seven dimensions side by side: physical, biological, social, cultural, economic, political and infrastructural. The value is in the connections: how rainfall, soils, farming, roads, custom and decision-making push and pull on one another.'
+    ],
+    learned: [
+      { title: 'Structure first, conclusions last', text: 'Settle the shape of the whole report early, and write the advice only when every chapter is in.' },
+      { title: 'Say how sure you are', text: 'Global data is a good first look. Each finding should carry its confidence and its source.' },
+      { title: 'A desk study ends in questions', text: 'The best result is a clear list of what only the people of the place can answer.' },
+      { title: 'Some things should not be mapped', text: 'Sacred places and private knowledge belong to their keepers. The report can say so, and leave them be.' }
+    ],
+    threads: ['bioregional-strategy', 'nature-tech']
+  },
+  {
     slug: 'farm-near-plettenberg-bay', trip: 'plett-farm', title: 'A farm near Plettenberg Bay', card: 'Designing with a working farm by the sea', tags: ['Plettenberg Bay', 'Ecological design'],
     photo: { img: farmCoast, alt: 'White surf running into a rocky bay below orange cliffs, with low green fynbos in front', focus: '55% 50%', credit: 'The coast near Plettenberg Bay, November 2026. Chris Nash' },
     lead: 'A landscape design for a working farm on the coast, made with the people who farm it.',
@@ -353,23 +370,6 @@ export const projects: Project[] = [
       { title: 'Talk to the neighbours', text: 'Water and seed cross the fence, so the design has to look over it too.' }
     ],
     threads: ['ecological-design', 'nature-tech', 'landscape-restoration'], links: [['Try an idea on the farm simulator', '/threads/nature-tech/#simulator']]
-  },
-  {
-    slug: 'matamp', trip: 'matamp', title: 'Matamp City', card: 'Matamp City: reading a whole place before building in it', tags: ['Sierra Leone', 'Baseline'],
-    photo: { img: matampRegion, focus: '58% 50%', alt: 'The Matamp bioregion from above, outlined in pale yellow: green lowland and a winding river, with forested hills on its eastern side. The land around it is darkened.', credit: 'The working bioregion, seven watersheds joined, from Greenpop’s baseline. Painted relief from satellite land cover and the Copernicus terrain model. The edge is a first version, for the people there to test' },
-    lead: 'A bioregional baseline across seven dimensions, so that a new city can begin by understanding the land it stands on.',
-    facts: [['Where', 'Sierra Leone'], ['When', '2026'], ['My role', 'Bioregional baseline, with Greenpop'], ['With', 'The Matamp City team']],
-    body: [
-      'Before a place is planned, it deserves to be read. This baseline brings together 250 map layers and a wide review of the literature to describe the bioregion as one living system.',
-      'It looks at seven dimensions side by side: physical, biological, social, cultural, economic, political and infrastructural. The value is in the connections: how rainfall, soils, farming, roads, custom and decision-making push and pull on one another.'
-    ],
-    learned: [
-      { title: 'Structure first, conclusions last', text: 'Settle the shape of the whole report early, and write the advice only when every chapter is in.' },
-      { title: 'Say how sure you are', text: 'Global data is a good first look. Each finding should carry its confidence and its source.' },
-      { title: 'A desk study ends in questions', text: 'The best result is a clear list of what only the people of the place can answer.' },
-      { title: 'Some things should not be mapped', text: 'Sacred places and private knowledge belong to their keepers. The report can say so, and leave them be.' }
-    ],
-    threads: ['bioregional-strategy', 'nature-tech']
   }
 ];
 

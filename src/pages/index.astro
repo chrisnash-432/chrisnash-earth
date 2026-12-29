@@ -26,8 +26,8 @@ const places = [
   { trip: 'greenZones', title: 'Heineken Green Zones, Cape Town, Johannesburg, Pretoria, Durban, South Africa (2023 to 2026)', text: 'With Greenpop: ten neglected city spaces turned into green places, each with a community group that was already doing the work.' },
   { trip: 'forests', title: 'Forests for life portfolio, Uilenkraal, Garden Route, Hogsback, South Africa & Mulanje, Malawi (2025 to 2026)', text: 'I lead Greenpop’s forest restoration in four landscapes. In Mulanje it has grown into a strategy for the whole landscape, shaped with people who live around the mountain.' },
   { trip: 'nairobi', title: 'Syntropic Agroforestry for Climate Adaptation, Nairobi, Kenya, and the Cape Winelands, South Africa (2026)', text: 'I am helping to develop a garden that grows food the way a forest grows, with research and teaching around it. It is early days.' },
-  { trip: 'plett-farm', title: 'A farm near Plettenberg Bay, South Africa (2026)', text: 'A landscape design for a working farm on the coast, made with the people who farm it. It starts with water.' },
-  { trip: 'matamp', title: 'Matamp City, Sierra Leone (2026)', text: 'Reading a whole place before a city is built in it, with 250 map layers and a wide review of the literature.' }
+  { trip: 'matamp', title: 'Matamp City, Sierra Leone (2026)', text: 'Reading a whole place before a city is built in it, with 250 map layers and a wide review of the literature.' },
+  { trip: 'plett-farm', title: 'A farm near Plettenberg Bay, South Africa (2026)', text: 'A landscape design for a working farm on the coast, made with the people who farm it. It starts with water.' }
 ];
 
 ---
@@ -174,6 +174,8 @@ const places = [
     <Built />
   </section>
 
+  <LetterCta />
+
   <section class="quote">
     <Image src={dusk} alt="" widths={[800, 1440, 2400]} sizes="100vw" class="cover" />
     <figure>
@@ -181,8 +183,6 @@ const places = [
       <blockquote>“There is no better common ground than the ground beneath our feet.”</blockquote>
     </figure>
   </section>
-
-  <LetterCta />
 
   <script>
     // Every sideways row on the page: a track, and a pair of buttons that move it by one card.
