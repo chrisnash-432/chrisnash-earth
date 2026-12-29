@@ -38,7 +38,7 @@ export const threads: Thread[] = [
     lead: 'Restoration needs a better memory. I build knowledge and data systems that help teams learn from their own work.',
     body: [
       'The land keeps a record of everything we do to it. Organisations often do not. The record sits in a spreadsheet somebody left behind, a message thread and one person’s head, so each new site starts close to zero.',
-      'I started building these systems because I needed one. Nature tech, for me, is the set of tools that hold that memory: a shared knowledge base, living maps and dashboards, and monitoring that carries what was learned into the next decision. AI helps to read, connect and draft. People decide.'
+      'I started building these systems because I needed one. Nature tech, for me, is technology that strengthens the living systems it touches. Here that means tools that hold a memory: a shared knowledge base, living maps and dashboards, and monitoring that carries what was learned into the next decision. AI helps to read, connect and draft. People decide.'
     ],
     how: [
       { title: 'Knowledge first', text: 'Notes that name their source and say how sure we are, so an answer can be checked.' },
@@ -54,7 +54,7 @@ export const threads: Thread[] = [
     photo: { img: catchment, alt: 'The Uilenkraal valley in three dimensions, looking inland from the bay past a dam to the mountains and wheat fields beyond', credit: 'The Uilenkraal valley, from the 3D view in Greenpop’s baseline. Contains modified Copernicus Sentinel data, September 2025. Heights drawn at twice their true size.' },
     lead: 'A river does not stop at a project boundary. Bioregional work begins with the whole living place, and asks what it needs.',
     body: [
-      'A bioregion is a landscape held together by its water, soils, species and people, more than by lines on an administrative map. Working at that scale changes the first question from “where shall we plant?” to “what is this place, and what is already caring for it?”',
+      'A bioregion is a landscape held together by its water, soils, species and people, more than by lines on an administrative map. Working at that scale changes the first question from “where shall we plant?” to “what is this place, and what is already caring for it?” People call the practice bioregioning: the everyday, sometimes messy work of learning to live by the place you are in.',
       'I lead baselines that read a place across seven dimensions: physical, biological, social, cultural, economic, political and infrastructural. From there the people of the place shape the strategy together.'
     ],
     how: [
@@ -105,7 +105,7 @@ export const threads: Thread[] = [
     photo: { img: yellowwood, alt: 'A tall old yellowwood in evening light at The Crags on the Garden Route', focus: '50% 30%' },
     lead: 'Restoration is a long relationship with a landscape. Planting is one day in it.',
     body: [
-      'Landscape restoration means helping a whole area of damaged land recover: its forests, rivers, farms and settlements together, so that it can hold life and livelihoods again.',
+      'Landscape restoration means helping a whole area of damaged land recover: its forests, rivers, farms and settlements together, so that it can hold life and livelihoods again. We take our direction from the ecosystem that belongs there. Sometimes the ground has changed too much for it to return as it was. Then I would rather say rehabilitation: bringing back living soil, water and shelter, without promising the old forest or fynbos.',
       'I came to this in a burnt forest at Kraaibosch, clearing invasive trees and planting indigenous ones by hand. Today I am Head of Restoration at Greenpop, working with partners on forests in the Overberg, the Garden Route, Hogsback and Mulanje.',
       'A single site can be planted and still fail, because fire, water, seed and people all arrive from somewhere else. So I work with the landscape: the forest patch and the farm beside it, the river that joins them, and the neighbours who share a firebreak, a nursery and a plan.',
       'The work is slower and more interesting than a tree count. It is reading what a place is trying to become, taking away what holds it back, planting where planting helps, and coming back for years to see what the land made of it.'
@@ -244,7 +244,7 @@ export const projects: Project[] = [
     ],
     learned: [
       { title: 'Every restored hectare still needs you next year', text: 'Follow-up clearing and care grow with each new site. A year spent looking after what is planted is a good year.' },
-      { title: 'Seedlings carry a local economy', text: 'In Hogsback the 2025 trees were raised by 44 community growers in nurseries of their own.' },
+      { title: 'Seedlings carry a local economy', text: 'In Hogsback, 48 local growers raised 3,000 trees for one 2025 planting, at home or in shared nurseries.' },
       { title: 'One method, many forests', text: 'Dry coastal forest, Mistbelt and mountain slopes ask different things. Share the questions, and let each place answer.' },
       { title: 'Think in landscapes', text: 'Sites begin to matter to one another when water, fire and people are planned for together.' }
     ],

@@ -6,6 +6,6 @@ export const journey: { id: string; title: string; label: [string, string?]; tex
   { id: 'knowledge-commons', title: 'Knowledge commons', label: ['Knowledge', 'commons'], text: 'Hold what is shared, under rules the place sets.' },
   { id: 'co-created-strategy', title: 'Co-created bioregional strategy', label: ['Bioregional', 'strategy'], text: 'Choose a direction, and the few moves that would shift the most.' },
   { id: 'portfolio', title: 'Portfolio development', label: ['Portfolio', 'development'], text: 'Begin with a small set of real projects, led locally.' },
-  { id: 'biohub', title: 'BioHub', label: ['BioHub'], text: 'Give it a home, where people can come, see and learn.' },
+  { id: 'biohub', title: 'BioHub', label: ['BioHub'], text: 'Give it a home that serves the whole region, where people can come, see and learn.' },
   { id: 'financing', title: 'Bioregional financing facility', label: ['Financing', 'facility'], text: 'Let money belong to the place, and flow back to the land.' }
 ];

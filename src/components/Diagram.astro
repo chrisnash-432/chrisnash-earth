@@ -1,7 +1,7 @@
 ---
 import { journey } from '../data/journey';
 // The drawings on the thread pages. Real text throughout, so they read aloud and resize.
-interface Props { kind: 'loop' | 'growth' | 'money' | 'ladder' | 'sides'; }
+interface Props { kind: 'loop' | 'growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession'; }
 const { kind } = Astro.props;
 
 // The journey as a circle. Each step links to its own section, and its label sits outside the number.
@@ -34,6 +34,34 @@ const ladder = [
   ['Venture studio', 'Help for young enterprises to stand on their own.'],
   ['Investment company', 'Patient money for projects that can pay it back.'],
   ['Bank', 'Small, fair loans for farms and local businesses.']
+];
+// After the design framework in "BioHubs: A Pathway to Regional Resilience" (2026), in plain words.
+const ingredients = [
+  ['Land and ecology', 'Soil, water, forest and wildlife, looked after on the site and beyond it'],
+  ['Food and materials', 'What is grown, made, mended and passed on'],
+  ['Knowledge and learning', 'Teaching, research, and keeping what is learned'],
+  ['Culture and belonging', 'Gathering, stories, heritage and art'],
+  ['Governance and care', 'How decisions are made, and who looks after what'],
+  ['Money and enterprise', 'How the place earns, and where the money goes'],
+  ['Health and inner life', 'Care for bodies, minds and hearts']
+];
+const ways = [
+  ['Build', 'What the place makes and runs on its own ground.'],
+  ['Cultivate', 'What grows in people and between them, over years.'],
+  ['Connect', 'How it reaches out, and helps the wider region to change.']
+];
+// Five points on the U: [name, x, y, label x, label y, anchor]
+const u: [string, number, number, number, number, string][] = [
+  ['Go and look', 170, 70, 144, 77, 'end'], ['Let go', 183, 205, 157, 212, 'end'], ['Be still', 300, 315, 300, 366, 'middle'],
+  ['Try it', 417, 205, 443, 212, 'start'], ['Grow it', 430, 70, 456, 77, 'start']
+];
+// [who, first period, last period, what they do]
+const seasons = ['First season', 'Years 1 to 3', 'Years 3 to 10', 'After that'];
+const turns: [string, number, number, string][] = [
+  ['Vegetables and herbs', 1, 2, 'Food at once, and cover for bare ground'],
+  ['Bananas and quick shrubs', 1, 3, 'Shade, shelter and a great deal to cut and lay down'],
+  ['Fruit trees', 2, 4, 'They grow up in that shelter, and carry the harvest later'],
+  ['Tall trees', 2, 4, 'Slowest of all. In time they become the roof']
 ];
 // The Global Ecovillage Network's Map of Regeneration, its 24 outer principles shortened to a few words each.
 const sides: [string, string, string[]][] = [
@@ -106,5 +134,47 @@ const sides: [string, string, string[]][] = [
       {sides.map(([name, question, themes]) => <section><h4>{name}</h4><p>{question}</p><ul>{themes.map((t) => <li>{t}</li>)}</ul></section>)}
     </div>
     <figcaption>After the Global Ecovillage Network’s <a href="https://ecovillage.org/resources-library/tools/map-of-regeneration/">Map of Regeneration</a>, redrawn and shortened. The Ecovillage Design Education calls the culture side worldview.</figcaption>
+  </figure>
+)}
+
+{kind === 'hub' && (
+  <figure class="d-card d-hub">
+    <h3>What goes into a BioHub</h3>
+    <ul>
+      {ingredients.map(([name, text]) => <li><h4>{name}</h4><p>{text}</p></li>)}
+      <li class="hub"><h4>Begin with one or two</h4><p>Most go deep in one or two of these first, and add the others as they grow.</p></li>
+    </ul>
+    <h3>Three ways to work with each one</h3>
+    <ol>{ways.map(([name, text]) => <li><h4>{name}</h4><p>{text}</p></li>)}</ol>
+    <figcaption>After BioHubs: A Pathway to Regional Resilience, 2026, redrawn and shortened. In that study more than nine in ten of the places teach. The part most often missing is a way to earn.</figcaption>
+  </figure>
+)}
+
+{kind === 'u' && (
+  <figure class="d-card d-u">
+    <h3>The five steps, drawn as a U</h3>
+    <svg viewBox="0 0 600 385" role="img" aria-label="A curve shaped like the letter U. Down the left side: go and look, then let go. At the bottom: be still. Up the right side: try it, then grow it.">
+      <path d="M170 70 C170 230 200 315 300 315 S430 230 430 70" />
+      {u.map(([name, x, y, lx, ly, a]) => <><circle cx={x} cy={y} r="13" class:list={[name === 'Be still' && 'rest']} /><text x={lx} y={ly} text-anchor={a}>{name}</text></>)}
+      <text x="300" y="130" text-anchor="middle" class="q">What wants</text>
+      <text x="300" y="158" text-anchor="middle" class="q">to begin?</text>
+    </svg>
+    <figcaption>After Otto Scharmer’s Theory U, in my own words.</figcaption>
+  </figure>
+)}
+
+{kind === 'succession' && (
+  <figure class="d-card d-growth d-turns">
+    <h3>Who does the work, and when</h3>
+    <div class="d-scale" aria-hidden="true">{seasons.map((s) => <span>{s}</span>)}</div>
+    <ul>
+      {turns.map(([name, from, to, text]) => (
+        <li>
+          <p><strong>{name}</strong><span>{text}</span><span class="vh">. {seasons[from - 1]} to {seasons[to - 1].toLowerCase()}.</span></p>
+          <i aria-hidden="true" style={`--from:${from};--to:${to + 1}`}></i>
+        </li>
+      ))}
+    </ul>
+    <figcaption>A drawing of the idea, not a planting plan. The years change with the climate, the soil and the species, and everything is pruned along the way.</figcaption>
   </figure>
 )}

@@ -215,7 +215,7 @@ export const topics: Topic[] = [
       {
         id: 'what-is-a-food-forest', title: 'What is a food forest?',
         body: [
-          'A food forest is a planting of trees, shrubs, herbs, roots and climbers that share one piece of ground and give food through the year. Most of the plants are perennial, so the soil is seldom dug. As the trees grow, their shade and fallen leaves take over some of the work that a gardener does in a vegetable bed.',
+          'A food forest is a planting of trees, shrubs, herbs, roots and climbers that share one piece of ground and give food through the year. Most of the plants are perennial, so the soil is seldom dug. As the trees grow, their shade and fallen leaves take over some of the work that a gardener does in a vegetable bed. Syntropic agroforestry is one way of growing one, with close planting, a planned sequence and a great deal of pruning.',
           'People in Africa have grown this way for a very long time. On the slopes of Kilimanjaro, Chagga families tend gardens of banana and coffee under tall trees. One survey found about 520 kinds of plants living in them, most of which nobody had planted. When I say I am learning to do this, that is the kind of teacher I have in mind.'
         ],
         steps: [
@@ -358,7 +358,7 @@ export const topics: Topic[] = [
       {
         id: 'what-is-a-biohub', title: 'What is a BioHub?',
         body: [
-          'A BioHub is a real place, such as a farm, a campus or a community centre, that exists to help the whole region around it recover. People use the word in several ways. I follow a 2026 study that looked at 152 of these places in 44 countries, and found three things that set them apart.',
+          'A BioHub is a real place, such as a farm, a campus or a community centre, that exists to help the whole region around it recover. People use the word in several ways. I follow a 2026 study of 152 of these places in 44 countries. It used three tests, and a place had to pass all of them.',
           'I use the word beside an older one, bioregional learning centre. The learning centre is the living community of people and practice. The BioHub is its home on the ground.'
         ],
         steps: [
@@ -373,7 +373,8 @@ export const topics: Topic[] = [
           'You can taste what the land grows. You can learn to graft a tree, read a river or run a meeting. There is a nursery, a kitchen, a room big enough for a difficult conversation, and somewhere to keep what the place has learned so that it is not lost when someone leaves.',
           'Each one should look like where it is. One landscape needs a seed bank and a sawmill. Another needs a clinic garden and a stage. I would spend the first months listening to what people there already care about, and to what they are already doing about it.',
           'How long people stay matters as well. A day can inspire you. A season, with its mistakes and its washing up, is more likely to change how you live.'
-        ]
+        ],
+        diagrams: ['hub']
       },
       {
         id: 'five-jobs', title: 'What is it for?',
@@ -596,7 +597,8 @@ export const topics: Topic[] = [
           ['Be still', 'Ask what this moment needs from us. A quiet walk can hold this better than a meeting.'],
           ['Try it', 'Make a small, rough version soon, while people are still warm.'],
           ['Grow it', 'Keep what works, and let it find its place in ordinary life.']
-        ]
+        ],
+        diagrams: ['u']
       },
       {
         id: 'four-ways-of-listening', title: 'Four ways of listening',

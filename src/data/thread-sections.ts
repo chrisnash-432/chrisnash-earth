@@ -16,7 +16,7 @@ import { baselineReel, type Reel } from './reels';
 import plantingDay from '../assets/reels/kra-planting-day.jpg';
 
 export interface Figure { img: ImageMetadata; alt: string; caption: string; credit?: string; zoom?: boolean; }
-export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides')[]; }
+export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession')[]; }
 
 export const sections: Record<string, Section[]> = {
   'bioregional-strategy': [
@@ -90,7 +90,8 @@ export const sections: Record<string, Section[]> = {
     {
       id: 'biohub', step: 7, title: 'A BioHub: somewhere for it all to live',
       body: [
-        'A strategy needs a kitchen table. In a bioregion that is a learning centre, and its physical home is what we call a BioHub: a farm, a food forest, a nursery or a small campus where people can come and see the work, get their hands into it, and carry it home.',
+        'A strategy needs a kitchen table. A BioHub is a real place, such as a farm, a campus or a community centre, that works for the whole region around it. People come to see the work, get their hands into it and carry it home. Farmers, schools, councils and scientists meet there who might not have met otherwise.',
+        'The BioHub is the ground. The community of people who learn and practise there is the bioregional learning centre.',
         'I had a first taste of this at Pachamama on the Garden Route, where the project was the classroom.'
       ],
       link: ['Inside a BioHub', '/topics/learning-centres/']
@@ -104,6 +105,17 @@ export const sections: Record<string, Section[]> = {
         'So here is where the whole journey stands today. The baselines are real and growing. The commons, the BioHubs and the financing are wanted and sketched, and still to be built with the first landscapes that choose them. If you are holding a place like this, I would love to compare notes.'
       ],
       link: ['How the financing could work', '/topics/bioregional-financing/']
+    }
+  ],
+  'syntropic-agroforestry': [
+    {
+      id: 'taking-turns', title: 'How the plants take turns',
+      body: [
+        'Götsch’s word, syntropic, is a picture of life building up order and abundance, where entropy lets things fall apart. Nobody has measured it as a quantity, so I hold it as a way of seeing.',
+        'What you can see with your own eyes is the sequence. Quick plants cover the ground and feed people in the first season. They shelter the slower ones coming up behind them, and then they make way.'
+      ],
+      diagrams: ['succession'],
+      link: ['Inside a food forest', '/topics/food-forests/']
     }
   ],
   'nature-tech': [

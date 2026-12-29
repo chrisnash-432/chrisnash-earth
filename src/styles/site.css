@@ -674,6 +674,19 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .d-ladder li:nth-child(3) { min-height: 250px; }
 .d-ladder li:nth-child(4) { min-height: 300px; }
 .d-ladder p { margin-top: 8px; }
+.d-hub ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 48px; }
+.d-hub ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.d-hub li { padding: 24px; border-top: 4px solid var(--sage); background: rgb(255 253 246 / .07); }
+.d-hub p { margin-top: 8px; }
+.d-hub li.hub { background: var(--sage); color: var(--ground); }
+.d-hub li.hub h4 { color: var(--ground); }
+.d-u svg { display: block; width: 100%; max-width: 760px; margin: 0 auto; font: 500 22px var(--head); fill: var(--pale); }
+.d-u path { fill: none; stroke: var(--sage); stroke-width: 5; stroke-linecap: round; }
+.d-u circle { fill: var(--pale); stroke: var(--ground); stroke-width: 5; }
+.d-u circle.rest { fill: var(--orange); }
+.d-u .q { font-size: 24px; fill: var(--sage); }
+.d-turns .d-scale { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 16px; }
+.d-turns i { margin-left: calc((var(--from) - 1) * 100% / 4); width: calc((var(--to) - var(--from)) * 100% / 4); }
 .d-sides > div { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .d-sides section { padding: 32px; border-radius: var(--r); background: rgb(255 253 246 / .07); border-top: 4px solid var(--sage); }
 .d-sides section:nth-of-type(odd) { padding-right: 150px; }
@@ -692,6 +705,8 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
   .d-money > ol > li + li::before { left: 50%; top: -20px; translate: -50% -50%; rotate: 90deg; width: 28px; }
   .d-back { margin-inline: 0; height: auto; padding: 16px 12px; }
   .d-ladder ol { grid-template-columns: minmax(0, 1fr); }
+  .d-hub ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-hub ol { grid-template-columns: minmax(0, 1fr); }
   .d-sides > div { grid-template-columns: minmax(0, 1fr); }
   .d-sides section:nth-of-type(n) { padding: 24px; }
   .d-sides .hub { position: static; translate: none; margin: 0 auto 12px; width: 240px; box-shadow: none; }
@@ -703,6 +718,10 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 @media (max-width: 640px) {
   .d-scale { margin-left: 0; }
   .d-growth li { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+  .d-hub ul { grid-template-columns: minmax(0, 1fr); }
+  .d-hub li { padding: 16px 20px; }
+  .d-hub p { margin-top: 2px; }
+  .d-u svg, .d-u .q { font-size: 27px; }
 }
 
 /* While there is one letter, it takes the full row */
