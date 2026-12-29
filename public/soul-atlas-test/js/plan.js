@@ -35,6 +35,8 @@ export const now=()=>aims().filter(a=>open_(a)&&phase(a)>=0&&phase(a)<4),due=()=
 // planets meeting, squaring or facing one another in the shared sky, found by scanning and then halving down to the hour
 const SL=['Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'],seen={};
 function meets(p,wide){const k=wide+'|'+p.a;if(seen[k])return seen[k];const o=[],st=(wide===2?12:2)*DAY,N=wide===2?SL.slice(2):SL,L=t=>N.map(n=>K.lon(n,t));let t=p.a,a=L(t);while(t<p.b){const u=Math.min(t+st,p.b),b=L(u);for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++)for(const g of wide===2||SL.indexOf(N[i])<2?[0]:[0,90,-90,180]){const x=K.wrap(a[i]-a[j]-g),y=K.wrap(b[i]-b[j]-g);if((x<0)===(y<0)||Math.abs(x-y)>40)continue;let q=t,z=u;for(let n=0;n<14;n++){const m=(q+z)/2;(K.wrap(K.lon(N[i],m)-K.lon(N[j],m)-g)<0)===(x<0)?q=m:z=m}o.push([z,`${N[i]} ${Rd.Voice.verb(Math.abs(g))} ${N[j]}`])}t=u;a=b}return seen[k]=o}
+// the slow planets only, for the year circle
+export const shared=(a,b)=>meets({a,b},1).filter(q=>SL.slice(2).some(n=>q[1].startsWith(n)));
 export function dates(p,wide){const o=[],own=C.ctx().own,y0=new Date(p.a).getFullYear(),y1=new Date(p.b-1).getFullYear(),add=(t,k,x,go)=>{if(t>=p.a&&t<p.b)o.push({t,k,x,go})};
   if(wide<2)for(let y=y0;y<=y1;y++){Rd.seasons(y).forEach((t,i)=>add(t,'sun',i%2?'Solstice':'Equinox','ry'));YR.ecl(y).forEach(e=>add(e[0],'sun',`Eclipse of the ${e[1]}`,'now'))}
   meets(p,wide).forEach(q=>add(q[0],'sun',q[1],'now'));if(wide<2)for(let y=y0;y<=y1;y++)YR.shifts(y).filter(q=>/enters/.test(q[1])).forEach(q=>add(q[0],'sun',q[1],'p:'+q[1].split(' ')[0]));
