@@ -1,3 +1,4 @@
+import {shelf as kept_} from './session.js';
 // The colours of the rooms. The sky itself is always the night sky; a look only leans its haze a little.
 // The values live in css/looks.css and css/light.css. Here is the choice, and the same colours for what is drawn on a canvas.
 export const LOOKS=[
@@ -7,7 +8,7 @@ export const LOOKS=[
  {k:'day',n:'Day',s:'Light paper and copper',light:1,deep:'#f4eddf',panel:'#f8f3e8',ink:'#22292b',hot:'#9c4a17',trad:'#67499a',haze:'#1c3140'},
  {k:'dawn',n:'Dawn',s:'Light rose and plum',light:1,deep:'#f8eae6',panel:'#fbf1ee',ink:'#33202e',hot:'#a5365a',trad:'#6b4797',haze:'#33223a'}];
 const KEY='sag-look',by=k=>LOOKS.find(l=>l.k===k),sun=matchMedia('(prefers-color-scheme:light)');
-let pick='night',sky=()=>{};try{pick=localStorage.getItem(KEY)||'night'}catch{}
+let pick='night',sky=()=>{};try{pick=kept_.getItem(KEY)||'night'}catch{}
 if(pick!=='auto'&&!by(pick))pick='night';
 export const picked=()=>pick,now=()=>by(pick==='auto'?(sun.matches?'day':'night'):pick);
 
@@ -28,7 +29,7 @@ export function wash(g){if(now().k==='night')return g;return new Proxy(g,{set(t,
 export const moon=()=>now().light?{lit:'#fffdf6',unlit:'#46525a',rim:'#46525a'}:{lit:'#e9e6dc',unlit:'#0a0f12',rim:'#c9ced0'};
 
 function wear(){const l=now(),r=document.documentElement;r.dataset.look=l.k;r.dataset.tone=l.light?'light':'dark';const s=document.getElementById('lightcss');if(s)s.media=l.light?'all':'not all';sky(l.haze);dispatchEvent(new Event('look'))}
-export function set(k){if(k!=='auto'&&!by(k))return;pick=k;try{localStorage.setItem(KEY,k)}catch{}wear()}
+export function set(k){if(k!=='auto'&&!by(k))return;pick=k;try{kept_.setItem(KEY,k)}catch{}wear()}
 sun.addEventListener('change',()=>pick==='auto'&&wear());wear();
 // the sky says how its haze is set, once it stands
 export const onSky=f=>{sky=f;f(now().haze)};

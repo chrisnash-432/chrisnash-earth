@@ -36,3 +36,10 @@ ul.bkh{margin:14px 0}
 :root.beside.sidew #lib.beside #ltabs,:root.beside.sidew #lib.beside #lsub{display:flex}
 #ltext .acts:has(>.big){align-items:center}#ltext .acts:has(>.big) .big{margin-top:0}
 #lib #ltext .acts>.big{border-bottom:0;padding:0 22px}#ltext h2+.acts{margin-top:14px}
+
+/* full pages, and the one way to make a page small: Story beside the spiral */
+#lib>header #lfull{margin-left:auto;margin-right:18px;white-space:nowrap}#lib>header #lfull:not([hidden])~#lclose{margin-left:0}#lib>header #lclose{white-space:nowrap;flex:none}
+#lib:not(.beside) .bsd{display:none}@media(max-width:430px){#lib>header button{font-size:15px}#lib>header #lback:not([hidden])+#lacct{margin-left:10px}#lib>header:has(#lacct) #lset{margin-right:12px}#lib>header:has(#lback:not([hidden])){column-gap:0}}
+@media(min-width:900px){#lib.dash:is([data-g=Now],[data-g=Story],[data-g=Chart]) #ltext{padding-left:max(40px,calc(50vw - 360px));padding-right:max(40px,calc(50vw - 360px))}#lib.dash:is([data-g=Now],[data-g=Story],[data-g=Chart]) #ltext>:not(.ctr){max-width:none}
+#lib.dash[data-g=Story] #ltext:has(>.rms){padding-left:max(40px,calc(50vw - 610px));padding-right:max(40px,calc(50vw - 610px))}#lib.dash .rms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin-top:14px}#lib.dash:not(.beside) #ltext:has(>.rms) .jrb{max-width:none;padding:22px 26px}}
+#lib .jrb{display:block;width:100%;max-width:680px;text-align:left;margin:22px 0 0;padding:16px 18px;border:1.5px solid var(--hot);border-radius:4px;min-height:44px}#lib .jrb b{display:block;font:400 var(--t4)/1.2 var(--disp);color:var(--ink)}#lib .jrb small{display:block;color:var(--dim);font-size:15px;line-height:1.35;margin-top:4px}

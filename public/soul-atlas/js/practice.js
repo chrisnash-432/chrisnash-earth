@@ -1,3 +1,4 @@
+import {shelf as kept_} from './session.js';
 // The practice: sittings by the moon, looking back over the longer rounds, and the parts of the next one.
 // Dates are astronomy, birthdays or the calendar. The four parts and the questions are for reflection.
 import * as Astronomy from 'astronomy-engine';
@@ -14,7 +15,7 @@ export const PH=[
  {n:PARTS[2],at:'Full moon',late:'The Moon is past full, and rises later each night. Open the door, show what has grown, and listen to what comes back.',do:'The Moon is at her brightest. Open the door, show what has grown, and listen to what comes back.',f:[['who','Who will you share it with?',''],['cameback','What came back?','Their words first, then your own.']]},
  {n:PARTS[3],at:'Last quarter',late:'Less than half the Moon is lit, and she is thinning towards dark. Walk the field once more, gather what is ripe, and keep the seed.',do:'Half the Moon is lit, and the light is drawing in. Walk the field once more, gather what is ripe, and keep the seed.',f:[['prune','What will you prune?','What is finished, or taking light from the rest.'],['weave','Which thread will you weave into the next moon?',''],['plant','What seed do you want to plant next?','It waits for you at the new moon.']]}];
 let docs={},st='wait',db=null,H=null,dirty={},timer=0,cur=null,ph=0,said='';
-const KEY='sag-practice';try{dirty=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const KEY='sag-practice';try{dirty=JSON.parse(kept_.getItem(KEY))||{}}catch{}
 const val=(id,f)=>dirty[id]?.[f]??docs[id]?.[f]??'',any=(id,l)=>l.some(f=>String(val(id,f)).trim());
 /* moons */
 const cache={},phase=(a,t)=>+Astronomy.SearchMoonPhase(a,new Date(t),40).date;
@@ -28,7 +29,7 @@ let mk=null;export function marks(){if(mk)return mk;const o=[];let m=moonAt(Date
 const gates=()=>Object.entries(docs).filter(([,d])=>d.kind==='gate'&&/^\d{4}-\d\d/.test(d.date||'')).map(([id,d])=>({id,...d,t:+new Date(d.date.length===7?d.date+'-15T12:00':d.date+'T12:00')})).sort((a,b)=>a.t-b.t);
 /* shared pieces */
 const field=(id,[k,l,h],rows=3)=>`<label>${l}${h?`<small>${h}</small>`:''}<textarea data-pf="${id}|${k}" rows="${rows}" maxlength="4000">${esc(val(id,k))}</textarea></label>`;
-const status=()=>`<p id="prs" role="status" class="note">${note()}</p>`,note=()=>{if(said)return said;if(st==='wait')return'One moment.';if(st==='off')return'Saving is not available here. Your browser is blocking saved data.';if(twice){if(document.querySelector('dialog[open]'))twiceSeen=true;return twice}const F=Object.values(fail);if(!room&&Object.keys(dirty).length)return FULL;return Object.keys(going).length?'Saving…':F.length?navigator.onLine===false?OFFL:F.some(f=>!f.unread)?FAIL:WAIT:Object.keys(dirty).length?'Not saved yet.':'Saves as you write, in this browser only.'};
+const status=()=>`<p id="prs" role="status" class="note">${note()}</p>`,note=()=>{if(said)return said;if(st==='wait')return'One moment.';if(st==='off')return'Saving is not available here. Your browser is blocking saved data.';if(twice){if(document.querySelector('dialog[open]'))twiceSeen=true;return twice}const F=Object.values(fail);if(!room&&Object.keys(dirty).length)return FULL;return Object.keys(going).length?'Saving…':F.length?navigator.onLine===false?OFFL:F.some(f=>!f.unread)?FAIL:WAIT:Object.keys(dirty).length?'Not saved yet.':'Saves as you write.'};
 const tell=t=>{said=t||'';const n=note();document.querySelectorAll('#prs,.prs').forEach(e=>{if(e.textContent!==n)e.textContent=n})};
 // the year of moons as a tide: new at the bottom, full at the top
 function tide(){const L=[];let m=moonAt(Date.now());const now=m;for(let i=0;i<4;i++)m=prev(m);for(let i=0;i<18;i++){L.push(m);m=next(m)}const w=88,t0=L[0].q[0],y=a=>62+40*Math.cos(a*Math.PI/180);
@@ -107,7 +108,7 @@ export function today(){cur=null}
 const KEYB=KEY+'-base',LIMIT=10000,SETTLE=3000,WAITS=[2,4,8,16,30,60];
 const FULL='This browser has no room left, so your latest words are only on this open page. Save a copy in Settings before you close it.';let room=true;
 const FAIL='That did not save. Your words are kept on this device. It will try again by itself.',WAIT='Not saved yet. Your words are kept on this device until the store answers.',OFFL='You are offline. Your words are kept on this device, and will be saved when you are back.',TWICE='One of your notes was also changed on another device. Both versions are kept in its box, one below the other.';
-let B={},going={},fail={},redo=0,live=false,okAt=0,twice='',twiceSeen=false,shown={};try{B=JSON.parse(localStorage.getItem(KEYB))||{}}catch{}
+let B={},going={},fail={},redo=0,live=false,okAt=0,twice='',twiceSeen=false,shown={};try{B=JSON.parse(kept_.getItem(KEYB))||{}}catch{}
 for(const i in B){if(!dirty[i])delete B[i];else for(const k in B[i])if(dirty[i][k]===undefined)delete B[i][k]}
 // drafts left on this device by an earlier visit: these wait a moment longer before they may make a new document
 const carried=new Set(Object.keys(dirty)),tick=()=>performance.now();

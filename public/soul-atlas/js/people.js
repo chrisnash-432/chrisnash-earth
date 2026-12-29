@@ -1,3 +1,4 @@
+import {shelf as kept_} from './session.js';
 // The people who walked beside you: each one a strand that comes in, winds around your own line, and goes on or goes out.
 // Beside My story it is a braid down the edge of the years; on the spiral the same strands wind around the path of your life.
 // People are documents in the practice store: {kind:'person',name,circle,spans:[{from,to,rough}],how,ids}. First names are enough.
@@ -6,7 +7,7 @@ import * as Pr from './practice.js';
 import * as Hd from './hard.js';
 import * as Mi from './mine.js';
 const {esc}=Rd,$=i=>document.getElementById(i),KEY='sag-weave-off',CIR={partner:'Partners',family:'Family',friend:'Friends'},ONE={partner:'Partner',family:'Family',friend:'Friend'},HUE={partner:['#ff9c86','#ffc37d','#f790b4','#e6a4ff','#ff8f6b','#f9b8a0','#d98cd0','#ffb1cf'],family:['#ffe08a','#d8c48a','#f0d0a8'],friend:['#7fd8c0','#8ec5e6','#a4d68c','#6fb7d9','#b5c7ff','#5fc9a8','#c9dd8a','#9ab4e8','#8fe0e0']};
-let C=null,off=new Set,pick='',grid=0;try{off=new Set(JSON.parse(localStorage.getItem(KEY))||[])}catch{}
+let C=null,off=new Set,pick='',grid=0;try{off=new Set(JSON.parse(kept_.getItem(KEY))||[])}catch{}
 const now=()=>{const d=new Date;return d.getFullYear()+d.getMonth()/12+d.getDate()/365},names=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L.at(-1),pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`,val=(i,f)=>String(Pr.val(i,f)??'');
 let memo=null;const RK={partner:0,family:1,friend:2};const fresh=()=>{memo=null;grid++};
 // everyone, in the order they came in, each with a colour and a place in the braid that nobody else holds at the same time
@@ -65,8 +66,8 @@ function one(id){const p=people().find(q=>q.id===id);if(!p)return'<h2>Not found<
 export function init(c){C=c;Object.assign(c.V,{wv:all,pe:one});const lib=$('lib'),write=(id,o)=>{Pr.also(id,o);const [k]=Object.keys(o);Pr.set(id,k,o[k]);fresh()};
   lib.addEventListener('click',async e=>{const s=e.target.closest('.wvs');if(s){const T=s.parentNode,y=e.clientY-T.getBoundingClientRect().top,q=(T._at||[]).filter(r=>r[1]<=y).at(-1)||T._at?.[0];if(q)Rd.show('wv:'+Math.floor(q[0]+1e-6));return}
     const b=e.target.closest('[data-wv]');if(!b)return;const [a,x]=b.dataset.wv.split('|'),on=Rd.get().trail.at(-1)==='li';
-    if(a==='circle'){off.has(x)?off.delete(x):off.add(x);pick='';grid++;try{localStorage.setItem(KEY,JSON.stringify([...off]))}catch{}b.setAttribute('aria-pressed',!off.has(x));document.querySelector('#wvc summary').innerHTML=lab();paint()}
-    if(a==='pick'){pick=x;grid++;if(on){$('wvc').outerHTML=chips();$('wvc').open=true;$('wvc').querySelector('summary').focus();paint()}else{const p=people().find(q=>q.id===x);Rd.show('li');p&&C.fly(p.a)}}
+    if(a==='circle'){off.has(x)?off.delete(x):off.add(x);pick='';grid++;try{kept_.setItem(KEY,JSON.stringify([...off]))}catch{}b.setAttribute('aria-pressed',!off.has(x));document.querySelector('#wvc summary').innerHTML=lab();paint()}
+    if(a==='pick'){pick=x;grid++;if(on){$('wvc').outerHTML=chips();$('wvc').open=true;$('wvc').querySelector('summary').focus();paint()}else{const p=people().find(q=>q.id===x);C.journey();p&&C.fly(p.a)}}
     if(a==='more'){const L=lib.querySelectorAll('.pes'),n=L[L.length-1].cloneNode(true);n.querySelectorAll('input').forEach(i=>i.type==='checkbox'?i.checked=false:i.value='');L[L.length-1].after(n);n.querySelector('input').focus()}
     if(a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete them for good';return}try{await Mi.out(x)}catch{b.dataset.sure='';b.textContent='That did not work. Try again in a moment.';return}if(pick===x)pick='';fresh();Rd.show('wv')}});
   lib.addEventListener('submit',e=>{const f=e.target;if(f.id!=='pef')return;e.preventDefault();const say=t=>$('pesay').textContent=t,n=$('pen').value.trim(),S=[...f.querySelectorAll('.pes')].map(q=>{const v=c=>q.querySelector(c).value.trim();return{from:v('.pea'),...(v('.peb')&&{to:v('.peb')}),...(q.querySelector('.per').checked&&{rough:true})}}).filter(s=>s.from);

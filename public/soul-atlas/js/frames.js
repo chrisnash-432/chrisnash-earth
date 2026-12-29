@@ -1,9 +1,10 @@
+import {shelf as kept_} from './session.js';
 // My chart in three frames. The planets stay where they are, and only the ring of names behind them turns.
 // One frame at a time on one ring. The sums are in zodiac.js.
 import {FRAME,ayanamsa,sign,spans,frames} from './zodiac.js';
 const KEY='sag-frame',R=Math.PI/180,m=a=>((a%360)+360)%360,turn=a=>m(a+180)-180;
-export let at='tropical';try{const v=localStorage.getItem(KEY);if(FRAME[v])at=v}catch{}
-export const pick=f=>{if(!FRAME[f])return;at=f;try{localStorage.setItem(KEY,f)}catch{}};
+export let at='tropical';try{const v=kept_.getItem(KEY);if(FRAME[v])at=v}catch{}
+export const pick=f=>{if(!FRAME[f])return;at=f;try{kept_.setItem(KEY,f)}catch{}};
 const SHORT={tropical:'Seasons',sidereal:'Stars',stars:'Real sky'};
 const SAY={tropical:'Seasonal zodiac, also called tropical. It is counted from the March equinox. Every reading here uses it.',
   sidereal:d=>`Star zodiac, also called sidereal, by the Lahiri setting. The same twelve equal parts, pinned to the stars. When you were born it stood ${ayanamsa(d).toFixed(1)} degrees from the seasons.`,

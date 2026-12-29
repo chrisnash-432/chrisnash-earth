@@ -1,3 +1,4 @@
+import {shelf as kept_} from './session.js';
 import {use as store_} from './local.js';
 import {put as hold} from './safe.js';
 // Tell your story: three ways in (tell, be guided, bring old pages) and one place where it all lands.
@@ -15,7 +16,7 @@ export const INNER={feeling:['Feeling','#f5a9c0'],belief:['Belief','#ffb765'],dr
 export const kept=()=>inner;let C=null,db=null,st='wait',story=[],inner=[],sample=null,mic=null,pics=null;
 let ctl=null,hear=false,partial='',base='',saving=Promise.resolve();
 let W={text:'',when:'',keep:false,files:[],tray:[],src:'',done:'',busy:''};
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d){W.text=d.text||'';W.when=d.when||''}}catch{}
+try{const d=JSON.parse(kept_.getItem(KEY));if(d){W.text=d.text||'';W.when=d.when||''}}catch{}
 const keep=()=>hold(KEY,JSON.stringify({text:W.text,when:W.when}));
 const id=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const here=k=>L().open&&(Rd.get().trail.at(-1)||'').startsWith(k),paint=()=>C.redraw();
@@ -111,7 +112,7 @@ function home(){if(!C.ctx().own)return'<h2>Tell your story</h2><p>Add your birth
   <section class="way"><h3>Add from the inner world</h3><p>A feeling, a dream, an idea or a question that was alive in you.</p><button class="big" data-k="iw">Inner and outer</button></section>
   ${wait.length?`<h3>Waiting for you</h3><ul class="lst">${wait.map(s=>`<li><button data-st="resume|${s.id}"><time>${s.tray.filter(f=>!f.gone).length}</time><span>${esc(s.title||'Pages')}</span></button></li>`).join('')}</ul>`:''}
   ${story.length?`<details class="mre"><summary>Pages you have brought, ${story.length}</summary><ul class="lst">${story.slice().sort((a,b)=>(b.at||0)-(a.at||0)).map(s=>`<li><button data-k="st:p-${esc(s.id)}"><time>${s.at?new Date(s.at).getFullYear():''}</time><span>${esc(s.title||'Pages')}${s.full?'<small>The full words are kept</small>':''}</span></button></li>`).join('')}</ul></details>`:''}
-  <p class="note">What you add stays in this browser, on this device. Nobody else can read it, and clearing your browser clears it too. Copy my story, under Inner and outer, is your way to keep it.</p>`}
+  <p class="note">What you add stays in this browser. To keep a copy of your own, look in Settings.</p>`}
 // one set of pages that was brought: what is stored of it, shown, and a way to delete it
 function brought(i){const s=story.find(q=>q.id===i);if(!s)return'<h2>Not found</h2><div class="wnav"><button data-k="st">Ways to tell it</button></div>';const w=(s.tray||[]).filter(f=>!f.gone).length;
   return`<h2>${esc(s.title||'Pages')}</h2><p class="ld">${s.at?'Brought on '+new Date(s.at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.':''}${s.when?' Written around '+esc(s.when)+'.':''}</p><p>${w?`${pl(w,'thing')} found in it ${w===1?'is':'are'} still waiting for you.`:'Nothing from it is waiting.'} ${s.full?'You asked for the full words to be kept. They are below, as you gave them.':'The full words were not kept.'}</p>${w?`<button class="big" data-st="resume|${esc(s.id)}">Look through what was found</button>`:''}${s.full?`<div class="ltr">${esc(s.full)}</div><div class="acts"><button data-st="pfull|${esc(s.id)}">Delete the full words only</button></div>`:''}<div class="acts"><button data-st="pdel|${esc(s.id)}">Delete these pages</button></div><p class="note">Deleting removes what is stored of these pages, and the finds still waiting in them. What you already kept on your map stays.</p><div class="wnav"><button data-k="st">Ways to tell it</button></div>`}

@@ -2,6 +2,7 @@
 // Plan ahead (pn), one seed (am), lessons from chapters and relationships (ls), and the long threads of a life (th).
 // Everything is a document in the practice store, so it saves as you write and only the owner can read it.
 import * as K from './sky.js';
+import {under,hit} from './wheel.js';
 import * as Rd from './readings.js';
 import * as Pr from './practice.js';
 import * as Mp from './map.js';
@@ -23,7 +24,7 @@ function span(r,t){const d=new Date(t),y=d.getFullYear(),m=d.getMonth();
   if(r==='week'){const a=mid(y,m,d.getDate()-(d.getDay()+6)%7),e=new Date(a);return{a,b:mid(e.getFullYear(),e.getMonth(),e.getDate()+7),n:`Week of ${dm(a)}`}}
   if(r==='month')return{a:mid(y,m,1),b:mid(y,m+1,1),n:D(t,{month:'long',year:'numeric'})};
   if(r==='moon'){const q=Pr.moonAt(t).q,a=day0(q[0]),b=day0(q[4]);return t<b?{a,b,n:`Moon of ${dm(a)}`,q}:span('moon',q[4]+DAY)}
-  if(r==='season'){const L=[y-1,y,y+1].flatMap(q=>Rd.seasons(q).map((s,i)=>[day0(s),i])),k=L.findLastIndex(s=>s[0]<=t),N=C.ctx().la<0?['Autumn','Winter','Spring','Summer']:['Spring','Summer','Autumn','Winter'];return{a:L[k][0],b:L[k+1][0],n:`${N[L[k][1]]} ${new Date(L[k][0]).getFullYear()}`}}
+  if(r==='season'){const L=[y-1,y,y+1].flatMap(q=>Rd.begins(q)),k=L.findLastIndex(s=>s[0]<=t),N=C.ctx().la<0?['Autumn','Winter','Spring','Summer']:['Spring','Summer','Autumn','Winter'];return{a:L[k][0],b:L[k+1][0],n:`${N[L[k][1]]} ${new Date(L[k][0]).getFullYear()}`}}
   if(r==='year')return{a:mid(y,0,1),b:mid(y+1,0,1),n:String(y)};
   const q=Rd.RH.nine(t);return{a:day0(q.from),b:day0(q.to),n:`${q.y} to ${q.y+8}`,s:q.y}}
 const words=p=>`${full(p.a)} to ${full(p.b-DAY)}`,step=(r,k)=>{const p=span(r,cur.t);return k>0?p.b+DAY/2:p.a-DAY/2},label=a=>a.years===0?'One day, further off':a.years?`By ${D(noon(a.to),{month:'long',year:'numeric'})}`:a.from?`${a.rhythm&&R[a.rhythm]?span(a.rhythm,noon(a.from)).n:full(noon(a.from))}`:'Seed box';
@@ -35,6 +36,8 @@ export const now=()=>aims().filter(a=>open_(a)&&phase(a)>=0&&phase(a)<4),due=()=
 // planets meeting, squaring or facing one another in the shared sky, found by scanning and then halving down to the hour
 const SL=['Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'],seen={};
 function meets(p,wide){const k=wide+'|'+p.a;if(seen[k])return seen[k];const o=[],st=(wide===2?12:2)*DAY,N=wide===2?SL.slice(2):SL,L=t=>N.map(n=>K.lon(n,t));let t=p.a,a=L(t);while(t<p.b){const u=Math.min(t+st,p.b),b=L(u);for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++)for(const g of wide===2||SL.indexOf(N[i])<2?[0]:[0,90,-90,180]){const x=K.wrap(a[i]-a[j]-g),y=K.wrap(b[i]-b[j]-g);if((x<0)===(y<0)||Math.abs(x-y)>40)continue;let q=t,z=u;for(let n=0;n<14;n++){const m=(q+z)/2;(K.wrap(K.lon(N[i],m)-K.lon(N[j],m)-g)<0)===(x<0)?q=m:z=m}o.push([z,`${N[i]} ${Rd.Voice.verb(Math.abs(g))} ${N[j]}`])}t=u;a=b}return seen[k]=o}
+// the slow planets only, for the year circle
+export const shared=(a,b)=>meets({a,b},1).filter(q=>SL.slice(2).some(n=>q[1].startsWith(n)));
 export function dates(p,wide){const o=[],own=C.ctx().own,y0=new Date(p.a).getFullYear(),y1=new Date(p.b-1).getFullYear(),add=(t,k,x,go)=>{if(t>=p.a&&t<p.b)o.push({t,k,x,go})};
   if(wide<2)for(let y=y0;y<=y1;y++){Rd.seasons(y).forEach((t,i)=>add(t,'sun',i%2?'Solstice':'Equinox','ry'));YR.ecl(y).forEach(e=>add(e[0],'sun',`Eclipse of the ${e[1]}`,'now'))}
   meets(p,wide).forEach(q=>add(q[0],'sun',q[1],'now'));if(wide<2)for(let y=y0;y<=y1;y++)YR.shifts(y).filter(q=>/enters/.test(q[1])).forEach(q=>add(q[0],'sun',q[1],'p:'+q[1].split(' ')[0]));
@@ -46,10 +49,14 @@ export function dates(p,wide){const o=[],own=C.ctx().own,y0=new Date(p.a).getFul
 const MO={moon0:'<i class="m0" title="New Moon"></i>',moon1:'<i class="m1"></i>',moon2:'<i class="m2" title="Full Moon"></i>',moon3:'<i class="m3"></i>'};
 function cell(a,b,t,E,A,o={}){const L=E.filter(e=>e.t>=a&&e.t<b),n=Date.now(),mk=L.filter(e=>MO[e.k]).map(e=>MO[e.k]).join(''),dots=[L.some(e=>e.k==='hit')&&'hit',L.some(e=>e.k==='sun')&&'sun',L.some(e=>e.k==='own')&&'own',A.some(x=>noon(x.from)>=a&&noon(x.from)<b)&&'aim',o.wrote&&'wrote'].filter(Boolean),say=[...L.map(e=>e.x),...A.filter(x=>noon(x.from)>=a&&noon(x.from)<b).map(x=>'Planted: '+x.title)].join(', ');
   return`<button data-pl="${o.go}" class="${n>=a&&n<b?'now ':''}${o.off?'off':''}"${o.on?' aria-pressed="true"':''} aria-label="${esc(o.say+(say?'. '+say:''))}"><b>${t}</b><span class="mm">${mk}</span><span class="dd">${dots.map(d=>`<i class="${d}"></i>`).join('')}</span></button>`}
-function grid(p,E){const A=aims().filter(a=>a.from),r=cur.r,o=[];
+let ring=null,flip=null;export const useFlip=f=>flip=f;export const useRing=f=>ring=f;
+// Year and Season are drawn on the year circle that Homebase uses. A tap on it opens the month, or the week
+function circle(p){const r=cur.r,a=r==='year'?iso(p.a+DAY/2):iso((p.a+p.b)/2-182*DAY),b=r==='year'?iso(p.b+DAY/2):iso((p.a+p.b)/2+183*DAY),A=aims().filter(x=>x.from&&x.state!=='let'&&x.to>=a&&x.from<b).sort((x,y)=>x.from<y.from?-1:1),k=A.filter(x=>x.from<=iso(p.b-DAY/2)&&x.to>=iso(p.a+DAY/2)).length,E=dates({a:day0(noon(a)),b:day0(noon(b))},1).filter(e=>e.k==='own'),n=Math.round((p.b-p.a)/DAY),d=Math.floor((Date.now()-p.a)/DAY)+1;
+  return ring({a,b,lit:r==='season'?[iso(p.a+DAY/2),iso(p.b+DAY/2)]:null,seeds:A,marks:E.map(e=>({day:iso(e.t),c:e.k==='hit'?'var(--lil2,#b78cff)':'var(--rose,#f5a9c0)'})),mid:[r==='season'?p.n.split(' ')[0]:p.n,k?pl(k,'seed'):r==='season'?d>0&&d<=n?`day ${d} of ${n}`:`${n} days`:'no seeds yet'],label:esc(`${p.n} on the circle of the year. ${pl(k,'seed')}. Each month name opens that month`),go:k=>'zoom|month|'+(noon(k)+2*DAY)})}
+function grid(p,E){const A=aims().filter(a=>a.from),r=cur.r,o=[];if(r==='year'&&ring)return circle(p);
   if(r==='week'||r==='month'||r==='moon'){const s=new Date(p.a);let a=mid(s.getFullYear(),s.getMonth(),s.getDate()-(s.getDay()+6)%7);while(a<p.b){for(let i=0;i<7;i++){const b=next(a),k=iso(a+DAY/2);o.push(cell(a,b,new Date(a+DAY/2).getDate(),E,A,{go:'day|'+k,off:a<p.a||a>=p.b,on:cur.day===k,say:full(a+DAY/2),wrote:has('day-'+k,'note')}));a=b}}
     return`<div class="cal d7" role="group" aria-label="Days">${['M','T','W','T','F','S','S'].map(d=>`<small aria-hidden="true">${d}</small>`).join('')}${o.join('')}</div>`}
-  if(r==='season'){for(let a=span('week',p.a+DAY/2).a;a<p.b;){const q=span('week',a+DAY/2);o.push(cell(q.a,q.b,dm(q.a),E,A,{go:'zoom|week|'+q.a,say:q.n}));a=q.b}return`<div class="cal c4" role="group" aria-label="Weeks">${o.join('')}</div>`}
+  if(r==='season'){for(let a=span('week',p.a+DAY/2).a;a<p.b;){const q=span('week',a+DAY/2);o.push(cell(q.a,q.b,dm(q.a),E,A,{go:'zoom|week|'+q.a,say:q.n}));a=q.b}return`${ring?circle(p):''}<div class="cal c4 wks" role="group" aria-label="Weeks">${o.join('')}</div>`}
   if(r==='year'){const y=new Date(p.a).getFullYear();for(let m=0;m<12;m++)o.push(cell(mid(y,m,1),mid(y,m+1,1),D(mid(y,m,2),{month:'short'}),E,A,{go:'zoom|month|'+mid(y,m,2),say:D(mid(y,m,2),{month:'long',year:'numeric'})}));return`<div class="cal c4" role="group" aria-label="Months">${o.join('')}</div>`}
   for(let k=0;k<9;k++){const a=mid(p.s+k,0,1),b=mid(p.s+k+1,0,1);o.push(cell(a,b,`${p.s+k}`,E,A,{go:'zoom|year|'+(a+20*DAY),say:`${p.s+k}, year ${k+1} of nine`}).replace('<span class="mm"></span>',`<span class="mm">${k+1}</span>`))}return`<div class="cal c3" role="group" aria-label="The nine years">${o.join('')}</div>`}
 
@@ -72,7 +79,7 @@ export function view(){const own=C.ctx().own;if(!own&&cur.r==='nine')cur.r='year
   ${W.length?`<section class="duo"><h3>Ready to look back on</h3>${W.slice(0,4).map(row).join('')}</section>`:''}
   <div class="rh" role="group" aria-label="Size of time">${Object.entries(R).filter(([k])=>own||k!=='nine').map(([k,n])=>`<button data-pl="r|${k}" aria-pressed="${k===r}">${k==='nine'?'Nine':n}</button>`).join('')}</div>
   <div class="yh pnh"><button data-pl="go|-1" aria-label="Before">‹</button><h2>${p.n}</h2><button data-pl="go|1" aria-label="After">›</button></div><p class="note ctr">${words(p)}.${is?'':' <button class="lk" data-pl="today">Back to now</button>'}</p>
-  ${grid(p,E)}<p class="leg">${[['hit','Your chart',E.some(e=>e.k==='hit')],['sun','The shared sky',E.some(e=>e.k==='sun')],['own','Your dates',E.some(e=>e.k==='own')],['aim','Seeds',here.length||inside.length],['wrote','You wrote',!w&&Pr.all().some(([i,d])=>i.startsWith('day-')&&i.slice(4)>=a0&&i.slice(4)<=b0&&String(d.note||'').trim())]].filter(q=>q[2]).map(q=>`<span><i class="${q[0]}"></i>${q[1]}</span>`).join('')}</p>
+  ${grid(p,E)}<p class="leg">${[['hit','Your chart',E.some(e=>e.k==='hit')],['sun','The shared sky',r!=='year'&&E.some(e=>e.k==='sun')],['own','Your dates',E.some(e=>e.k==='own')],['aim','Seeds',here.length||inside.length],['wrote','You wrote',!w&&Pr.all().some(([i,d])=>i.startsWith('day-')&&i.slice(4)>=a0&&i.slice(4)<=b0&&String(d.note||'').trim())]].filter(q=>q[2]).map(q=>`<span><i class="${q[0]}"></i>${q[1]}</span>`).join('')}</p>
   ${on?`<div class="wnav"><h3>${D(noon(cur.day),{weekday:'long',day:'numeric',month:'long'})}</h3><button class="lk" data-pl="open|${cur.day}">Open the day</button></div>${Sg.row(cur.day)}`:''}
   ${X.length?`<details class="mre"${on||cur.all?' open':''}><summary>${pl(X.length,'date')} ${on?'on this day':'to know about'}</summary><ul class="lst pd">${X.slice(0,r==='year'&&!cur.all?14:99).map(e=>`<li><button data-k="${esc(e.go)}"><time>${w===2?D(e.t,{month:'short',year:'numeric'}):dm(e.t)}</time><span>${esc(e.x)}</span></button></li>`).join('')}</ul>${r==='year'&&X.length>14&&!cur.all?`<button class="lk" data-pl="all">Show all ${X.length}</button>`:''}</details>`:''}
   ${here.length?`<h3>Planted here</h3>${here.map(row).join('')}`:''}${inside.length?`<h3>Smaller seeds inside</h3>${inside.map(row).join('')}`:''}${above.length?`<h3>Growing around it</h3>${above.map(row).join('')}`:''}
@@ -129,8 +136,11 @@ export const plant=o=>save(uid('aim-'),{kind:'aim',type:'intention',state:'open'
 export function init(c){C=c;Object.assign(c.V,{pn:view,am:seed,ls:learn,th:weave});Ft.init(c,{aims,use:useDay,title:()=>draft?.title||'',area:()=>draft?.area||''});
   // the compass plants its intentions here, so that they are ordinary seeds
   Cm.init(c,{aims,row,start:d=>{draft=d;go('pn');$('sowh')?.scrollIntoView()},plant:(o,r)=>save(uid('aim-'),{kind:'aim',state:'open',made:iso(Date.now()),...(/^y\d$/.test(r)?far(+r[1]):put({},span(r,Date.now()),r)),...Object.fromEntries(Object.entries(o).filter(q=>q[1]))})});const lib=$('lib');
+  lib.addEventListener('keydown',e=>{const t=e.target.closest?.('text[data-pl],g[data-pl]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
   lib.addEventListener('click',async e=>{const b=e.target.closest('[data-pl]');if(!b)return;const [a,x,y]=b.dataset.pl.split('|'),re=()=>{const s=$('ltext').scrollTop;Rd.show('pn',1);$('ltext').scrollTop=s;lib.querySelector(`[data-pl="${CSS.escape(b.dataset.pl)}"]`)?.focus({preventScroll:true})};
     if(a==='r'){cur.r=x;cur.day='';re()}
+    if(a==='sky'||a==='your'){flip?.(a==='your');re()}
+    if(a==='mine')return;if(a==='ring'){const H=hit(e,b);if(H.length)return go('ev:'+H[0]);const i=under(e,b);if(i<0)return;const t=noon(b.dataset.a)+i*DAY,q=span(cur.r,cur.t);if(cur.r==='year'){cur.r='month';cur.t=t}else if(t>=q.a&&t<q.b){cur.r='week';cur.t=t}else cur.t=t;cur.day='';re();$('lib').querySelector('.rh [aria-pressed=true]')?.focus({preventScroll:true})}
     if(a==='go'){cur.t=step(cur.r,+x);cur.day='';re()}
     if(a==='today'){cur.t=Date.now();cur.day='';re()}
     if(a==='all'){cur.all=1;re()}

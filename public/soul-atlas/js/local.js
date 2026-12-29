@@ -1,3 +1,5 @@
+import {now} from './session.js';
+import * as Box from './bodybox.js';
 // The gift edition keeps everything in this browser. This file stands in for the store the app was first written for.
 import {unsaved,close,closed} from './safe.js';
 const P='soul-atlas-gift/',subs=[];let works=false;
@@ -42,6 +44,6 @@ export async function unpack(c,all){const was=await packed(),pics=new Map(Object
 // everything this app has written, and nothing else
 const sweep=()=>{for(const k of Object.keys(localStorage))if(/^(soul-atlas-gift|sag-)/.test(k))localStorage.removeItem(k)};
 // other open tabs still hold the old words, and would write them back. They stop writing and open again
-let line=null;try{line=new BroadcastChannel('soul-atlas-gift');line.onmessage=()=>{close();location.reload()}}catch{}
+let line=null;try{line=new BroadcastChannel('soul-atlas-gift');line.onmessage=()=>{if(now())return;close();location.reload()}}catch{}
 const hail=t=>{try{line?.postMessage(t)}catch{}};
-export async function wipe(){close();sweep();hail('cleared');addEventListener('pagehide',sweep);try{await wait(shelf().clear())}catch{}}
+export async function wipe(){close();sweep();const bx=Box.drop('me').catch(()=>{});hail('cleared');addEventListener('pagehide',sweep);try{await wait(shelf().clear())}catch{}await bx}
