@@ -208,6 +208,15 @@ export const sections: Record<string, Section[]> = {
       ]
     },
     {
+      id: 'good-for-the-planet', title: 'Is AI good for the planet?',
+      body: [
+        'Time will tell, and it will depend on what we use it for. The costs are real: electricity, water for cooling, minerals for the hardware, power gathered into few hands, and work displaced faster than people can adapt. I share many of these concerns.',
+        'AI is being built whether or not people who care for land take part. If we stay out of it, the footprint barely shrinks, and somebody else decides what it is for.',
+        'A kilowatt-hour costs the planet the same whether it makes another advert or helps a restoration team decide where to plant next season. So I look for the uses that clearly earn their footprint. Where have you seen one, and where have you not?'
+      ],
+      link: ['Read the whole post on LinkedIn', 'https://www.linkedin.com/feed/update/urn:li:activity:7513962040353251328']
+    },
+    {
       id: 'rules', title: 'The rules come before the tools',
       body: [
         'Technology can take from a place as easily as any other industry. So a few things are settled first.',

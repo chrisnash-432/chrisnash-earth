@@ -145,7 +145,8 @@ export const landscapes: Landscape[] = [
         body: [
           'Greenpop has a good name for one kind of celebration: a festival of action. People come together for a few days of music, food, talks and workshops, and in the middle of it everybody goes out to plant trees.',
           'In October 2022 the Eden Festival of Action came to us at Kraaibosch, and planted about 1,000 trees in a day.',
-          'Reforest Fest is the longest running of them. It began in 2011 and is held at Bodhi Khaya, near Gansbaai. On the Saturday morning the music pauses, and people plant between 5,000 and 10,000 indigenous trees for the forest in the Uilenkraal valley. The next one is in 2028.',
+          'Reforest Fest is the longest running of them. It began in 2011 and is held at Bodhi Khaya, near Gansbaai. On the Saturday morning the music pauses, and everybody plants for the forest in the Uilenkraal valley. In April 2026 more than a thousand people planted 8,327 trees in one morning. That year it also won gold at the Eco-Logic Awards. The next one is in 2028.',
+          'In 2025 I facilitated an international group of restoration practitioners there, with the G20 Global Land Initiative. We looked at how a festival of action could grow in other countries.',
           'For me this is what a regenerative culture can look like for a few days: work, food and music in the same field. What would your valley stop work to celebrate?'
         ],
         links: [['Reforest Fest', 'https://www.greenpop.org/reforest-fest'], ['Greenpop’s festivals and events', 'https://www.greenpop.org/our-work/events']],

@@ -231,7 +231,7 @@ export const projects: Project[] = [
       { title: 'Measure the before', text: 'We set no baseline at the start, and it was the biggest limit on what we could show at the end. Ask about safety, work and food too.' },
       { title: 'Invest in people as well as places', text: 'The course came from seeing that skills and confidence outlive any lawn. Two of the partners now mentor each other.' }
     ],
-    threads: ['urban-greening', 'regenerative-leadership', 'syntropic-agroforestry'], links: [['Read the full report', 'https://hgzreport.greenpop.org']]
+    threads: ['urban-greening', 'regenerative-leadership', 'syntropic-agroforestry'], links: [['Read the full report', 'https://hgzreport.greenpop.org'], ['My post about the ten partners', 'https://www.linkedin.com/feed/update/urn:li:activity:7471852372944642048']]
   },
   {
     slug: 'forests-for-life', trip: 'forests', title: 'Forests for Life', card: 'Forests for Life: four landscapes, one long commitment', tags: ['South Africa & Malawi', 'Forest'],
@@ -284,7 +284,7 @@ export const projects: Project[] = [
       { title: 'Livelihoods hold the forest', text: 'Honey, bananas and savings groups give people a reason and the means to protect the trees.' },
       { title: 'A few words can carry a landscape', text: 'People could gather around Beautiful Mulanje in a way that no project title allows.' }
     ],
-    threads: ['bioregional-strategy', 'landscape-restoration', 'regenerative-leadership', 'nature-tech']
+    threads: ['bioregional-strategy', 'landscape-restoration', 'regenerative-leadership', 'nature-tech'], links: [['My post about Mulanje', 'https://www.linkedin.com/feed/update/urn:li:activity:7470857212798660608']]
   },
   {
     slug: 'syntropic-agroforestry', trip: 'nairobi', title: 'Syntropic Agroforestry for Climate Adaptation', card: 'Growing food like a forest, in Kenya and South Africa', tags: ['Kenya', 'South Africa', 'Agroforestry'],
@@ -319,7 +319,7 @@ export const projects: Project[] = [
       { title: 'One good site before many', text: 'It is tempting to begin in several places. Depth in one makes the others possible.' },
       { title: 'Pruning is the work', text: 'These systems run on skilled hands. Plan for the labour as carefully as the species list.' }
     ],
-    threads: ['syntropic-agroforestry', 'ecological-design']
+    threads: ['syntropic-agroforestry', 'ecological-design'], links: [['My post after the workshop', 'https://www.linkedin.com/feed/update/urn:li:activity:7492189026230272000']]
   },
   {
     slug: 'matamp', trip: 'matamp', title: 'Matamp City', card: 'Matamp City: reading a whole place before building in it', tags: ['Sierra Leone', 'Baseline'],
