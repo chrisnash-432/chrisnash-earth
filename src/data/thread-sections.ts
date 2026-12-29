@@ -27,7 +27,7 @@ import forestGarden from '../assets/reels/kra-forest-garden.jpg';
 import plantingDay from '../assets/reels/kra-planting-day.jpg';
 
 export interface Figure { img: ImageMetadata; alt: string; caption: string; credit?: string; zoom?: boolean; }
-export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter' | 'chain' | 'trend')[]; film?: Film; land?: boolean; linked?: boolean; even?: boolean; }
+export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'two-ways' | 'succession' | 'matter' | 'chain' | 'trend')[]; film?: Film; land?: boolean; linked?: boolean; even?: boolean; }
 
 export const sections: Record<string, Section[]> = {
   // A project page. The facts come from the February 2019 strategy, the project's reports and the review of the organic matter model.
@@ -96,6 +96,16 @@ export const sections: Record<string, Section[]> = {
         ['Start from what is there', 'Every community already has skills, groups and ideas that work. The job is often to back them.'],
         ['Look after the people too', 'A project that wears out its team is using up the very thing it runs on.']
       ]
+    },
+    {
+      id: 'two-directions', title: 'Two directions to lead from',
+      body: [
+        'You can lead from the past towards the future: read the patterns, find the problem, fix it. You can also lead from the future back to today: picture what you would most love to see, and design the pathway from there.',
+        'I am a lot more inspired and passionate when I work from the second. Too long in the first and the work becomes one problem after another, driven by the fear of what happens if I stop.',
+        'Peter Senge wrote about this difference in 1990 and called the second one creative tension. The energy comes from the vision, and the vision has to sit beside an honest picture of how things are now. A team that only dreams will miss what is in the way.'
+      ],
+      diagrams: ['two-ways'],
+      link: ['The thinking behind this', '/topics/theory-u/#behind-it']
     },
     {
       id: 'what-wants-to-begin', title: 'Leading from what wants to begin',

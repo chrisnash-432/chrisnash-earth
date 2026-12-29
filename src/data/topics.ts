@@ -740,25 +740,40 @@ export const topics: Topic[] = [
       {
         id: 'what-is-theory-u', title: 'What is Theory U?',
         body: [
-          'Theory U is a way of leading change that Otto Scharmer and his colleagues developed at MIT. Most plans take the past and stretch it forward. This one asks a group to pause first, and to pay attention to what wants to begin. It is drawn as a U because the group goes down one side, rests at the bottom, and comes up the other.'
-        ],
-        steps: [
-          ['Go and look', 'Leave the room. See the place and the people for yourself, before you decide what is wrong with them.'],
-          ['Let go', 'Put down the plan you arrived with, even if it is a good one.'],
-          ['Be still', 'Ask what this moment needs from us. A quiet walk can hold this better than a meeting.'],
-          ['Try it', 'Make a small, rough version soon, while people are still warm.'],
-          ['Grow it', 'Keep what works, and let it find its place in ordinary life.']
+          'Theory U is a way of leading change that Otto Scharmer and colleagues developed at MIT. Most plans take the past and stretch it forward. This one asks a group to pause first, and to pay attention to what wants to begin. It is drawn as a U because the group goes down one side, rests at the bottom, and comes up the other.',
+          'Scharmer calls the five parts of the journey movements, and the names in the drawing are Scharmer’s own. The first, co-initiating, begins like this: “Stop and listen to others and to what life calls you to do.” Scharmer’s own summary, linked at the foot of this page, takes you through all five.'
         ],
         diagrams: ['u']
       },
       {
-        id: 'four-ways-of-listening', title: 'Four ways of listening',
-        body: ['If you take only one thing from Theory U, take this. You can name the four at the start of a day, and invite people to try the last two.'],
+        id: 'from-the-future', title: 'Starting from the future',
+        body: [
+          'What I love most about Theory U is where it lets you begin. One way of thinking runs from the past to the future. It looks for patterns, finds the problem and tries to solve it. The other runs from the future back to the present. It is creative and imaginative. You connect with the future you would most love to see, and then design the pathway back from there.',
+          'I feel a lot more inspired and passionate when I work from that place. The first way can turn into endless problem solving, with stress and worry underneath: if I don’t fix this, something bad is going to happen.'
+        ],
+        diagrams: ['two-ways']
+      },
+      {
+        id: 'behind-it', title: 'The work behind it, in more technical terms',
+        body: [
+          'Several people have studied this, each from their own side. The ideas and their names are theirs, and the short descriptions are mine.',
+          'They are not all the same thing. Scharmer’s practice listens for a future, and backcasting designs the way back from one. In a vision workshop I use them one after the other.'
+        ],
         steps: [
-          ['Listening for what I already think', 'I am waiting for my turn, and collecting reasons that I am right.'],
-          ['Listening for facts', 'I notice something that does not fit what I believed.'],
-          ['Listening from where you are', 'For a moment I see it through your eyes, and it surprises me.'],
-          ['Listening for what is coming', 'The room goes quiet. Something is being said that belongs to all of us.']
+          ['Learning from the emerging future', 'Otto Scharmer describes two sources of learning. One is past experience, which most of our methods are built on. The other is the future as it emerges. When a challenge is new, the first is not enough by itself.'],
+          ['Creative tension', 'Peter Senge, 1990, building on Robert Fritz. In problem solving, the energy comes from wanting to get away from something. In creative tension it comes from the vision, held next to an honest picture of how things are now.'],
+          ['Backcasting', 'John B. Robinson, 1982. A forecast carries today’s trends forward. Backcasting describes a future you want, and works back step by step to see how it could be reached from here.'],
+          ['Mental contrasting', 'Gabriele Oettingen, and a useful caution. Only dreaming about a good future can lower the effort people make. Picturing it, then the obstacles in the way, and then a plan for them, helps. A review of 21 studies in 2021 found a small to medium effect.']
+        ]
+      },
+      {
+        id: 'four-ways-of-listening', title: 'Four ways of listening',
+        body: ['If you take only one thing from Theory U, take this. The names are Scharmer’s, and the lines under them are how I explain them to a group. You can name the four at the start of a day, and invite people to try the last two.'],
+        steps: [
+          ['Downloading', 'I am waiting for my turn, and collecting reasons that I am right.'],
+          ['Factual listening', 'I notice something that does not fit what I believed.'],
+          ['Empathic listening', 'For a moment I see it through your eyes, and it surprises me.'],
+          ['Generative listening', 'The room goes quiet. Something is being said that belongs to all of us.']
         ]
       },
       {
@@ -791,7 +806,13 @@ export const topics: Topic[] = [
     open: 'What might we hear, if the river and the forest were part of the circle too?',
     sources: [
       ['My own workshops, and my training with Ubuntu.Lab, 2024 to 2025.'],
-      ['The four ways of listening and the five steps: Otto Scharmer and the Presencing Institute, in my own plain words', 'https://www.u-school.org/'],
+      ['The five movements and the quotation: C. Otto Scharmer, Addressing the Blind Spot of Our Time, an executive summary of Theory U: Leading from the Future as It Emerges, Society for Organizational Learning, 2007', 'https://mitsloan.mit.edu/shared/ods/documents?PublicationDocumentID=10093'],
+      ['The four kinds of listening: C. Otto Scharmer, Leading from the Future, The Systems Thinker', 'https://thesystemsthinker.com/leading-from-the-future-a-new-social-technology-for-our-times/'],
+      ['Two sources of learning: Otto Scharmer, from an excerpt of Theory U, quoted by Eugene Eric Kim, 2007', 'https://eekim.com/2007/04/otto-scharmers-theory-u/'],
+      ['Creative tension: Peter M. Senge, The Leader’s New Work: Building Learning Organizations, MIT Sloan Management Review, 1990', 'https://sloanreview.mit.edu/?p=2600'],
+      ['Backcasting, and John B. Robinson’s part in it: Wikipedia', 'https://en.wikipedia.org/wiki/Backcasting'],
+      ['Mental contrasting: Wang, Wang and Gai, Frontiers in Psychology, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892'],
+      ['Tools and courses: the u-school, by the Presencing Institute', 'https://www.u-school.org/'],
       ['A critical view: Stefan Kühl, 2020, The Blind Spots in Theory U, Journal of Change Management', 'https://core.ac.uk/download/288492175.pdf']
     ],
     projects: ['syntropic-agroforestry', 'mulanje'], threads: ['regenerative-leadership', 'ecovillage-design'],

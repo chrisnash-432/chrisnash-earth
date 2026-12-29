@@ -1,7 +1,7 @@
 ---
 import { journey } from '../data/journey';
 // The drawings on the thread pages. Real text throughout, so they read aloud and resize.
-interface Props { kind: 'loop' | 'growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter' | 'chain' | 'trend'; }
+interface Props { kind: 'loop' | 'growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'two-ways' | 'succession' | 'matter' | 'chain' | 'trend'; }
 const { kind } = Astro.props;
 // After "Holistic Organic Matter Management Model", March 2019: [stage, in a word, processes, products]
 // Each process sits beside what it makes: [stage, in a word, why it matters, [process, product][]]
@@ -82,9 +82,10 @@ const ways = [
 ];
 // Five points on the U: [name, x, y, label x, label y, anchor]
 const u: [string, number, number, number, number, string][] = [
-  ['Go and look', 170, 70, 144, 77, 'end'], ['Let go', 183, 205, 157, 212, 'end'], ['Be still', 300, 315, 300, 366, 'middle'],
-  ['Try it', 417, 205, 443, 212, 'start'], ['Grow it', 430, 70, 456, 77, 'start']
+  ['Co-initiating', 170, 70, 144, 77, 'end'], ['Co-sensing', 183, 205, 157, 212, 'end'], ['Presencing', 300, 315, 300, 366, 'middle'],
+  ['Co-creating', 417, 205, 443, 212, 'start'], ['Co-evolving', 430, 70, 456, 77, 'start']
 ];
+// The names of the movements are Otto Scharmer's own, word for word (Chris, December 2026).
 // [who, first period, last period, what they do]
 const seasons = ['First season', 'Years 1 to 3', 'Years 3 to 10', 'After that'];
 const turns: [string, number, number, string][] = [
@@ -196,14 +197,28 @@ const sides: [string, string, string[]][] = [
 
 {kind === 'u' && (
   <figure class="d-card d-u">
-    <h3>The five steps, drawn as a U</h3>
-    <svg viewBox="0 0 600 385" role="img" aria-label="A curve shaped like the letter U. Down the left side: go and look, then let go. At the bottom: be still. Up the right side: try it, then grow it.">
+    <h3>The five movements of Theory U</h3>
+    <svg viewBox="-50 0 700 385" role="img" aria-label="A curve shaped like the letter U. Down the left side: co-initiating, then co-sensing. At the bottom: presencing. Up the right side: co-creating, then co-evolving.">
       <path d="M170 70 C170 230 200 315 300 315 S430 230 430 70" />
-      {u.map(([name, x, y, lx, ly, a]) => <><circle cx={x} cy={y} r="13" class:list={[name === 'Be still' && 'rest']} /><text x={lx} y={ly} text-anchor={a}>{name}</text></>)}
-      <text x="300" y="130" text-anchor="middle" class="q">What wants</text>
-      <text x="300" y="158" text-anchor="middle" class="q">to begin?</text>
+      {u.map(([name, x, y, lx, ly, a]) => <><circle cx={x} cy={y} r="13" class:list={[name === 'Presencing' && 'rest']} /><text x={lx} y={ly} text-anchor={a}>{name}</text></>)}
     </svg>
-    <figcaption>After Otto Scharmer’s Theory U, in my own words.</figcaption>
+    <figcaption>The movements, as Otto Scharmer names them in Theory U: Leading from the Future as It Emerges, 2007.</figcaption>
+  </figure>
+)}
+
+{kind === 'two-ways' && (
+  <figure class="d-card d-u d-ways">
+    <h3>Two directions to work from</h3>
+    <svg viewBox="0 0 640 300" role="img" aria-label="A line with three points: past, now, and the future. An arrow runs from the past to now, marked patterns and problems. Another runs from the future back to now, marked imagination and pathways.">
+      <path class="base" d="M60 200 H580" />
+      <path d="M72 178 C130 90 235 90 296 168" /><path d="M296 168 l-3 -21 M296 168 l-21 -5" />
+      <path class="back" d="M568 178 C510 90 405 90 344 168" /><path class="back" d="M344 168 l3 -21 M344 168 l21 -5" />
+      <circle cx="60" cy="200" r="13" /><circle cx="320" cy="200" r="13" /><circle cx="580" cy="200" r="13" class="rest" />
+      <text x="46" y="250">Past</text><text x="320" y="250" text-anchor="middle">Now</text><text x="594" y="250" text-anchor="end">The future</text>
+      <text x="180" y="50" text-anchor="middle" class="q">Patterns</text><text x="180" y="80" text-anchor="middle" class="q">and problems</text>
+      <text x="460" y="50" text-anchor="middle" class="q">Imagination</text><text x="460" y="80" text-anchor="middle" class="q">and pathways</text>
+    </svg>
+    <figcaption>My own drawing of the two directions.</figcaption>
   </figure>
 )}
 
