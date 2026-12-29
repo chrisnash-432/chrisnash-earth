@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { o } = Astro.props as { o: Offer };
 const others = offers.filter((x) => x.slug !== o.slug);
 const path = `/work-with-me/${o.slug}/`;
-const link = linker(path, o.ground.links.map(([, href]) => href));
+const link = linker(path, (o.ground?.links ?? []).map(([, href]) => href));
 // Restoration work is contracted by Greenpop, so Greenpop is the provider there.
 const provider = o.slug === 'consulting-with-greenpop' ? { '@type': 'Organization', name: 'Greenpop Foundation', url: SITE.greenpop } : { '@id': `${SITE.url}/#chris` };
 const service = { '@type': 'Service', name: o.title, description: o.lead, provider, areaServed: 'Africa' };
@@ -61,6 +61,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(o.subject)}`;
 
   {o.slug === 'facilitation' && <Held />}
 
+  {o.ground && (
   <section class="work-body">
     <h2 class="h4">{o.ground.title}</h2>
     <div class="prose">
@@ -68,6 +69,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(o.subject)}`;
       <p class="btns">{o.ground.links.map(([label, href]) => <a class="btn dark" href={href}>{label} →</a>)}</p>
     </div>
   </section>
+  )}
 
   <section class="send">
     <div>

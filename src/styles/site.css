@@ -959,7 +959,7 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 @media (max-width: 560px) { .hero .tag { padding-inline: 12px; font-size: 11px; letter-spacing: .035em; } }
 
 /* What Chris has facilitated, on the Facilitation page */
-.held { padding: 120px var(--gut) 40px; }
+.held { padding: 120px var(--gut) 64px; }
 .held header { display: grid; justify-items: center; gap: 22px; margin-bottom: 72px; text-align: center; }
 .held-group { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px clamp(40px, 7vw, 110px); padding: 56px 0; border-top: 1px solid rgb(18 18 18 / .16); }
 .held-head { display: grid; align-content: start; justify-items: center; text-align: center; }
@@ -975,7 +975,7 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .held .places { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
 .held .places li { padding: 5px 12px; border: 1px solid rgb(18 18 18 / .2); border-radius: 99px; font-size: 14px; line-height: 20px; }
 @media (max-width: 900px) {
-  .held { padding: 72px var(--gut) 8px; }
+  .held { padding: 72px var(--gut) 24px; }
   .held header { margin-bottom: 48px; }
   .held-group { grid-template-columns: minmax(0, 1fr); padding: 48px 0; }
   .held ol > li { grid-template-columns: minmax(0, 1fr); }

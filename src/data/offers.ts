@@ -12,7 +12,7 @@ export interface Offer {
   slug: string; icon: string; title: string; text: string; photo: Picture; lead: string;
   facts: [string, string][]; body: string[]; servicesTitle: string; services: Service[];
   stepsTitle: string; steps: { title: string; text: string }[];
-  ground: { title: string; body: string[]; links: [string, string][] };
+  ground?: { title: string; body: string[]; links: [string, string][] };
   send: string[]; subject: string; button: string;
 }
 
@@ -110,7 +110,8 @@ export const offers: Offer[] = [
     ],
     body: [
       'Many groups meet around a problem, and leave with a longer list of problems. I like to begin somewhere else, with what people love about the place or the work, and what they would be proud to hand on.',
-      'I am trained in Theory U facilitation. In plain words, it asks a group to slow down, look honestly at what is, listen for what wants to happen, and then try something small together. I plan the day with care, and I change it when the room needs something else.'
+      'I am trained in Theory U facilitation. In plain words, it asks a group to slow down, look honestly at what is, listen for what wants to happen, and then try something small together. I plan the day with care, and I change it when the room needs something else.',
+      'I trained with Ubuntu.Lab, and took part in the first international pilot of Kincentric Leadership.'
     ],
     servicesTitle: 'What I can hold for you',
     services: [
@@ -126,14 +127,6 @@ export const offers: Offer[] = [
       { title: 'Hold the room', text: 'Everyone speaks. Quiet, walking and small groups do as much of the work as the big circle.' },
       { title: 'Write it down', text: 'You receive what the group said and decided, in its own words, while it is still warm.' }
     ],
-    ground: {
-      title: 'Where I have done this',
-      body: [
-        'In August 2025 about 45 people from around Mount Mulanje in Malawi came together for a bioregional strategy workshop. In July 2026, 28 people from 19 organisations met in Limuru, above Nairobi, to open an agroforestry programme. I convened the first and facilitated the second, through my work at Greenpop.',
-        'I trained in Theory U with Ubuntu.Lab, and took part in the first international pilot of Kincentric Leadership.'
-      ],
-      links: [['Mulanje', '/projects/mulanje/'], ['The Limuru workshop', '/projects/syntropic-agroforestry/'], ['Regenerative leadership', '/threads/regenerative-leadership/']]
-    },
     send: ['Who the group is, and how many people', 'What is alive or stuck at the moment', 'What a good outcome would look like', 'Where and when, and your budget if you have one'],
     subject: 'Facilitation', button: 'Tell me about your group'
   },
