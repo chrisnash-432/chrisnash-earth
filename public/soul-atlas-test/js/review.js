@@ -56,7 +56,7 @@ function start(y){const S=steps(y),n=S.filter(s=>s[4].some(b=>said(y,b[0]))).len
   <div class="yvt" role="group" aria-label="How long do you have?">${[['short','5 minutes','Six questions'],['long','15 minutes','Nine questions']].map(([k,t,x])=>`<button data-yv="len|${y}|${k}" aria-pressed="${(long(y)?'long':'short')===k}"><b>About ${t}</b><small>${x}</small></button>`).join('')}</div>
   <p class="ctr"><button class="big" data-k="${at(y,n?go:S[0][0])}">${!n?'Begin':go==='read'?'Read it through':'Carry on'}</button></p>
   <p class="note">At the end you choose what goes into your story, your intentions and your homebase.</p>${n?`<div class="askn"><span></span><button data-k="${at(y,'read')}">Read what you have</button><span></span></div>`:''}
-  <div class="lks"><button data-k="wa:year|0"><b>Go deeper</b><span>The same year, season by season</span></button>${O.map(q=>`<button data-k="${at(q,'start')}"><b>${q} in review</b><span>${has(q)?'Written':'Not written yet'}</span></button>`).join('')}</div></div>`}
+  <div class="lks"><button data-k="wa:year|0"><b>Go deeper</b><span>The same year, season by season</span></button><button data-k="dp"><b>Look further back</b><span>Earlier years, chapters, people and turning points</span></button>${O.map(q=>`<button data-k="${at(q,'start')}"><b>${q} in review</b><span>${has(q)?'Written':'Not written yet'}</span></button>`).join('')}</div></div>`}
 
 /* ---------- where each answer goes ---------- */
 const off={};// ticks taken away, or given, on this page
@@ -78,16 +78,16 @@ function read(y){const S=steps(y),W=S.filter(s=>s[4].some(b=>said(y,b[0]))),P=pl
   ${P.length?`<section class="yvp"><h3>Where it goes</h3><p class="note">Ticked lines are copied there. Your review stays here as it is.</p>${Object.entries(GROUP).map(([g,[t,x]])=>{const L=P.filter(p=>p.g===g);return L.length?`<h4>${t}</h4><p class="note">${x}</p><ul>${L.map(p=>`<li>${p.there?`<button class="yvd" data-k="${esc(p.there)}"><i aria-hidden="true">✓</i><span>${esc(p.t)}<small>In place. Open it</small></span></button>`:`<button role="checkbox" aria-checked="${p.on}" data-yv="tick|${y}|${esc(p.i)}"><i aria-hidden="true">${p.on?'✓':''}</i><span>${esc(p.t)}<small>${esc(p.x)}</small></span></button>`}</li>`).join('')}</ul>`:''}).join('')}
   ${n?`<p class="ctr"><button class="big" data-yv="put|${y}">Put ${n===1?'it':'them'} in place</button></p>`:''}<p class="note" id="yvo" role="status">${esc(told)}</p></section>`:''}
   ${said(y,'m17')||said(y,'m16')?`<p class="note">${said(y,'m17')?'Your word':'How you want to feel'} stands on your homebase through ${A.y}.</p>`:''}${Pr.status()}
-  <div class="wnav"><button data-yv="copy|${y}">Copy it as text</button><button class="big" data-k="home">Homebase</button></div></div>`}
+  <div class="wnav"><button data-yv="copy|${y}">Copy it as text</button><button data-k="dp">Look further back</button><button class="big" data-k="home">Homebase</button></div></div>`}
 const text=y=>`${y} in review\n\n`+steps(y).filter(s=>s[4].some(b=>said(y,b[0]))).map(s=>s[2]+'\n'+s[4].filter(b=>said(y,b[0])).map(b=>(b[1]?b[1]+': ':'')+said(y,b[0])).join('\n')).join('\n\n');
 function view(a){const [q,k]=String(a||'').split('|'),y=/^\d{4}$/.test(q)?+q:cur(),s=STEPS.find(x=>x[0]===k);if(k!=='read')told='';if(k==='read')return read(y);if(!s)return start(y);if(!s[1]&&!steps(y).includes(s))return start(y);return step(y,k)}
 
 /* ---------- the homebase ---------- */
 // from November to January it is a door. Once there is something in it, it carries the word, the feeling and the lesson through the year
 export function card(){const c=cur(),m=new Date().getMonth(),y=has(c)?c:has(c-1)?c-1:0,open=m>9||m<1,see=(k,t)=>`<button class="lk" data-k="${k}">${t}</button>`,K=(t,x,go)=>`<section class="cd yvc"><header><h3>${t}</h3></header>${x}<p class="cdf">${go}</p></section>`;
-  if(open&&!has(c))return K(`Your ${c} in review`,`<p>Highlights, hard parts, what you learned, and what you want next. Five or fifteen minutes.</p><button class="big" data-k="${at(c,'start')}">Begin</button>`,'');
-  if(!y)return'';const w=said(y,'m17'),f=said(y,'m16'),l=said(y,'m8'),s=said(y,'m11'),S=steps(y),rest=S.filter(q=>!q[4].some(b=>said(y,b[0]))).length;
-  return K(w?`Your word for ${ahead(y).y}`:`From your ${y} in review`,`${w?`<p class="yvh">${esc(w)}</p>`:''}${[[f,'How you want to feel'],[s,'What needs to shift'],[l,`What ${y} taught you`]].filter(q=>q[0]).slice(0,2).map(q=>`<p><small>${q[1]}</small>${esc(cut(q[0],160))}</p>`).join('')}${open&&y===c&&rest&&!s&&!w?`<button class="big" data-k="${at(y,'start')}">Carry on</button>`:''}`,see(at(y,'read'),'Open'))}
+  if(open&&!has(c))return K(`Your ${c} in review`,`<p>Highlights, hard parts, what you learned, and what you want next. Five or fifteen minutes.</p><button class="big" data-k="${at(c,'start')}">Begin</button>`,see('dp','Look further back'));
+  if(!y)return K('Looking back','<p>Your years, chapters, people and turning points.</p>',see('dp','Look further back'));const w=said(y,'m17'),f=said(y,'m16'),l=said(y,'m8'),s=said(y,'m11'),S=steps(y),rest=S.filter(q=>!q[4].some(b=>said(y,b[0]))).length;
+  return K(w?`Your word for ${ahead(y).y}`:`From your ${y} in review`,`${w?`<p class="yvh">${esc(w)}</p>`:''}${[[f,'How you want to feel'],[s,'What needs to shift'],[l,`What ${y} taught you`]].filter(q=>q[0]).slice(0,2).map(q=>`<p><small>${q[1]}</small>${esc(cut(q[0],160))}</p>`).join('')}${open&&y===c&&rest&&!s&&!w?`<button class="big" data-k="${at(y,'start')}">Carry on</button>`:''}`,see(at(y,'read'),'Open')+see('dp','Look further back'))}
 // a way in from the pages for looking back
 export const door=()=>`<div class="yve"><button class="big" data-k="yv">Your ${cur()} in review</button><small>A guided sitting of 5 or 15 minutes</small></div>`;
 

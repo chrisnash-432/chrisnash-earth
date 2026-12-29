@@ -145,7 +145,7 @@ function one(i){const n=inner.find(x=>x.id===i);if(!n)return'<h2>Not found</h2>'
 export function open(d){db=d;if(!d){st='off';return}const f=()=>{if(st==='wait')st='ok';const k=Rd.get().trail.at(-1)||'';if(L().open&&(k==='st'||k==='iw'))Rd.quietly(k)};
   db.collection('story').onSnapshot(s=>{Pr.seen('story',s);story=s.docs.map(x=>({...x.data(),id:x.id}));f()},()=>{if(st==='wait')st='off'});db.collection('inner').onSnapshot(s=>{Pr.seen('inner',s);inner=s.docs.map(x=>({...x.data(),id:x.id})).filter(n=>n.text);innerIn=true;f()},()=>{})}
 export function changed(){lifeIn=true;if(here('st')&&Rd.get().trail.at(-1)==='st'||here('iw'))Rd.quietly()}
-export function init({V,ctx,redraw}){C={ctx,redraw};V.st=a=>a==='tell'?pageView(1):a==='page'?pageView(0):a?.startsWith('p-')?brought(a.slice(2)):home();V.iw=()=>world();V.in=a=>one(a);
+export function init({V,ctx,redraw}){C={ctx,redraw};V.st=a=>a==='page'&&W.tray.length?`<h2>${esc(W.title||'Pages')}</h2>${tray(W.tray,'p')}<p class="note" id="stsay" role="status">${esc(W.done)}</p><div class="wnav"><button data-k="st">Ways to tell it</button></div>`:a?.startsWith('p-')?brought(a.slice(2)):home();V.iw=()=>world();V.in=a=>one(a);
   const use=n=>store_(n)?.catch?.(()=>null)??Promise.resolve(null);
   use('sample').then(async s=>{sample=s;pics=s?(await s.limits?.().catch(()=>null))?.images||null:null;if(here('st')&&!ctl&&!box())paint()});
   use('dictation').then(d=>{if(!d)return;mic=d;d.onPartial(({text})=>{if(!box())return;partial=text;put()});d.onFinal(({text})=>{if(!box())return;base=(base?base+' ':'')+text.trim();partial='';put()});d.onState(({state})=>{hear=state==='listening'&&!!box();if(box())micLook()});if(here('st')&&!ctl&&!(box()?.value))paint()});
