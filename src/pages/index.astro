@@ -1,4 +1,5 @@
 ---
+import { cardOf } from '../data/paintings';
 import { offers } from '../data/offers';
 import { Image } from 'astro:assets';
 import Site from '../layouts/Site.astro';
@@ -87,7 +88,7 @@ const places = [
       </div>
     </div>
     <ul class="slider" data-track tabindex="0" aria-label="Threads of work">
-      {threads.map((t) => <li><PhotoCard href={`/threads/${t.slug}/`} photo={t.photo} icon={t.icon} title={t.title} text={t.text} /></li>)}
+      {threads.map((t) => <li><PhotoCard href={`/threads/${t.slug}/`} photo={cardOf(t)} title={t.title} text={t.text} /></li>)}
     </ul>
   </section>
 

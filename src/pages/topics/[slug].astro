@@ -1,5 +1,6 @@
 ---
 // A topic page: one subject in depth, from Chris's own practice, with its sources named.
+import { cardOf } from '../../data/paintings';
 import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import LetterCta from '../../components/LetterCta.astro';
@@ -73,7 +74,7 @@ const link = linker(path);
     <h2 class="h4">Where it touches the ground</h2>
     <div class="card-row">
       {t.projects.map(project).map((p) => <PhotoCard href={`/projects/${p.slug}/`} photo={p.photo} title={p.card} />)}
-      {t.threads.slice(0, 4 - t.projects.length).map(thread).map((h) => <PhotoCard href={`/threads/${h.slug}/`} photo={h.photo} icon={h.icon} title={h.title} />)}
+      {t.threads.slice(0, 4 - t.projects.length).map(thread).map((h) => <PhotoCard href={`/threads/${h.slug}/`} photo={cardOf(h)} title={h.title} />)}
     </div>
     {next.slug !== t.slug && <p class="onward"><a class="btn dark" href={`/topics/${next.slug}/`}>Next topic: {next.title} →</a></p>}
     <div class="sources">

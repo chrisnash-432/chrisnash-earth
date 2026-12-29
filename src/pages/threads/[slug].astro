@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
-import Icon from '../../components/Icon.astro';
+import LandscapeMark from '../../components/LandscapeMark.astro';
 import LetterCta from '../../components/LetterCta.astro';
 import PhotoCard from '../../components/PhotoCard.astro';
 import { threads, project, type Thread } from '../../data/work';
@@ -29,7 +29,7 @@ const deeper = topicsFor(t.slug);
     <Image src={t.photo.img} alt={t.photo.alt} widths={[700, 1100, 1441]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" style={t.photo.focus && `object-position:${t.photo.focus}`} />
     <div>
       <p><a class="tag on-dark" href="/#threads">One of eight threads</a></p>
-      <Icon name={t.icon} class="big" />
+      <LandscapeMark name={`thread-${t.slug}`} loading="eager" />
       <h1>{t.title}</h1>
       <p class="lead">{t.lead}</p>
     </div>

@@ -1,4 +1,5 @@
 ---
+import { cardOf } from '../../data/paintings';
 import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import LetterCta from '../../components/LetterCta.astro';
@@ -75,7 +76,7 @@ const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1]
   <section class="related">
     <h2 class="h4">The threads in it</h2>
     <div class="card-row">
-      {p.threads.map(thread).map((t) => <PhotoCard href={`/threads/${t.slug}/`} photo={t.photo} icon={t.icon} title={t.title} />)}
+      {p.threads.map(thread).map((t) => <PhotoCard href={`/threads/${t.slug}/`} photo={cardOf(t)} title={t.title} />)}
     </div>
     <p class="onward"><a class="btn dark" href={`/projects/${next.slug}/`}>Next project: {next.title} →</a></p>
   </section>

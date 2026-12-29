@@ -6,7 +6,7 @@ import type { Picture } from '../data/work';
 interface Props { href: string; photo: Picture; title: string; text?: string; icon?: string; sizes?: string; }
 const { href, photo, title, text, icon, sizes = '(max-width: 560px) 92vw, 460px' } = Astro.props;
 ---
-<a class="photo-card" href={href}>
+<a class:list={['photo-card', { painted: photo.painted }]} href={href}>
   <Image src={photo.img} alt="" widths={[460, 920]} sizes={sizes} class="cover" style={photo.focus && `object-position:${photo.focus}`} />
   {icon && <Icon name={icon} class="big" />}
   <div class="words">
