@@ -52,6 +52,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [person, website, pa
 ---
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{Astro.url.pathname === "/" && <meta name="msvalidate.01" content="E2CABB7D13BC00284656ACEFFBD5AF17" />}
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex" />}
