@@ -1,5 +1,10 @@
 // The map beside "Where my work is rooted". Town or area level only: never a street, plot or coordinate of a site.
-// The two pictures are drawn in Web Mercator from open elevation data; these edges must match the drawing.
+// The pictures are drawn in Web Mercator from open elevation data; these edges must match the drawing.
+import type { ImageMetadata } from 'astro';
+import gauteng from '../assets/map/close-gauteng.jpg';
+import durban from '../assets/map/close-durban.jpg';
+import capeTown from '../assets/map/close-cape-town.jpg';
+
 const WEST = -19.5, EAST = 52.5, NORTH = 38.2, SOUTH = -36.6;
 const my = (lat: number) => Math.asinh(Math.tan((lat * Math.PI) / 180));
 
@@ -10,9 +15,15 @@ export const at = (lon: number, lat: number) => ({
 });
 
 type Side = 'l' | 'r' | 't' | 'b';
-/** dx and dy, in pixels, spread marks that share a city, so that every name can be read. */
-export type Mark = { lon: number; lat: number; label: string; side: Side; dx?: number; dy?: number; minor?: boolean };
-export type Trip = { caption: string; view: [number, number, number, number]; marks: Mark[] };
+/** A dot always stands on its true place. Where names would run into each other, move the label with side, never the dot. */
+export type Mark = { lon: number; lat: number; label: string; more?: string; side: Side; minor?: boolean };
+/** A window on one city, drawn larger, so that places close together keep their true positions. edges must match the picture. */
+export type Close = { key: string; title: string; img: ImageMetadata; edges: [number, number, number, number]; km: number; marks: Mark[] };
+export type Trip = { caption: string; view: [number, number, number, number]; marks: Mark[]; close?: Close[] };
+/** Longitude and latitude to a percentage of a window. */
+export const within = ([w, n, e, s]: Close['edges'], lon: number, lat: number) => ({ x: ((lon - w) / (e - w)) * 100, y: ((my(n) - my(lat)) / (my(n) - my(s))) * 100 });
+/** How much of a window's width a distance takes up, in percent. */
+export const share = ([w, n, e, s]: Close['edges'], km: number) => (km / ((e - w) * 111.32 * Math.cos(((n + s) / 2) * Math.PI / 180))) * 100;
 
 export const overview: Mark[] = [
   { lon: 36.75, lat: -1.2, label: 'Nairobi', side: 'r' },
@@ -25,25 +36,34 @@ export const overview: Mark[] = [
   { lon: -11.8, lat: 8.5, label: 'Sierra Leone', side: 'r' }
 ];
 
-const CAPE = { lon: 18.55, lat: -34.03 }, JOBURG = { lon: 28.0, lat: -26.2 }, PRETORIA = { lon: 28.05, lat: -25.57 }, DURBAN = { lon: 31.0, lat: -29.8 };
-
 export const trips: Record<string, Trip> = {
   lithos: { caption: 'One farm', view: [14, -30, 25, -36.4], marks: [{ lon: 18.92, lat: -34.15, label: 'Sir Lowry’s Pass', side: 'r' }] },
   pachamama: { caption: 'One forest', view: [17.5, -30, 28.5, -36.4], marks: [{ lon: 22.92, lat: -33.92, label: 'Kraaibosch', side: 't' }] },
   greenZones: {
     caption: '10 green zones, 4 cities',
-    view: [10, -22.6, 38, -36.4],
+    view: [10, -20.5, 38, -37],
     marks: [
-      { ...PRETORIA, label: 'Soshanguve', side: 'r', dx: 12, dy: -32 },
-      { ...PRETORIA, label: 'Ga-Rankuwa', side: 'r', dx: 12, dy: -5 },
-      { ...JOBURG, label: 'Alexandra, Suthani', side: 'l', dx: -14, dy: -32 },
-      { ...JOBURG, label: 'Alexandra, Ndoni', side: 'l', dx: -14, dy: -5 },
-      { ...JOBURG, label: 'Eldorado Park', side: 'l', dx: -14, dy: 22 },
-      { ...JOBURG, label: 'Lawley', side: 'l', dx: -14, dy: 49 },
-      { ...DURBAN, label: 'Inanda', side: 'l', dx: -10, dy: -11 },
-      { ...DURBAN, label: 'North Beach', side: 'l', dx: -6, dy: 16 },
-      { ...CAPE, label: 'Philippi', side: 'l', dx: -8, dy: -13 },
-      { ...CAPE, label: 'Lavender Hill', side: 'l', dx: -8, dy: 14 }
+      { lon: 28.03, lat: -25.95, label: 'Johannesburg and Pretoria', side: 'r' },
+      { lon: 31.0, lat: -29.8, label: 'Durban', side: 'r' },
+      { lon: 18.52, lat: -34.04, label: 'Cape Town', side: 'r' }
+    ],
+    // The middle of each suburb or township, from its public entry on Wikipedia. Never the site itself.
+    close: [
+      { key: 'gauteng', title: 'Johannesburg and Pretoria', img: gauteng, edges: [27.25, -25.3189, 28.65, -26.5777], km: 20, marks: [
+        { lon: 28.1, lat: -25.5236, label: 'Soshanguve', side: 't' },
+        { lon: 27.98, lat: -25.62, label: 'Ga-Rankuwa', side: 'l' },
+        { lon: 28.0962, lat: -26.1038, label: 'Alexandra', more: 'Suthani and Ndoni', side: 'l' },
+        { lon: 27.896, lat: -26.289, label: 'Eldorado Park', side: 'l' },
+        { lon: 27.808, lat: -26.381, label: 'Lawley', side: 'r' }
+      ] },
+      { key: 'durban', title: 'Durban', img: durban, edges: [30.76, -29.6292, 31.18, -29.9026], km: 10, marks: [
+        { lon: 30.933, lat: -29.683, label: 'Inanda', side: 'l' },
+        { lon: 31.0386, lat: -29.8488, label: 'North Beach', side: 'l' }
+      ] },
+      { key: 'cape', title: 'Cape Town', img: capeTown, edges: [18.33, -33.9144, 18.75, -34.1754], km: 10, marks: [
+        { lon: 18.55, lat: -34.017, label: 'Philippi', side: 'r' },
+        { lon: 18.4864, lat: -34.0706, label: 'Lavender Hill', side: 'b' }
+      ] }
     ]
   },
   forests: {

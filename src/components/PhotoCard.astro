@@ -1,13 +1,15 @@
 ---
-// A photo with words on it, the whole card a link. Used for threads and projects.
+// The whole card is a link. A theme is a painting on a paper card. A project or a topic is a photo with words on it.
+// Pass kind to say which it is, in a small label.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { Picture } from '../data/work';
-interface Props { href: string; photo: Picture; title: string; text?: string; icon?: string; sizes?: string; }
-const { href, photo, title, text, icon, sizes = '(max-width: 560px) 92vw, 460px' } = Astro.props;
+interface Props { href: string; photo: Picture; title: string; text?: string; icon?: string; kind?: string; sizes?: string; }
+const { href, photo, title, text, icon, kind, sizes = '(max-width: 560px) 92vw, 460px' } = Astro.props;
 ---
 <a class:list={['photo-card', { painted: photo.painted }]} href={href}>
   <Image src={photo.img} alt="" widths={[460, 920]} sizes={sizes} class="cover" style={photo.focus && `object-position:${photo.focus}`} />
+  {kind && <span class="kind">{kind}</span>}
   {icon && <Icon name={icon} class="big" />}
   <div class="words">
     <h3>{title}</h3>

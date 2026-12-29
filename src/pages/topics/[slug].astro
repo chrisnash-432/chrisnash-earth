@@ -46,7 +46,7 @@ const link = linker(path);
       <div><h2 class="h4">{s.title}</h2></div>
       <div class="chapter-words">
         <div class="prose">{s.body.map((p) => <p set:html={link(p)} />)}</div>
-        {s.steps && <ol class="steps">{s.steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>}
+        {s.steps && <ol class="steps">{s.steps.map(([title, text]) => <li><h3>{title}</h3>{s.linked ? <p set:html={link(text)} /> : <p>{text}</p>}</li>)}</ol>}
         {s.link && <p class="chapter-link"><a class="btn dark" href={s.link[1]}>{s.link[0]} →</a></p>}
       </div>
       {s.film && <Film film={s.film} />}
@@ -78,8 +78,8 @@ const link = linker(path);
   <section class="related">
     <h2 class="h4">Where it touches the ground</h2>
     <div class="card-row">
-      {t.projects.map(project).map((p) => <PhotoCard href={`/projects/${p.slug}/`} photo={p.photo} title={p.card} />)}
-      {t.threads.slice(0, 4 - t.projects.length).map(thread).map((h) => <PhotoCard href={`/threads/${h.slug}/`} photo={cardOf(h)} title={h.title} />)}
+      {t.projects.map(project).map((p) => <PhotoCard href={`/projects/${p.slug}/`} kind={`Project · ${p.tags[0]}`} photo={p.photo} title={p.card} />)}
+      {t.threads.slice(0, 4 - t.projects.length).map(thread).map((h) => <PhotoCard href={`/threads/${h.slug}/`} kind="Theme" photo={cardOf(h)} title={h.title} />)}
     </div>
     {next.slug !== t.slug && <p class="onward"><a class="btn dark" href={`/topics/${next.slug}/`}>Next topic: {next.title} →</a></p>}
     <div class="sources">

@@ -4,18 +4,30 @@ import { journey } from '../data/journey';
 interface Props { kind: 'loop' | 'growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter' | 'chain' | 'trend'; }
 const { kind } = Astro.props;
 // After "Holistic Organic Matter Management Model", March 2019: [stage, in a word, processes, products]
-const chain: [string, string, string[], string[]][] = [
-  ['Raw material', 'What arrives as a problem', ['Alien clearing', 'Tree felling and pruning', 'Clean-up after fire', 'Food and farm waste'], ['Whole trees and branches', 'Partly burnt wood', 'Scraps and manure']],
-  ['Primary', 'Clear and sort', ['Felling', 'Chopping', 'Chipping', 'Charring'], ['Logs', 'Firewood', 'Woodchip', 'Raw char']],
-  ['Secondary', 'Transform', ['Milling', 'Composting', 'Charging the biochar', 'Growing mushrooms'], ['Beams and planks', 'Compost and mulch', 'Biochar and worm castings', 'Mushrooms and spawn']],
-  ['Tertiary', 'Grow and make', ['Tree nursery', 'Gardens and agroforestry', 'Carpentry', 'Herbal products'], ['Trees and seedlings', 'Food and medicine', 'Buildings and furniture', 'Teas, tinctures and soaps']]
+// Each process sits beside what it makes: [stage, in a word, why it matters, [process, product][]]
+const chain: [string, string, string, [string, string][]][] = [
+  ['Raw material', 'What arrives as a problem', 'Left lying, dry wood adds to the fuel load: a wildfire burns hotter and is harder to stop. Burnt in a pile, its energy and carbon are lost to the land.',
+    [['Alien clearing', 'Whole invasive trees'], ['Felling and pruning', 'Trunks and branches'], ['Clean-up after fire', 'Partly burnt wood'], ['Food and farm waste', 'Scraps and manure']]],
+  ['Primary processes', 'Clear and sort', '', [['Felling', 'Logs'], ['Chopping', 'Firewood'], ['Chipping', 'Woodchip'], ['Charring', 'Raw char']]],
+  ['Secondary processes', 'Transform', '', [['Milling', 'Beams and planks'], ['Composting', 'Compost and mulch'], ['Charging the char', 'Biochar'], ['Worm farming', 'Worm castings'], ['Growing mushrooms', 'Mushrooms and spawn']]],
+  ['Tertiary processes', 'Grow and make', '', [['Tree nursery', 'Trees and seedlings'], ['Gardens and agroforestry', 'Food and medicine'], ['Carpentry', 'Buildings and furniture'], ['Herbal products', 'Teas, tinctures and soaps']]]
 ];
 // From the project's yearly books. Income is set against 2019 and leaves out borrowed money.
-const trend: [string, string, number, [string, number, string][]][] = [
-  ['Income of the whole project', 'For every R100 in 2019', 236, [['2019', 100, 'R100'], ['2020', 161, 'R161'], ['2021', 236, 'R236'], ['2022', 202, 'R202']]],
-  ['Timber milled', 'Cubic metres', 12.8, [['2021', 7.45, '7.5'], ['2022', 12.8, '12.8']]],
-  ['Cost covered by sales', 'Share of the cash cost of the work', 100, [['2020', 3, '3%'], ['2021', 30, '30%'], ['2022', 40, '40%']]]
+// Every chart shows the same four years, so a year without a figure is seen as missing and not as nothing.
+const trend: { title: string; unit: string; full: number; years: [string, number | null, string][]; note: string; whole?: string }[] = [
+  { title: 'Income of the whole project', unit: 'For every R100 that came in during 2019, this is what came in each year.', full: 236,
+    years: [['2019', 100, 'R100'], ['2020', 161, 'R161'], ['2021', 236, 'R236'], ['2022', 202, 'R202']],
+    note: 'Everything the place earned or was given: visitors, courses, grants, members’ contributions and wood. Loans are left out. 2022 dipped mostly because there was no permaculture course that year.' },
+  { title: 'Timber from cleared trees', unit: 'Cubic metres of planks and beams milled in the year.', full: 12.8,
+    years: [['2019', null, ''], ['2020', null, ''], ['2021', 7.45, '7.5 m³'], ['2022', 12.8, '12.8 m³']],
+    note: 'We have no figure for the first two years.' },
+  { title: 'How far the sales paid for the work', unit: 'Out of every R100 the organic matter work cost in cash, this much came back from what it sold.', full: 100, whole: 'R100, all of the cost',
+    years: [['2019', null, ''], ['2020', 3, 'R3'], ['2021', 30, 'R30'], ['2022', 40, 'R40']],
+    note: 'Grants, volunteers and a partner’s machines carried the rest.' }
 ];
+// After Figures 1 and 9 of "Bioregional Financing Facilities" (Power and Seefeld, 2024), redrawn in our own shapes and words.
+const leaves = ['Gifts and donations', 'Grants', 'Public money', 'Water users', 'Low-cost loans', 'Patient investment', 'What the land earns'];
+const roots = ['Forests and rivers', 'Farms and food gardens', 'Land stewards', 'Local enterprises', 'Learning and training'];
 const matter = [
   ['Clear', 'Invasive trees come down.'], ['Sort', 'Timber, firewood, chips and charcoal.'],
   ['Compost', 'Chips and charcoal go into compost and mulch.'], ['Raise', 'Compost feeds the nursery and the food garden.'],
@@ -125,14 +137,28 @@ const sides: [string, string, string[]][] = [
 )}
 
 {kind === 'money' && (
-  <figure class="d-card d-money">
-    <h3>How the money would move</h3>
-    <ol>
-      <li><h4>Money comes in</h4><ul><li>Gifts and grants</li><li>Public funds</li><li>Those who depend on the water</li><li>Patient investors</li></ul></li>
-      <li class="hub"><h4>The financing facility</h4><p>Held by the place. Its people set the rules, choose the projects and publish where the money went.</p></li>
-      <li><h4>A whole portfolio</h4><ul><li>Forests and rivers</li><li>Farms and food</li><li>Local enterprises</li><li>Learning and monitoring</li></ul></li>
-    </ol>
-    <p class="d-back">What is learned and earned comes back to the place</p>
+  <figure class="d-card d-tree">
+    <h3>A financing facility, drawn as a tree</h3>
+    <div class="tree">
+      <section class="crown">
+        <h4>The leaves gather money</h4>
+        <ul>{leaves.map((t) => <li>{t}</li>)}</ul>
+      </section>
+      <div class="bole">
+      <div class="sap" aria-hidden="true"><span>Money comes in</span><span>Results are shown</span></div>
+      <section class="trunk">
+        <h4>The trunk is the facility</h4>
+        <p>The people of the place set the rules, choose the projects and publish where the money went.</p>
+        <p>It works beside a BioHub, which brings the skills, the data and the shared tools.</p>
+      </section>
+      <div class="sap" aria-hidden="true"><span>Money goes down</span><span>Learning and earnings rise</span></div>
+      </div>
+      <section class="soil">
+        <h4>The roots do the work, as one portfolio</h4>
+        <ul>{roots.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    </div>
+    <figcaption>After the tree in <a href="https://www.bfi.org/programs/bfi-design-lab/the-biofi-project/">Bioregional Financing Facilities</a> by Samantha Power and Leon Seefeld, 2024, redrawn and shortened.</figcaption>
   </figure>
 )}
 
@@ -209,11 +235,13 @@ const sides: [string, string, string[]][] = [
   <figure class="d-card d-chain">
     <h3>The value chain</h3>
     <ol>
-      {chain.map(([name, word, processes, products], i) => (
+      {chain.map(([name, word, why, rows], i) => (
         <li style={`--step:${i}`}>
-          <div><h4>{name}</h4><p>{word}</p></div>
-          <div><h5>{i ? 'What happens' : 'Where it comes from'}</h5><ul>{processes.map((t) => <li>{t}</li>)}</ul></div>
-          <div><h5>{i ? 'What it makes' : 'What it is'}</h5><ul>{products.map((t) => <li>{t}</li>)}</ul></div>
+          <div><h4>{name}</h4><p>{word}</p>{why && <p class="why">{why}</p>}</div>
+          <table>
+            <thead><tr><th scope="col">{i ? 'What happens' : 'Where it comes from'}</th><th scope="col">{i ? 'What it makes' : 'What it is'}</th></tr></thead>
+            <tbody>{rows.map(([from, to]) => <tr><td>{from}</td><td>{to}</td></tr>)}</tbody>
+          </table>
         </li>
       ))}
     </ol>
@@ -226,13 +254,22 @@ const sides: [string, string, string[]][] = [
   <figure class="d-card d-trend">
     <h3>Four years, year by year</h3>
     <div>
-      {trend.map(([name, unit, top, years]) => (
+      {trend.map((c) => (
         <section>
-          <h4>{name}</h4><p>{unit}</p>
-          <ul>{years.map(([year, value, label]) => <li><span>{year}</span><i aria-hidden="true" style={`--w:${(value / top * 100).toFixed(1)}%`}></i><strong>{label}</strong></li>)}</ul>
+          <h4>{c.title}</h4><p>{c.unit}</p>
+          <ul class:list={[c.whole && 'of']}>
+            {c.whole && <li class="line" aria-hidden="true">{c.whole}</li>}
+            {c.years.map(([year, value, label]) => (
+              <li class:list={[value === null && 'none']}>
+                {value === null ? <em>No figure</em> : <><strong>{label}</strong><i aria-hidden="true" style={`--h:${(value / c.full).toFixed(3)}`}></i></>}
+                <span>{year}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="note">{c.note}</p>
         </section>
       ))}
     </div>
-    <figcaption>From the project’s own books, which were not audited. Income is everything the place brought in, apart from borrowed money. Each of the project’s years ran from March to February.</figcaption>
+    <figcaption>Each chart has its own scale. The income is that of the whole project, not of the organic matter work alone. From the project’s own books, which were not audited. Each year ran from March to February.</figcaption>
   </figure>
 )}

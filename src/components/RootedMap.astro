@@ -4,7 +4,7 @@
 import { Image } from 'astro:assets';
 import africa from '../assets/map/africa-relief.jpg';
 import south from '../assets/map/southern-africa-relief.jpg';
-import { at, overview, trips, type Mark } from '../data/places';
+import { at, overview, share, trips, within, type Mark } from '../data/places';
 
 const sets: [string, Mark[]][] = [['all', overview], ...Object.entries(trips).map(([k, t]) => [k, t.marks] as [string, Mark[]])];
 const box = ([w, n, e, s]: number[]) => { const a = at(w, n), b = at(e, s); return [a.x, a.y, b.x, b.y].map((v) => v.toFixed(2)).join(' '); };
@@ -19,9 +19,9 @@ const nw = at(10, -12), se = at(42, -37.4);
     {sets.map(([key, marks]) => (
       <ul class="marks" data-set={key} aria-hidden={key === 'all' ? undefined : 'true'} aria-label={key === 'all' ? 'Places on the map' : undefined}>
         {marks.map((m) => {
-          const p = at(m.lon, m.lat), dx = m.dx ?? 0, dy = m.dy ?? 0;
+          const p = at(m.lon, m.lat);
           return (
-            <li class:list={['mark', m.side, { minor: m.minor }]} style={`left:${p.x.toFixed(3)}%;top:${p.y.toFixed(3)}%;--dx:${dx}px;--dy:${dy}px`}>
+            <li class:list={['mark', m.side, { minor: m.minor }]} style={`left:${p.x.toFixed(3)}%;top:${p.y.toFixed(3)}%`}>
               <b /><span>{m.label}</span>
             </li>
           );
@@ -29,6 +29,25 @@ const nw = at(10, -12), se = at(42, -37.4);
       </ul>
     ))}
   </div>
+  {Object.entries(trips).filter(([, t]) => t.close).map(([key, t]) => (
+    <div class="marks close" data-set={key} aria-hidden="true">
+      {t.close!.map((c) => (
+        <section class={c.key}>
+          <h3>{c.title}</h3>
+          <div class="window" style={`aspect-ratio:${c.img.width}/${c.img.height}`}>
+            <Image src={c.img} alt="" widths={[400, c.img.width]} sizes="320px" loading="lazy" />
+            <ul>
+              {c.marks.map((m) => {
+                const p = within(c.edges, m.lon, m.lat);
+                return <li class:list={['mark', m.side]} style={`left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%`}><b /><span>{m.label}{m.more && <small> {m.more}</small>}</span></li>;
+              })}
+            </ul>
+            <i style={`width:${share(c.edges, c.km).toFixed(1)}%`}>{c.km} km</i>
+          </div>
+        </section>
+      ))}
+    </div>
+  ))}
   <p class="map-note" aria-live="polite"><span data-note>Choose a project to see its places</span></p>
 </div>
 <script type="application/json" id="trips" set:html={JSON.stringify(Object.fromEntries(Object.entries(trips).map(([k, t]) => [k, { caption: t.caption, box: box(t.view) }])))} />

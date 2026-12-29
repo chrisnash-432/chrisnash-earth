@@ -68,14 +68,14 @@ const deeper = topicsFor(t.slug);
   {deeper.length > 0 && (
     <section class="related">
       <h2 class="h4">Go deeper</h2>
-      <div class="card-row">{deeper.map((d) => <PhotoCard href={`/topics/${d.slug}/`} photo={d.photo} title={d.title} text={d.lead} />)}</div>
+      <div class="card-row">{deeper.map((d) => <PhotoCard href={`/topics/${d.slug}/`} kind="Topic" photo={d.photo} title={d.title} text={d.lead} />)}</div>
     </section>
   )}
 
   <section class="related">
     <h2 class="h4">Where it touches the ground</h2>
     <div class="card-row">
-      {t.projects.map(project).map((p) => <PhotoCard href={`/projects/${p.slug}/`} photo={p.photo} title={p.card} />)}
+      {t.projects.map(project).map((p) => <PhotoCard href={`/projects/${p.slug}/`} kind={`Project · ${p.tags[0]}`} photo={p.photo} title={p.card} />)}
     </div>
     <p class="onward"><a class="btn dark" href={`/threads/${next.slug}/`}>Next thread: {next.title} →</a></p>
   </section>

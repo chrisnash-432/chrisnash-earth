@@ -27,7 +27,7 @@ import forestGarden from '../assets/reels/kra-forest-garden.jpg';
 import plantingDay from '../assets/reels/kra-planting-day.jpg';
 
 export interface Figure { img: ImageMetadata; alt: string; caption: string; credit?: string; zoom?: boolean; }
-export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter' | 'chain' | 'trend')[]; film?: Film; land?: boolean; even?: boolean; }
+export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'succession' | 'matter' | 'chain' | 'trend')[]; film?: Film; land?: boolean; linked?: boolean; even?: boolean; }
 
 export const sections: Record<string, Section[]> = {
   // A project page. The facts come from the February 2019 strategy, the project's reports and the review of the organic matter model.

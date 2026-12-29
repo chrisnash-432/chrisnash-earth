@@ -3,7 +3,7 @@
 // add those only when Chris gives them. Restoration work is contracted by Greenpop, not by Chris.
 import type { Picture } from './work';
 import speaking from '../assets/photos/saca-facilitating.jpg';
-import writing from '../assets/photos/saca-flipchart.jpg';
+import circle from '../assets/photos/circle-under-trees.jpg';
 import valley from '../assets/photos/uilenkraal-aerial.jpg';
 import light from '../assets/photos/escarpment-light-rays.jpg';
 
@@ -60,7 +60,7 @@ export const offers: Offer[] = [
   },
   {
     slug: 'consulting-with-greenpop', icon: 'handshake', title: 'Consulting with Greenpop',
-    text: 'Tell me what you want to see change and what you have to work with. I design the strategy and the programme, from bioregional assessments to restoration, urban greening and agroforestry, and we deliver it with Greenpop’s team and partners.',
+    text: 'Tell me what you want to see change and what you have to work with. I design the strategy, the programme and the projects, from bioregional assessments and GIS baselines to landscape design, restoration, urban greening and agroforestry, and we deliver it with Greenpop’s team and partners.',
     photo: { img: valley, alt: 'The Uilenkraal valley from the air, with young forest and fynbos spreading across a slope', credit: 'Photo: Greenpop' },
     lead: 'From reading a whole landscape to planting and caring for it, with a team that has done the work.',
     facts: [
@@ -75,8 +75,10 @@ export const offers: Offer[] = [
     ],
     servicesTitle: 'What we can do for you',
     services: [
-      { title: 'Bioregional assessment and strategy', text: 'We read the place across seven dimensions: physical, biological, social, cultural, economic, political and infrastructural. Then we shape a strategy with the people who live there.', leave: 'Maps, a written baseline that says how sure it is, and priorities you can act on.', format: 'For a catchment, a district or a large estate' },
+      { title: 'Bioregional assessment and strategy', text: 'We read the place across seven dimensions: physical, biological, social, cultural, economic, political and infrastructural. Then we shape a strategy with the people who live there.', leave: 'A strategy, and priorities you can act on.', format: 'For a catchment, a district or a large estate' },
+      { title: 'GIS baseline assessment', text: 'We map what is there now: soils, water, vegetation, land use and change over time, from satellite and open data, and check it on foot.', leave: 'Maps you can keep using, and a written baseline that says how sure it is.', format: 'For one site or a whole landscape' },
       { title: 'Landscape design', text: 'From an opening workshop to sketches, a concept masterplan and, where you need them, detailed drawings and a bill of quantities.', leave: 'A design you can build from, shaped by the people who will use it.', format: 'For farms, schools, parks and neighbourhoods' },
+      { title: 'Programme and project development', text: 'We turn a strategy into a programme: which projects come first, who does what, what it costs, and how you will know that it is working.', leave: 'A programme plan with a budget and a first set of projects, ready to fund or to start.', format: 'For organisations, funders and partnerships' },
       { title: 'Restoration, greening and agroforestry', text: 'Forest and river restoration, community green zones, food gardens and layered food forests, delivered on the ground.', leave: 'Living work in the ground, with local people trained to look after it.', format: 'One site, or a programme of many' },
       { title: 'Care and monitoring', text: 'Return visits, maintenance and honest counting in the years after planting, when most of the outcome is decided.', leave: 'Clear records of what lived, what did not, and what to do next.', format: 'Season by season' }
     ],
@@ -101,7 +103,7 @@ export const offers: Offer[] = [
   {
     slug: 'facilitation', icon: 'lightbulb', title: 'Facilitation',
     text: 'Workshops and design processes for teams, communities and ecovillages, helping groups listen deeply, find shared purpose and shape the path forward together.',
-    photo: { img: writing, alt: 'Chris Nash writing the words Research and Data at the centre of a flip chart', focus: '50% 30%' },
+    photo: { img: circle, alt: 'People sitting in a circle under tall trees, listening to one another', focus: '50% 60%', credit: 'Photo: PaulSao' },
     lead: 'I hold the room while your group finds the future it wants, and then works back to the first steps.',
     facts: [
       ['For', 'Teams, partnerships, communities and ecovillages'],

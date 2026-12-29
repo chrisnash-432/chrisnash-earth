@@ -53,6 +53,9 @@ const elsewhere: [RegExp, string][] = [
   [/\bOsa Conservation\b/, 'https://osaconservation.org/'],
   [/\bGreenpop Academy\b/, 'https://hgz-programme.learnworlds.com'],
   [/\bEcosystem Restoration Communities\b/, 'https://www.ecosystemrestorationcommunities.org/'],
+  // The book's title, with capitals. The page is the publisher's, and leads to the free download.
+  [/\bBioregional Financing Facilities\b/, 'https://www.bfi.org/programs/bfi-design-lab/the-biofi-project/'],
+  [/\bBioFi Project\b/, 'https://www.biofi.earth/'],
   [/\bOtto Scharmer\b/, 'https://ottoscharmer.com/'],
   [/\bGaia Ashram\b/, 'https://gaiaschoolasia.com/'],
   [/\bGaia Education\b/, 'https://www.gaiaeducation.org/'],

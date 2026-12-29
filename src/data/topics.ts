@@ -130,7 +130,7 @@ export const topics: Topic[] = [
       title: 'Energy is never lost, only transformed',
       body: [
         'Energy cannot be created or destroyed. It can only change form. Nature catches it, stores it in leaves, wood and soil, and passes it on from one life to the next. That is where my paper on this model begins, and everything else in it follows from there.',
-        'Now picture a piece of land being cleared of pine, eucalyptus and wattle. The usual choice is to burn the piles where they lie, or to pay someone to cart them away. Either way the land loses the energy it spent years gathering, and the landowner is left with a bill.',
+        'Now picture a piece of land being cleared of pine, eucalyptus and wattle. Left standing or lying, all that dry wood adds to the fuel load, and a wildfire burns hotter and is harder to stop. So the usual choice is to burn the piles where they lie, or to pay someone to cart them away. Either way the land loses the energy it spent years gathering, and the landowner is left with a bill.',
         'I first wrote an answer down in June 2017, for Sir Lowry’s Pass, and called it waste management. By the second version, in March 2019, the word waste had become matter. That same month I moved to Pachamama, on the Garden Route, and we spent the next four years trying it on real land.'
       ]
     },
@@ -157,9 +157,9 @@ export const topics: Topic[] = [
         id: 'the-stages', title: 'What happens at each stage?',
         body: ['Each stage feeds the next. A project can stop at any of them, and still be better off than with a bonfire. Working across all of them is what gives it flexibility: when one product sells slowly, the same wood can take another path.'],
         steps: [
-          ['Primary: clearing and sorting', 'Invasive trees are felled and sorted by what they are good for. Straight trunks are kept as logs. Thinner wood is chopped for firewood. Branches go through the chipper, and what cannot be chipped, such as half-burnt wood after a fire, is charred with very little oxygen. Logs, firewood, woodchip and raw char carry the least value in the chain, but they can be sold quickly, and everything later depends on them.'],
-          ['Secondary: transforming', 'The logs are milled into beams and planks, and stacked to dry. Woodchip is composted, together with manure, kitchen scraps and char. Char is mostly empty pores, and in the compost those pores fill with nutrients and microbes. That is when it becomes biochar. Worms make castings, and coarse chip becomes mulch. Woodchip can also grow mushrooms, which on paper was the most valuable step of all.'],
-          ['Tertiary: growing and making', 'The compost feeds a nursery, which raises trees, herbs and food plants. It feeds gardens and agroforestry, which feed people. The planks go to the carpentry workshop, and become buildings and furniture. The paper also had room for teas, tinctures and soaps from the herb garden. These are the most valuable things in the chain, and they need the most skill and care.'],
+          ['Primary processes: clearing and sorting', 'Invasive trees are felled and sorted by what they are good for. Straight trunks are kept as logs. Thinner wood is chopped for firewood. Branches go through the chipper, and what cannot be chipped, such as half-burnt wood after a fire, is charred with very little oxygen. Logs, firewood, woodchip and raw char carry the least value in the chain, but they can be sold quickly, and everything later depends on them.'],
+          ['Secondary processes: transforming', 'The logs are milled into beams and planks, and stacked to dry. Woodchip is composted, together with manure, kitchen scraps and char. Char is mostly empty pores, and in the compost those pores fill with nutrients and microbes. That is when it becomes biochar. Worms make castings, and coarse chip becomes mulch. Woodchip can also grow mushrooms, which on paper was the most valuable step of all.'],
+          ['Tertiary processes: growing and making', 'The compost feeds a nursery, which raises trees, herbs and food plants. It feeds gardens and agroforestry, which feed people. The planks go to the carpentry workshop, and become buildings and furniture. The paper also had room for teas, tinctures and soaps from the herb garden. These are the most valuable things in the chain, and they need the most skill and care.'],
           ['Reinvestment: back to the land', 'Young trees go into the ground where the invasive ones stood, with mulch and compost around them. Income from the other stages helps to pay for the next piece of clearing.'],
           ['Alongside: services', 'Clearing, chipping, firebreaks and landscaping can be offered to neighbours. Courses, volunteers and visitors bring in people who learn by doing the work, and they bring income too.']
         ]
@@ -172,7 +172,7 @@ export const topics: Topic[] = [
       {
         id: 'the-trial', title: 'What did we try at Pachamama?',
         body: [
-          'Most of the chain. The primary stage ran every year. In the secondary stage we milled timber and made compost, biochar and worm castings. In the tertiary stage the nursery, the food gardens and the agroforestry all took root, and some of our own planks went into the kitchen, as cladding, cupboards and shelves. Mushrooms never got as far as a sale.',
+          'Most of the chain. There was already a sawmill and a chipper when I came, and we built the rest around them. The primary stage ran every year. In the secondary stage we milled timber and made compost, biochar and worm castings. In the tertiary stage the nursery, the food gardens and the agroforestry all took root, and some of our own planks went into the kitchen, as cladding, cupboards and shelves. Mushrooms never got as far as a sale.',
           'The loop closed. Cleared trees became mulch and compost, the compost fed the nursery, and young trees went back into the ground they had come from.'
         ],
         even: true,
@@ -200,15 +200,18 @@ export const topics: Topic[] = [
       },
       {
         id: 'the-soil', title: 'Did it heal the soil?',
-        body: ['I cannot tell you that it did. We timed water soaking into the ground at eighteen points in 2021 and went back in early 2023, and there was no clear change. We also left no piece of land untouched to compare with, so I do not know how much would have grown back without us.']
+        body: [
+          'A huge amount of organic matter was processed at Pachamama, cycled, and returned to the landscape. Early on, most of the open ground on the first site was covered with woodchip mulch. In 2021 we made about fifteen cubic metres of compost for the nursery, the beds and the new trees. Compost feeds the life in the soil, mulch protects bare ground, and both help the land to hold more water. So I believe that it did build soil health.',
+          'What we lack is the proof, because our monitoring had gaps. We timed water soaking into the ground at eighteen points in 2021 and went back in early 2023, and those readings showed no clear change. Much of what we returned was never weighed. We also left no piece of land untouched to compare with, so I cannot say how much would have grown back without us.'
+        ]
       },
       {
         id: 'the-books', title: 'How did we keep track?',
         body: ['I had started a set of books at the wine farm. At Pachamama two volunteers who understood money helped me rebuild them, so that they showed how each part of the place supported the others. It was one of the most useful things we made.'],
         steps: [
           ['Give each part its own page', 'Sawmill, soils, nursery, garden, kitchen and forest.'],
-          ['Write every gift down twice', 'When compost goes to the nursery, the soils page gains and the nursery page pays, even though no money moves.'],
-          ['Look at both totals', 'One with money only, and one with everything the parts gave each other. The difference shows who is quietly carrying whom.']
+          ['Write every exchange down twice', 'When compost goes to the nursery, the soils page gains and the nursery page pays, even though no money moves.'],
+          ['Look at both totals', 'One with money only, and one with everything the parts exchanged. The difference shows who is quietly carrying whom.']
         ]
       },
       {
@@ -233,7 +236,7 @@ export const topics: Topic[] = [
         { title: 'Leave one piece alone', text: 'It is the only way to know what your compost and mulch really did.' }
       ]
     },
-    open: 'What would change in your valley if nothing that was cleared had to be burnt?',
+    open: 'How do we steward organic matter so that every exchange creates more value, for the land and for the people on it?',
     sources: [
       ['My own papers on the model, June 2017 and March 2019, and the Pachamama Project’s records, 2019 to 2023.'],
       ['Income: the project’s own yearly books and annual reports, 2019 to 2022. They were working books, and were not audited. Borrowed money is left out.'],
@@ -642,7 +645,7 @@ export const topics: Topic[] = [
       {
         id: 'what-is-it', title: 'What is a bioregional financing facility?',
         body: [
-          'It is an institution that belongs to a place. It gathers different kinds of money around the whole family of projects there, and the people who live there have a real say in where it goes. The idea comes from Samantha Power and Leon Seefeld of the BioFi Project, whose 2024 book sets it out.',
+          'It is an institution that belongs to a place. It gathers different kinds of money around the whole family of projects there, and the people who live there have a real say in where it goes. The idea comes from Samantha Power and Leon Seefeld of the BioFi Project. Their 2024 book, Bioregional Financing Facilities, sets it out, and it is free to download.',
           'One wetland or one food forest is rarely big enough to finance alone. Together with the farms, the nursery and the water they protect, they can be.'
         ],
         diagrams: ['money']
@@ -661,11 +664,12 @@ export const topics: Topic[] = [
         ]
       },
       {
-        id: 'what-comes-first', title: 'What has to come first?',
+        id: 'what-comes-first', title: 'What has to come first?', linked: true,
         body: ['People building these elsewhere say the hard part is being ready. The authors of the book warn that money which arrives before trust can do harm that is difficult to undo. So this is what I would look for.'],
         steps: [
           ['Trust', 'People who have worked together, disagreed, and stayed in the room.'],
-          ['A shared picture', 'A baseline and a strategy that the place recognises as its own.'],
+          ['A shared picture', 'A bioregional baseline, a knowledge commons and good data, open to everyone who lives there.'],
+          ['A shared strategy', 'Where the place wants to go, agreed by the people it belongs to.'],
           ['Real projects', 'A few that are already working, and can use money well.'],
           ['Clear rules', 'Who decides, who benefits, and how the accounts are shown to everyone.'],
           ['Honest measuring', 'A simple way to tell whether the land and the people are better for it.']
@@ -692,7 +696,7 @@ export const topics: Topic[] = [
     },
     open: 'What would change in your valley if the money stayed as long as the trees need it to?',
     sources: [
-      ['Bioregional Financing Facilities, by Samantha Power and Leon Seefeld, the BioFi Project, 2024', 'https://www.biofi.earth/'],
+      ['Bioregional Financing Facilities: Reimagining Finance to Regenerate Our Planet, by Samantha Power and Leon Seefeld, 2024', 'https://www.bfi.org/programs/bfi-design-lab/the-biofi-project/'],
       ['An evaluation of eight conservation trust funds by the French development agency AFD and the French environment facility FFEM, December 2022.'],
       ['The Greater Cape Town Water Fund, published studies, 2018 to 2024.'],
       ['Notes on this subject gathered for Greenpop in October 2026, including our own search for examples in Africa.']

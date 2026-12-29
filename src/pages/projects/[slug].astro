@@ -91,14 +91,14 @@ const place = { '@type': 'Place', name: p.facts.find(([k]) => k === 'Where')![1]
   {deeper.length > 0 && (
     <section class="related">
       <h2 class="h4">Go deeper</h2>
-      <div class="card-row">{deeper.map((d) => <PhotoCard href={`/topics/${d.slug}/`} photo={d.photo} title={d.title} text={d.lead} />)}</div>
+      <div class="card-row">{deeper.map((d) => <PhotoCard href={`/topics/${d.slug}/`} kind="Topic" photo={d.photo} title={d.title} text={d.lead} />)}</div>
     </section>
   )}
 
   <section class="related">
     <h2 class="h4">The threads in it</h2>
     <div class="card-row">
-      {p.threads.map(thread).map((t) => <PhotoCard href={`/threads/${t.slug}/`} photo={cardOf(t)} title={t.title} />)}
+      {p.threads.map(thread).map((t) => <PhotoCard href={`/threads/${t.slug}/`} kind="Theme" photo={cardOf(t)} title={t.title} />)}
     </div>
     <p class="onward"><a class="btn dark" href={`/projects/${next.slug}/`}>Next project: {next.title} →</a></p>
   </section>

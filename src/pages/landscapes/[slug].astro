@@ -105,7 +105,7 @@ const link = linker(l.href);
   <section class="related">
     <h2 class="h4">Threads that run through it</h2>
     <div class="card-row">
-      {p.threads.map(thread).map((t) => <PhotoCard href={`/threads/${t.slug}/`} photo={cardOf(t)} title={t.title} />)}
+      {p.threads.map(thread).map((t) => <PhotoCard href={`/threads/${t.slug}/`} kind="Theme" photo={cardOf(t)} title={t.title} />)}
     </div>
   </section>
 
