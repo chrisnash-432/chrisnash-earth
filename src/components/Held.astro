@@ -2,6 +2,8 @@
 // What Chris has facilitated: four groups, each a painted icon and a short list by year.
 import LandscapeMark from './LandscapeMark.astro';
 import { held } from '../data/facilitated';
+// The page's own linker, so a name is linked once on the whole page.
+const { link } = Astro.props as { link: (text: string, namesOnly?: boolean) => string };
 ---
 <section class="held" id="facilitated">
   <header>
@@ -21,8 +23,8 @@ import { held } from '../data/facilitated';
             <span class="when">{i.when}</span>
             <div>
               <h4>{i.href ? <a href={i.href}>{i.title}</a> : i.title}</h4>
-              <p class="where">{i.where}</p>
-              {i.text && <p>{i.text}</p>}
+              <p class="where" set:html={link(i.where, true)} />
+              {i.text && <p set:html={link(i.text, true)} />}
               {i.places && <ul class="places">{i.places.map((p) => <li>{p}</li>)}</ul>}
             </div>
           </li>

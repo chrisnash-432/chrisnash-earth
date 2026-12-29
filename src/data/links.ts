@@ -32,8 +32,46 @@ const words: [RegExp, string][] = [
   [/\bregenerative culture\b/i, '/landscapes/regenerative-culture/'],
   [/\bdepth psychology\b/i, '/landscapes/inner/#depth-psychology']
 ];
-// Greenpop goes to its own site, and does not use up either limit.
-const greenpop: [RegExp, string] = [/\bGreenpop\b/, SITE.greenpop];
+// Names that lead to other people's websites. Each address was opened and checked on 29 December 2026.
+// The words above win, so a visitor meets Chris's own page on a subject before anyone else's.
+// Left out on purpose: companies, private clients, and names whose own site could not be found.
+const GP = 'https://www.greenpop.org';
+const elsewhere: [RegExp, string][] = [
+  [/\bGreenpop\b(?! Academy| Eco Hub| Portfolio)/, SITE.greenpop],
+  [/\bPhilippi Village\b/, `${GP}/blog/transforming-philippi-village-through-urban-greening`],
+  [/\bRise Above Development\b/, `${GP}/blog/rise-above-development`],
+  [/\bReforest Fest\b/, `${GP}/reforest-fest`],
+  [/\bPlatbos(?: Conservation Trust)?\b/, 'https://platbos.co.za/'],
+  [/\bBodhi Khaya\b/, 'https://www.bodhikhaya.com/'],
+  [/\bCape Parrot Project\b/, 'https://www.wildbirdtrust.com/projects/cape-parrot-project'],
+  [/\bMulanje Mission Hospital\b/, 'https://mmh.mw/'],
+  [/\bUNESCO World Heritage\b/, 'https://whc.unesco.org/en/list/1201'],
+  [/\bCape Bioregion Coalition\b/, 'https://capebioregioncoalition.earth/'],
+  [/\bG20 Global Land Initiative\b/, 'https://g20land.org/'],
+  [/\bOpen Future Coalition\b/, 'https://www.openfuturecoalition.org/'],
+  [/\bOsa Conservation\b/, 'https://osaconservation.org/'],
+  [/\bGaia Ashram\b/, 'https://gaiaschoolasia.com/'],
+  [/\bGaia Education\b/, 'https://www.gaiaeducation.org/'],
+  [/\bGlobal Ecovillage Network\b/, 'https://ecovillage.org/'],
+  [/\bMatrimandir\b/, 'https://auroville.org/page/matrimandir'],
+  [/\bAuroville\b/, 'https://auroville.org/'],
+  [/\bKincentric Leadership\b/i, 'https://www.kincentricleadership.org'],
+  [/\bUbuntu\.Lab\b/, 'https://u-school.org/news/report-on-the-launch-of-the--ubuntulab-journey'],
+  [/\bSchool of Applied Jungian Studies\b/, 'https://appliedjung.com/clp'],
+  [/\bWork That Reconnects\b/, 'https://workthatreconnects.org'],
+  [/\bJoanna Macy\b/, 'https://www.joannamacy.net/work'],
+  [/\bCharles Eisenstein\b/, 'https://charleseisenstein.org/author'],
+  [/\bDaniel Schmachtenberger\b/, 'https://civilizationemerging.com/'],
+  [/\bErnst Götsch\b/, 'https://agendagotsch.com/en/what-is-syntropic-farming/'],
+  [/\bDavid Holmgren\b(?!’s)/, 'https://permacultureprinciples.com/permaculture-principles/'],
+  [/\bSand Talk\b/, 'https://www.textpublishing.com.au/books/sand-talk']
+];
+/** A project's own page on Greenpop's site, for the button on that project's page. */
+export const onGreenpop: Record<string, string> = {
+  'forests-for-life': `${GP}/our-work/landscape-restoration/forests-for-life`,
+  uilenkraal: `${GP}/our-work/landscape-restoration/forests-for-life/uilenkraal-forest-restoration-project`,
+  mulanje: `${GP}/our-work/landscape-restoration/forests-for-life/mulanje-landscape-restoration-project`
+};
 const PER_PARAGRAPH = 2;
 const PER_PAGE = 8;
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -43,20 +81,20 @@ export function linker(path: string, already: string[] = []) {
   const page = (href: string) => href.split('#')[0];
   const used = new Set([path, ...already].map(page));
   let left = PER_PAGE;
-  /** Pass true for short text, such as a list of facts, where only Greenpop should become a link. */
-  return (text: string, greenpopOnly = false): string => {
+  /** Pass true for short text, such as a list of facts, where only names with a website of their own should become links. */
+  return (text: string, namesOnly = false): string => {
     const found: { at: number; word: string; href: string }[] = [];
-    for (const [word, href] of greenpopOnly ? [greenpop] : [greenpop, ...words]) {
+    for (const [word, href] of namesOnly ? elsewhere : [...words, ...elsewhere]) {
       if (used.has(page(href))) continue;
       const m = word.exec(text);
       if (m) found.push({ at: m.index, word: m[0], href });
     }
     let out = '', from = 0, n = 0;
     for (const f of found.sort((a, b) => a.at - b.at)) {
-      const own = f.href !== SITE.greenpop;
+      const own = f.href.startsWith('/');
       if (own && (n === PER_PARAGRAPH || left === 0)) continue;
       if (f.at < from || used.has(page(f.href))) continue;
-      out += `${escape(text.slice(from, f.at))}<a href="${f.href}">${escape(f.word)}</a>`;
+      out += `${escape(text.slice(from, f.at))}<a${own ? '' : ' class="out"'} href="${f.href}">${escape(f.word)}</a>`;
       from = f.at + f.word.length;
       used.add(page(f.href));
       if (own) { n++; left--; }

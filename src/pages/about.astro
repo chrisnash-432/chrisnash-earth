@@ -12,6 +12,7 @@ import path from '../assets/photos/kiambu-path.jpg';
 import pool from '../assets/photos/mulanje-pool.jpg';
 import channel from '../assets/photos/kraaibosch-channel.jpg';
 import lithos from '../assets/reels/lit-garden-2017.jpg';
+import { linker } from '../data/links';
 import mural from '../assets/photos/urban-mural.jpg';
 import fern from '../assets/photos/garden-route-fern.jpg';
 import range from '../assets/photos/mulanje-range.jpg';
@@ -58,6 +59,7 @@ const training = [
     { title: 'Theory U facilitation training, Ubuntu.Lab', text: '2024 to 2025' }
   ] }
 ];
+const link = linker('/about/', [SITE.greenpop]);
 ---
 <Site
   title="About"
@@ -140,7 +142,7 @@ const training = [
     </div>
     <p class="lead">These are the teachers and traditions that shape how I understand myself and my place in the world.</p>
     <dl>
-      {inner.map((i) => <div><dt>{i.title}</dt><dd>{i.text}{i.href && <> <a href={i.href}>{i.more}</a></>}</dd></div>)}
+      {inner.map((i) => <div><dt set:html={link(i.title, true)} /><dd><Fragment set:html={link(i.text, true)} />{i.href && <> <a href={i.href}>{i.more}</a></>}</dd></div>)}
     </dl>
   </section>
 
@@ -168,7 +170,7 @@ const training = [
           <h3>{g.group}</h3>
           <ul>
             {g.items.map((t) => (
-              <li><Icon name="sprout" /><div><h4>{t.title}</h4><p>{t.text}</p></div></li>
+              <li><Icon name="sprout" /><div><h4 set:html={link(t.title, true)} /><p set:html={link(t.text, true)} /></div></li>
             ))}
           </ul>
         </section>

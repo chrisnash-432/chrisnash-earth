@@ -59,7 +59,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(o.subject)}`;
     <ol>{o.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
   </section>
 
-  {o.slug === 'facilitation' && <Held />}
+  {o.slug === 'facilitation' && <Held link={link} />}
 
   {o.ground && (
   <section class="work-body">
