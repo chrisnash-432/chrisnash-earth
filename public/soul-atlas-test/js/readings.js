@@ -524,6 +524,8 @@ export const clockSay=b=>{const c=clock(b);return!c||c.sure?'':c.place?` The clo
 // when an event of the History list fell: its own date where one is known, otherwise the middle of its year
 export const evAt=e=>e[3]===undefined?Date.UTC(e[0],6,1):Date.UTC(e[0],0,1)+e[3]*365.25*DAY;
 export function setLife(list,db,state){if(list)LIFE=list;ldb=db;lstate=state;if($('lib').open&&['ry','li','li:add'].includes(trail.at(-1)))quietly()}
-export{RH,Vo as Voice};export const seasons=y=>{const s=Astronomy.Seasons(y);return[s.mar_equinox,s.jun_solstice,s.sep_equinox,s.dec_solstice].map(q=>+q.date)};export const DX={YR,PL,NO,AN,SKYN:SKY.map(p=>p.name)};
+export{RH,Vo as Voice};export const seasons=y=>{const s=Astronomy.Seasons(y);return[s.mar_equinox,s.jun_solstice,s.sep_equinox,s.dec_solstice].map(q=>+q.date)};// a season is centred on its solstice or equinox and begins halfway from the one before, on the same day the year circle shows
+export const begins=y=>{const T=[seasons(y-1)[3],...seasons(y)];return[0,1,2,3].map(i=>[new Date((T[i]+T[i+1])/2).setHours(0,0,0,0),i])};
+export const DX={YR,PL,NO,AN,SKYN:SKY.map(p=>p.name)};
 export const get=()=>({own,natal,birthMs,asc,mc,LIFE,trail,MUSE:MUSE()});
 export{places,place,yOf,V,HOME,show,quietly,formDone,learn,YR,PLACES,MEAN,CYC,PL,SI,SKY,S as SIGNS,SG,AN,TX,EV,CIV,DEV,when,said,esc,natalAsp,signOf,houseOf,ord,up1,two,MUSE,angles,offset,lon};

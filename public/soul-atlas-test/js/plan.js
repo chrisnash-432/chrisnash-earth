@@ -23,7 +23,7 @@ function span(r,t){const d=new Date(t),y=d.getFullYear(),m=d.getMonth();
   if(r==='week'){const a=mid(y,m,d.getDate()-(d.getDay()+6)%7),e=new Date(a);return{a,b:mid(e.getFullYear(),e.getMonth(),e.getDate()+7),n:`Week of ${dm(a)}`}}
   if(r==='month')return{a:mid(y,m,1),b:mid(y,m+1,1),n:D(t,{month:'long',year:'numeric'})};
   if(r==='moon'){const q=Pr.moonAt(t).q,a=day0(q[0]),b=day0(q[4]);return t<b?{a,b,n:`Moon of ${dm(a)}`,q}:span('moon',q[4]+DAY)}
-  if(r==='season'){const L=[y-1,y,y+1].flatMap(q=>Rd.seasons(q).map((s,i)=>[day0(s),i])),k=L.findLastIndex(s=>s[0]<=t),N=C.ctx().la<0?['Autumn','Winter','Spring','Summer']:['Spring','Summer','Autumn','Winter'];return{a:L[k][0],b:L[k+1][0],n:`${N[L[k][1]]} ${new Date(L[k][0]).getFullYear()}`}}
+  if(r==='season'){const L=[y-1,y,y+1].flatMap(q=>Rd.begins(q)),k=L.findLastIndex(s=>s[0]<=t),N=C.ctx().la<0?['Autumn','Winter','Spring','Summer']:['Spring','Summer','Autumn','Winter'];return{a:L[k][0],b:L[k+1][0],n:`${N[L[k][1]]} ${new Date(L[k][0]).getFullYear()}`}}
   if(r==='year')return{a:mid(y,0,1),b:mid(y+1,0,1),n:String(y)};
   const q=Rd.RH.nine(t);return{a:day0(q.from),b:day0(q.to),n:`${q.y} to ${q.y+8}`,s:q.y}}
 const words=p=>`${full(p.a)} to ${full(p.b-DAY)}`,step=(r,k)=>{const p=span(r,cur.t);return k>0?p.b+DAY/2:p.a-DAY/2},label=a=>a.years===0?'One day, further off':a.years?`By ${D(noon(a.to),{month:'long',year:'numeric'})}`:a.from?`${a.rhythm&&R[a.rhythm]?span(a.rhythm,noon(a.from)).n:full(noon(a.from))}`:'Seed box';
