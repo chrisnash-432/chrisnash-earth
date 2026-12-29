@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Site from '../../layouts/Site.astro';
 import Icon from '../../components/Icon.astro';
+import Held from '../../components/Held.astro';
 import LetterCta from '../../components/LetterCta.astro';
 import PhotoCard from '../../components/PhotoCard.astro';
 import { SITE } from '../../config';
@@ -57,6 +58,8 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(o.subject)}`;
     <h2 class="h3">{o.stepsTitle}</h2>
     <ol>{o.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
   </section>
+
+  {o.slug === 'facilitation' && <Held />}
 
   <section class="work-body">
     <h2 class="h4">{o.ground.title}</h2>

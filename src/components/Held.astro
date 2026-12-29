@@ -1,0 +1,33 @@
+---
+// What Chris has facilitated: four groups, each a painted icon and a short list by year.
+import LandscapeMark from './LandscapeMark.astro';
+import { held } from '../data/facilitated';
+---
+<section class="held" id="facilitated">
+  <header>
+    <p class="tag">Facilitated so far</p>
+    <h2 class="h3">Courses, workshops and gatherings.</h2>
+  </header>
+  {held.map((g) => (
+    <div class="held-group">
+      <div class="held-head">
+        <LandscapeMark name={g.icon} />
+        <h3>{g.title}</h3>
+        <p>{g.text}</p>
+      </div>
+      <ol>
+        {g.items.map((i) => (
+          <li>
+            <span class="when">{i.when}</span>
+            <div>
+              <h4>{i.href ? <a href={i.href}>{i.title}</a> : i.title}</h4>
+              <p class="where">{i.where}</p>
+              {i.text && <p>{i.text}</p>}
+              {i.places && <ul class="places">{i.places.map((p) => <li>{p}</li>)}</ul>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</section>
