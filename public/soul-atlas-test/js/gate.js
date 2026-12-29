@@ -183,8 +183,8 @@ async function bring(file) {
 let leaving = false;
 async function leave() { leaving = true; localStorage.setItem(HAD, '1'); sessionStorage.removeItem(LOOK); const uid = who?.id; await now()?.store.close(); if (uid) { await Dv.drop('waiting', uid + '/3').catch(() => {}); await Dv.drop('open', uid).catch(() => {}); } await sb.auth.signOut({ scope: 'local' }).catch(() => {}); forget(); location.reload(); }
 async function erase() { must(await sb.rpc('delete_me')); leaving = true; localStorage.removeItem(HAD); await now()?.store.close(); await Dv.clear(who.id); await bodyGone(); await sb.auth.signOut({ scope: 'local' }).catch(() => {}); forget(); location.reload(); }
-// entries of a body cycle made in this browser before signing in are never in the account, so they are removed here
-const bodyGone = () => new Promise(y => { try { const q = indexedDB.deleteDatabase('soul-atlas-tryout-body'); q.onsuccess = q.onerror = q.onblocked = () => y(); } catch { y(); } });
+// this person's body cycle entries are kept only in this browser, never in the account, so they are removed here. Nobody else's are touched
+const bodyGone = async () => { try { await (await import('./bodybox.js')).drop('u/' + who.id); } catch {} };
 const forget = () => { for (const k of Object.keys(localStorage)) if (k.startsWith('soul-atlas-accounts-')) localStorage.removeItem(k); };
 
 for (const e of document.body.children) if (e !== G && e !== B && !/SCRIPT|NOSCRIPT/.test(e.tagName)) { e.inert = true; e.dataset.wait = ''; }

@@ -19,3 +19,7 @@
 /* the day at a glance */
 .dsh .glc{grid-column:1/-1}#ltext .glc header .note{margin:0;flex:none}.gln{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}#lib .gln button{flex:1 1 30%;max-width:33.3%;display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 4px;min-height:88px;border-radius:4px;text-align:center}.gln button:hover{background:rgb(var(--w)/.06)}.gln .sgi{width:36px;height:36px}.gln small{font-size:14px;color:var(--dim)}.gln b{font-weight:500;font-size:16px;line-height:1.25}#ltext .gls{margin-top:4px;font-size:14px}
 @media(min-width:700px){#lib .gln button{flex:1 1 0;max-width:none}}
+@media(max-height:740px) and (max-width:899px){.wel.welmore #title,.wel.welmore #line{display:none}}
+#wel .d2 .wg{grid-column:1/-1}
+@media(min-width:900px){#wel{max-width:520px}#wel .d2{grid-template-columns:1fr 1fr 1fr}#wel .d2 .wg{grid-column:auto}}
+@media(min-width:900px) and (max-height:760px){.wel.welmore #line{display:none}}
