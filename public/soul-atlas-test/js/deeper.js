@@ -1,15 +1,15 @@
-// Looking back further, a layer at a time: this year, the years before it, chapters, the people who mattered, and turning points.
+// Looking back further, a layer at a time: this year, the years before it, chapters, people, work, places, and turning points.
 // Each layer opens a place that already exists. Only the turning points are kept here, in 'deep' {turns:[ids of moments], after-<id>, thread}.
 import * as Rd from './readings.js';
 import * as Pr from './practice.js';
 import * as Hd from './hard.js';
 import * as Yv from './review.js';
+import * as Wy from './ways.js';
 const {esc}=Rd,$=i=>document.getElementById(i),ID='deep',turns=()=>{const v=Pr.val(ID,'turns');return Array.isArray(v)?v:[]};
 const life=()=>Pr.ctx().LIFE.filter(e=>!e.planned&&!Hd.folded(e)),wrote=r=>Pr.all().filter(([i,d])=>r.test(i)&&Object.values(d).some(v=>typeof v==='string'&&v.trim())).length,pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const F=[['yv',`Your year in review`,'Highlights, what was hard, what you learned',()=>Yv.begun()?'Begun':''],
   ['wa','The years before it','From this year back to your birth, one stretch at a time',()=>(n=>n?`${pl(n,'page')} written`:'')(wrote(/^walk-/))],
-  ['ls','Chapters','What each stretch of your life gave you and asked of you',()=>(n=>n?pl(n,'chapter')+' in your story':'')(life().filter(e=>e.kind==='chapter').length)],
-  ['wv','Key relationships','Who came in, who stayed, who changed you',()=>(n=>n?pl(n,'person').replace('persons','people'):'')(Pr.all().filter(([,d])=>d.kind==='person'&&!d.gone).length)],
+  ...Wy.LIST,
   ['dp:turn','Turning points','The few moments after which things went another way',()=>(n=>n?`${n} chosen`:'')(turns().length)],
   ['th','What keeps coming back','Threads that run through all of it',()=>(n=>n?pl(n,'thread'):'')(Pr.all().filter(([,d])=>d.kind==='thread'&&!d.gone).length)]];
 function view(k){if(k==='turn')return turning();return`<div class="sitp op"><h2>Look further back</h2><p class="ld">Start anywhere. Each step goes a little deeper than the one before it, and you can stop whenever you like.</p><div class="lks">${F.map(([g,t,x,ok])=>`<button data-k="${g}"><b>${t}</b><span>${ok()||x}</span><i><u class="${ok()?'w':''}"></u></i></button>`).join('')}</div><div class="wnav"><button data-k="bk">My book</button><button data-k="home">Homebase</button></div></div>`}

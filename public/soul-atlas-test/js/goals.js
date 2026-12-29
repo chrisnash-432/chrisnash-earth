@@ -51,7 +51,7 @@ export function page(a){if(a.type==='idea')return`<h3>Plant</h3><form class="pf"
 export function init(){const lib=$('lib'),one=i=>Pn.aims().find(a=>a.id===i),again=(i,q)=>{const T=$('ltext'),y=T.scrollTop,o=[...T.querySelectorAll('details')].map(d=>d.open);Rd.show('am:'+i,1);T.querySelectorAll('details').forEach((d,n)=>{if(o[n])d.open=true});T.scrollTop=y;if(q)lib.querySelector(q)?.focus({preventScroll:true})};
   const take=(a,k,n)=>{if(k==='n'){const S=steps(a).map(s=>({...s})),[s]=S.splice(+n,1);Pr.set(a.id,'steps',S);return s}const L=plan(k),[e]=L.splice(+n,1);put(k,L);return e};
   lib.addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;const [c,i,k,n]=b.dataset.gl.split('|');
-    if(c==='new'){const q=$('dvq');if(q&&!q.hidden){lib.querySelector(`[data-dv="kind|${i}"]`).click();q.scrollIntoView({block:'center'});return $('dvq1').focus({preventScroll:true})}return Rd.show('vis:intent')}
+    if(c==='new'){const q=$('dvq');if(q){if(q.hidden||!q.closest('.dsy').dataset.pn)lib.querySelector('[data-dv=addday]')?.click();lib.querySelector(`[data-dv="kind|${i}"]`).click();q.scrollIntoView({block:'center'});return $('dvq1').focus({preventScroll:true})}return Rd.show('vis:intent')}
     const a=one(i);if(!a)return;
     if(c==='tick'){if(k==='n'){const S=steps(a).map(s=>({...s}));S[+n].done=S[+n].done?'':today();Pr.set(i,'steps',S)}else{const L=plan(k);if(!L[+n])return;L[+n].done=!L[+n].done;put(k,L)}return again(i,'#glt')}
     if(c==='drop'){take(a,k,n);return again(i,'#glt')}

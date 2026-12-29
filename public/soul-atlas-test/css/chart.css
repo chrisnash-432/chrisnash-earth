@@ -56,7 +56,29 @@
 .or-w{display:block}.or-n{display:none}#lib .ori .or-c{width:100%}.or-w svg{display:block;width:100%;height:auto}.or-g{justify-self:end;width:max-content;max-width:min(100%,300px)}.or-i{justify-self:start;width:max-content;max-width:min(100%,300px)}
 .or-v>span{font-size:var(--t4)}}
 .dsc.two{grid-template:"l r"/minmax(0,1fr) minmax(0,1fr)}
-.dfl{display:flex;flex-direction:column;gap:22px}.dfl .dsc{margin-top:0}
-/* on a phone: today, for you, then the calendar, then the three things */
-@media(max-width:759px){.dsc.two{display:contents}.dsc.two .dsr{order:3}
-#lib .dsh .hi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;margin:14px 0 0}#ltext .dsh .hi h2{margin:0;font-size:var(--t4);text-align:left}#lib .dsh .hi .addr[open]{flex-basis:100%}.ori{margin-bottom:14px}}
+/* Today, for you: slim */
+#ltext .dsh .su{padding:12px 16px;margin:0 0 20px;text-align:center}#ltext .dsh .su header{margin:0}#ltext .dsh .su h3{font-size:var(--t2);margin:0 0 4px}
+#sutb{display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px}#sutb>p{margin:4px 0}
+.sur{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px}
+#ltext .dsh .su .sur h4{margin:0;font-size:var(--t0,.86rem);font-weight:400;color:var(--dim)}
+#ltext .dsh .su .sut{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin:0;padding:0;list-style:none}#ltext .dsh .su .sut li{margin:0;padding:0;border:0}
+#lib .dsh .su .sut button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 2px;border:0;background:none;text-align:left}
+#lib .dsh .su .sut button::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+#ltext .dsh .su .sut span:not(.vh){color:var(--dim);font-size:var(--t0,.86rem)}
+#ltext .dsh .su details{flex:0 0 100%;margin:0;text-align:center}#ltext .dsh .su details>p{max-width:44em;margin:8px auto;text-align:left}
+.dsc.two{margin-top:22px}
+@media(max-width:759px){#lib .dsh .hi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;margin:14px 0 0}#ltext .dsh .hi h2{margin:0;font-size:var(--t4);text-align:left}#lib .dsh .hi .addr[open]{flex-basis:100%}.ori{margin-bottom:14px}}
+/* your year on its own; a small box to add to a day; the closer look only when asked for */
+#ltext .dsh .dsy{display:grid;grid-template-columns:minmax(0,680px);justify-content:center}
+.dsy[data-pn=""]>.dv-pn{display:none}
+.dv-ys{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 24px;margin-top:14px}#lib .dv-ys .lk{min-height:44px}
+#ltext .dv-pn{position:relative}#lib .dv-pn .dv-x{position:absolute;right:4px;top:4px;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;font-size:22px;z-index:2}
+.dsy[data-pn=add] .dv-pn :is(.dv-ctl,.dv-bar,.dv-now1,.dv-tl .sun,.dv-tl .free,.dv-0,.dv-day>section+section){display:none!important}
+#ltext .dsy[data-pn=add] .dv-pn{padding:14px 16px;box-shadow:0 0 0 1px rgb(var(--w)/.12)}
+#ltext .dsy[data-pn=add] #dvq{margin:0;padding:0 0 4px;border:0}#ltext .dsy[data-pn=add] #dvqd{padding:4px 36px}
+#ltext .dsy[data-pn=add] .dv-day{border-top:1px solid rgb(var(--w)/.12);padding-top:12px;margin-top:6px}
+.dv-c .sr-a{margin:8px 0 0}
+@media(min-width:960px){#ltext .dsh .dsy[data-pn=more]{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
+@media(min-width:1180px){#ltext .dsh .dsy:not([data-pn=more]){grid-template-columns:minmax(0,1fr) minmax(0,640px) minmax(0,1fr);gap:20px}.dsy:not([data-pn=more])>.dv-y{grid-column:2;position:static}.dsy[data-pn=add]>.dv-pn{grid-column:3;grid-row:1;margin-top:90px!important}
+.dsy[data-pn=add] #dvq .dv-seg{display:grid!important;grid-template-columns:1fr 1fr;width:auto!important}}
+#ltext .dsh .su details>summary{justify-content:center;text-align:center;min-height:40px;padding:6px 0;font-size:var(--t0,.86rem);border:0}#ltext .dsh .su details{border:0;padding:0}#ltext .dsh .su>p,#ltext .dsh .su .sur~p{text-align:center;margin:2px auto 4px;max-width:none}
