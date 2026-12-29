@@ -78,13 +78,15 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
 .hero-side { font-size: 17px; line-height: 25px; display: grid; gap: 14px; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* The understanding */
-.understanding { padding: 120px var(--gut); text-align: center; color: var(--brown); }
-.understanding > p:not(.tag) { max-width: 940px; margin: 16px auto 0; font-size: 19px; line-height: 27px; text-wrap: balance; }
-.understanding .tag { color: var(--ink); margin-bottom: 26px; }
-.understanding .twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; margin: 52px auto 48px; }
-.understanding .twin p { padding: 6px clamp(20px, 3vw, 44px); color: var(--ink); font-size: clamp(22px, 2.1vw, 28px); line-height: 1.32; font-weight: 500; text-wrap: balance; }
-.understanding .twin p + p { border-left: 1px solid color-mix(in srgb, var(--brown) 30%, transparent); }
+/* The understanding: the art is painted on white and multiplied, so its paper is the page */
+.understanding { padding: 72px var(--gut); color: var(--brown); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 3vw, 56px); overflow: hidden; }
+.understanding .art { grid-column: 2; grid-row: 1; width: 100%; max-width: 860px; height: auto; justify-self: center; mix-blend-mode: multiply; }
+.understanding .words { grid-column: 1; grid-row: 1; max-width: 560px; justify-self: end; }
+.understanding .words > p:not(.tag) { margin: 20px 0 0; font-size: 18px; line-height: 27px; text-wrap: pretty; }
+.understanding .tag { color: var(--ink); margin: 0 0 24px; }
+.understanding .h5 { font-size: clamp(32px, 3.4vw, 50px); text-wrap: balance; }
+.understanding .twin { display: grid; gap: 18px; margin: 30px 0 28px; }
+.understanding .twin p { padding-left: 20px; border-left: 2px solid var(--orange); color: var(--ink); font-size: clamp(20px, 1.6vw, 23px); line-height: 1.32; font-weight: 500; }
 .triad { display: flex; justify-content: center; flex-wrap: wrap; gap: 32px clamp(40px, 6vw, 96px); margin-top: 64px; color: var(--ink); font-weight: 500; font-size: 19px; }
 .triad li { min-width: 160px; display: grid; align-content: start; justify-items: center; gap: 22px; }
 .c-brown { color: var(--brown); }
@@ -341,9 +343,9 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
   .stick { position: static; }
   .understanding, .projects, .offers, .letter-intro, .cta { padding-block: 80px; }
   .threads { padding-block: 80px; }
-  .understanding .twin { grid-template-columns: minmax(0, 1fr); margin: 36px auto; }
-  .understanding .twin p { padding: 0 0 24px; }
-  .understanding .twin p + p { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--brown) 30%, transparent); padding: 24px 0 0; }
+  .understanding { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 32px; }
+  .understanding .art, .understanding .words { grid-column: 1; grid-row: auto; justify-self: center; }
+  .understanding .art { width: calc(100% + 2 * var(--gut) - 16px); max-width: 680px; margin-inline: calc(8px - var(--gut)); }
   .rooted { padding: 0 0 64px; }
   .stage { top: 0; z-index: 2; aspect-ratio: auto; height: min(46svh, 420px); box-shadow: 0 14px 20px var(--ground); }
   .rooted-list { padding: 0 var(--gut); }

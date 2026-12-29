@@ -11,6 +11,7 @@ import LetterCta from '../components/LetterCta.astro';
 import network from '../assets/figures/knowledge-network.jpg';
 import dusk from '../assets/photos/drakensberg-dusk.jpg';
 import portrait from '../assets/photos/chris-nash-portrait.jpg';
+import riverOfLight from '../assets/art/river-of-light.jpg';
 import Landscapes from '../components/Landscapes.astro';
 import Reel from '../components/Reel.astro';
 import { homeReel } from '../data/reels';
@@ -48,6 +49,8 @@ const places = [
   </section>
 
   <section class="understanding">
+    <Image class="art" src={riverOfLight} alt="Watercolour of a person in a hat, seen from behind, walking on an earth path beside a river. On the far left bank stands a worn grey city of concrete flats, rust and wires. The path runs along the green right bank, past proteas and round food gardens, to small homes and two people. A wooden footbridge joins the two sides under a flat mountain." widths={[480, 800, 1200, 1620]} sizes="(max-width: 900px) 100vw, 56vw" quality={82} />
+    <div class="words">
     <p class="tag">The understanding</p>
     <h2 class="h5">A more beautiful world grows from the ground up.</h2>
     <p>I believe it is possible, and that it grows through relationship.</p>
@@ -57,6 +60,7 @@ const places = [
     </div>
     <p>The way we relate to ourselves shapes how we relate to each other and to the life around us. The land carries the result.</p>
     <p>This is an invitation to connect and collaborate, wherever you are rooted.</p>
+    </div>
   </section>
 
   <section class="letter-intro" id="landscapes">
