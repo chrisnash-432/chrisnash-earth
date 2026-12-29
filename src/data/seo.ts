@@ -7,6 +7,7 @@ export const seo: Record<string, { title: string; description: string }> = {
   '/letters/001-starting-with-nothing/': { title: 'Starting With Nothing · Letter 001 by Chris Nash', description: 'A compost heap, a wine farm, a forest after fire, and sixty-six trees. How restoring a piece of land on the Garden Route changed me as much as I changed it.' },
   '/now/': { title: 'What Chris Nash is working on now', description: 'What Chris Nash is working on this season: live restoration projects in Africa, the letters, and what is being learned along the way.' },
   '/thanks/': { title: 'Welcome · Chris Nash', description: 'You’re on the list for Inner & Outer Landscapes.' },
+  '/check-your-email/': { title: 'Check your email · Chris Nash', description: 'One more click and you’re on the list for Inner & Outer Landscapes.' },
 
   '/topics/soil-and-compost/': { title: 'Soil and compost: how living soil is made · Chris Nash', description: 'How to make a compost heap, start a no-dig bed and feed tired ground, with lessons from two pieces of land in the Western Cape, including what did not work.' },
   '/topics/forest-after-fire/': { title: 'Forest after fire: restoring burnt land · Chris Nash', description: 'Does a forest come back after fire? What returns by itself, when to plant, and what Kraaibosch and Uilenkraal in the Western Cape have taught me.' },
