@@ -1,7 +1,9 @@
 // The gift edition keeps everything in this browser. This file stands in for the store the app was first written for.
 import {unsaved,close,closed} from './safe.js';
 const P='soul-atlas-gift/',subs=[];let works=false;
-try{localStorage.setItem(P+'try','1');localStorage.removeItem(P+'try');works=true}catch{}
+try{localStorage.setItem(P+'try','1');localStorage.removeItem(P+'try');works=true}catch(e){
+  // a full browser can still be read, so what was written before stays in view
+  works=e?.name==='QuotaExceededError'||e?.code===22||e?.name==='NS_ERROR_DOM_QUOTA_REACHED'}
 const read=k=>{try{return JSON.parse(localStorage.getItem(P+k))??undefined}catch{return undefined}},keys=c=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(P+c+'/'))o.push(k.slice(P.length))}return o.sort()};
 const snap=k=>{const d=read(k);return{id:k.split('/').pop(),exists:d!==undefined,data:()=>d}};
 const tell=k=>setTimeout(()=>subs.forEach(s=>{if(s.k===k||k.startsWith(s.k+'/'))s.f()})),write=(k,v)=>{if(closed())throw Error('closed');localStorage.setItem(P+k,JSON.stringify(v));tell(k)},sub=(k,f)=>{const s={k,f};subs.push(s);setTimeout(f);return()=>subs.splice(subs.indexOf(s),1)};
