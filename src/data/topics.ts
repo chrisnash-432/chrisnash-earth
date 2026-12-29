@@ -187,7 +187,7 @@ export const topics: Topic[] = [
       {
         id: 'the-trial', title: 'What did we try at Pachamama?',
         body: [
-          'Most of the chain. There was already a sawmill and a chipper when I came, and we built the rest around them. The primary stage ran every year. In the secondary stage we milled timber and made compost, biochar and worm castings. In the tertiary stage the nursery, the food gardens and the agroforestry all took root, and some of our own planks went into the kitchen, as cladding, cupboards and shelves. Mushrooms never got as far as a sale.',
+          'Most of the chain. There was already a sawmill and a chipper when I came, and we built the rest around them. The primary stage ran every year. In the secondary stage we milled timber and made compost, biochar and worm castings. In the tertiary stage the nursery and the agroforestry took root beside the food gardens, and some of our own planks went into the kitchen, as cladding, cupboards and shelves. Mushrooms never got as far as a sale.',
           'The loop closed. Cleared trees became mulch and compost, the compost fed the nursery, and young trees went back into the ground they had come from.'
         ],
         even: true,

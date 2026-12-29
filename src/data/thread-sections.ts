@@ -41,13 +41,13 @@ export const sections: Record<string, Section[]> = {
       id: 'the-plan', title: 'The plan on paper, February 2019',
       body: [
         'In January 2019 I offered to design a plan for the land. I presented it in February, and moved there in March. I called it a holistic regeneration strategy. It opened with our own relationship to the land, and went on from there to roads, water and trees.',
-        'The sawmill, the centre and the accommodation were already there, with more potential than was being used. The plan was to connect them, and to add what was missing: a nursery, compost making and food forests.',
+        'The retreat centre with its accommodation, the sawmill, the wood chipper and some food gardens were already there, with more potential than was being used. The plan was to connect them, and to add what was missing: a nursery, compost making and food forests.',
         'Much of it came to life: the nursery, the compost, the food forest and the courses. Some of it stayed on paper in my time, such as the mushroom farm and the larger dams and swales.'
       ],
       steps: [
         ['Read the place', 'Slope, sun, water, roads, the paths that animals use, and the neighbours. All of this before the first drawing.'],
         ['Put the bones in', 'Water, access, and room to handle the wood that would come out of the clearing.'],
-        ['Let each part feed the next', 'Join the sawmill that was there to a new nursery, compost, a food garden and bees, so that what one leaves over another can use.'],
+        ['Let each part feed the next', 'Join the sawmill and the gardens that were there to a new nursery, compost and bees, so that what one leaves over another can use.'],
         ['Open the gate', 'Courses, volunteers and small enterprises, so that people could learn there and the place could begin to earn.']
       ]
     },

@@ -200,14 +200,14 @@ export const projects: Project[] = [
     threads: ['ecological-design', 'syntropic-agroforestry']
   },
   {
-    slug: 'kraaibosch', trip: 'pachamama', title: 'Pachamama, Kraaibosch', card: 'Kraaibosch: starting with nothing in a burnt forest', tags: ['Garden Route', 'Forest restoration'],
+    slug: 'kraaibosch', trip: 'pachamama', title: 'Pachamama, Kraaibosch', card: 'Kraaibosch: starting from the ground up in a burnt forest', tags: ['Garden Route', 'Forest restoration'],
     photo: { img: fromAbove, alt: 'Low over the agroforestry at Kraaibosch: curving rows of vegetables, bananas and young trees in low sun', focus: '50% 60%', credit: 'The Pachamama Project' },
     lead: 'After the 2018 Garden Route fires, we began to help a burnt forest return, and to grow a place of learning around it.',
     facts: [['Where', 'Kraaibosch, Garden Route, Western Cape, South Africa'], ['When', '2019 to 2022'], ['My role', 'Initiator and project manager'], ['With', 'The Pachamama Project, Greenpop, and many volunteers']],
     body: [
       'I first visited about three months after the fire. The land lies right beside ancient indigenous forest, and the fire had pushed its fingers deep into the forest edge. Pioneer species were already coming back there. The invasive trees were germinating too, as if marching to take the ground the fire had opened.',
       'By hand, and with a great many helpers, we cleared more than a hectare of invasive trees, planted about 4,500 trees, nearly all indigenous, and set up an agroforestry system of about 400 trees of about 50 varieties.',
-      'A small sawmill, a centre and places to stay were already there. Around them we added a nursery, compost and food gardens, held permaculture courses, and began an ecovillage design process with the people who lived there. The sawmill turned cleared wood into something useful.'
+      'A retreat centre, a small sawmill, a wood chipper and some food gardens were already there. Around them we added a nursery, compost and a food forest, held permaculture courses, and began an ecovillage design process with the people who lived there. The sawmill turned cleared wood into something useful.'
     ],
     learned: [
       { title: 'Survey before you clear', text: 'How thick the invasive stand is decides the time and the cost. Walk it and measure it first.' },
