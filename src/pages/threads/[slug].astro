@@ -28,6 +28,7 @@ const deeper = topicsFor(t.slug);
 <Site title={t.title} description={t.lead} path={path} parent={['Threads', '/#threads']} image={t.photo}>
   <section class="work-head">
     <Image src={t.photo.img} alt={t.photo.alt} widths={[700, 1100, 1441]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" style={t.photo.focus && `object-position:${t.photo.focus}`} />
+    {t.photo.credit && <p class="photo-credit by-photo">Picture: {t.photo.credit}</p>}
     <div>
       <p><a class="tag on-dark" href="/#threads">One of eight threads</a></p>
       <LandscapeMark name={`thread-${t.slug}`} loading="eager" />

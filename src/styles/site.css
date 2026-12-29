@@ -938,3 +938,22 @@ h1, .h2 { font-size: clamp(48px, 6.7vw, 96px); line-height: .92; letter-spacing:
   .pairs { padding-block: 64px; }
   .pairs-set { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
+
+/* Opening block of every inner page. On a phone it stands on a centre line, and the photo's credit sits right under the photo. */
+.photo-credit.by-photo { display: none; }
+@media (max-width: 900px) {
+  .work-head > div { align-items: center; text-align: center; }
+  .work-head .lead { max-width: 30em; text-wrap: balance; }
+  .work-head h1 { text-wrap: balance; max-width: 100%; }
+  .work-head .land-mark img { width: 132px; height: 132px; }
+  .work-head > .by-photo { display: block; margin: 0; max-width: none; padding: 12px 24px 0; text-align: center; color: rgb(255 253 246 / .78); }
+  .work-body .photo-credit { display: none; }
+  /* Photo cards with an icon: the icon stands over the title, on the dark part of the photo where it can be seen. */
+  .photo-card:has(> .icon) { align-items: center; text-align: center; }
+  .photo-card:has(> .icon)::before { content: none; }
+  .photo-card > .icon { margin: 0; }
+  .photo-card:has(> .icon) .words { justify-items: center; width: 100%; }
+  .photo-card:has(> .icon) .words::before { inset: -150px -24px -24px; }
+  .photo-card:has(> .icon) .words p { text-wrap: balance; }
+}
+@media (max-width: 560px) { .hero .tag { padding-inline: 12px; font-size: 11px; letter-spacing: .035em; } }

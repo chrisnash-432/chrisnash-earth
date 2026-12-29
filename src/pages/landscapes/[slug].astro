@@ -20,6 +20,7 @@ const link = linker(l.href);
 <Site title={l.title} description={p.lead} path={l.href} parent={['Landscapes', '/#landscapes']} image={p.photo}>
   <section class="work-head">
     <Image src={p.photo.img} alt={p.photo.alt} widths={[700, 1100, 1441]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" style={p.photo.focus && `object-position:${p.photo.focus}`} />
+    {p.photo.credit && <p class="photo-credit by-photo">Picture: {p.photo.credit}</p>}
     <div>
       <p><a class="tag on-dark" href="/#landscapes">One of four landscapes</a></p>
       <LandscapeMark name={l.slug} />
