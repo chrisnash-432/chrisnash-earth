@@ -41,19 +41,20 @@ export const sections: Record<string, Section[]> = {
       id: 'the-plan', title: 'The plan on paper, February 2019',
       body: [
         'In January 2019 I offered to design a plan for the land. I presented it in February, and moved there in March. I called it a holistic regeneration strategy. It opened with our own relationship to the land, and went on from there to roads, water and trees.',
-        'Much of it came to life: the sawmill, the nursery, the compost, the food forest and the courses. Some of it stayed on paper in my time, such as the mushroom farm and the larger dams and swales.'
+        'The sawmill, the centre and the accommodation were already there, with more potential than was being used. The plan was to connect them, and to add what was missing: a nursery, compost making and food forests.',
+        'Much of it came to life: the nursery, the compost, the food forest and the courses. Some of it stayed on paper in my time, such as the mushroom farm and the larger dams and swales.'
       ],
       steps: [
         ['Read the place', 'Slope, sun, water, roads, the paths that animals use, and the neighbours. All of this before the first drawing.'],
-        ['Put the bones in', 'Water, access, and somewhere to work the wood that would come out of the clearing.'],
-        ['Let each part feed the next', 'Sawmill, nursery, compost, food garden and bees, placed so that what one leaves over another can use.'],
+        ['Put the bones in', 'Water, access, and room to handle the wood that would come out of the clearing.'],
+        ['Let each part feed the next', 'Join the sawmill that was there to a new nursery, compost, a food garden and bees, so that what one leaves over another can use.'],
         ['Open the gate', 'Courses, volunteers and small enterprises, so that people could learn there and the place could begin to earn.']
       ]
     },
     {
       id: 'organic-matter', title: 'From a cleared tree to a new forest',
       body: [
-        'The common way to deal with cleared trees is to burn them. We wanted to keep that goodness on the land, so in our plans the word waste became the word matter.',
+        'The common way to deal with cleared trees is to burn them, to manage the fuel load and lower the risk of wildfire. We wanted to keep that goodness on the land, so in our plans the word waste became the word matter.',
         'The best trunks were milled into timber. The rest was chipped, chopped for firewood or charred. Chips and charcoal went into compost and mulch, and the compost fed the nursery, the food garden and the next planting. In 2021 we made about 15 cubic metres of it.',
         'What came from the wood helped, though it never paid for the restoration by itself. It is slower than a fire, and it needs machines, hands and somebody to look after the whole circle.'
       ],
@@ -200,7 +201,7 @@ export const sections: Record<string, Section[]> = {
       id: 'financing', step: 8, title: 'A bioregional financing facility',
       diagrams: ['growth'],
       body: [
-        'Most restoration is paid for one project at a time. The grant ends, the team moves on, and the valley goes back to waiting. A financing facility belongs to a place. It gathers money around the whole portfolio, and the people who live there have a real say in where it goes.',
+        'Most restoration is paid for one project at a time. The grant ends, the team moves on, and the valley goes back to waiting. A financing facility belongs to a place. It gathers money around the whole portfolio, and the people who live there have a real say in where it goes. The idea comes from Samantha Power and Leon Seefeld of the BioFi Project.',
         'It comes last because every step before it builds the trust it needs. Then it feeds the next turn of the circle, back to the land and its story.',
         'So here is where the whole journey stands today. The baselines are real and growing. The commons, the BioHubs and the financing are wanted and sketched, and still to be built with the first landscapes that choose them. If you are holding a place like this, I would love to compare notes.'
       ],
