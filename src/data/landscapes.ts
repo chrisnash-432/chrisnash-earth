@@ -54,7 +54,7 @@ export const landscapes: Landscape[] = [
       second: { img: pool, alt: 'A waterfall dropping into a clear, still rock pool below forest', caption: 'A pool on Mulanje Mountain, Malawi.' },
       tryTitle: 'One thing to try', tryText: 'Before your next planning meeting, sit for twenty minutes on the land you are planning for. Write down what you noticed before you write down what you want to do.',
       threads: ['regenerative-leadership', 'ecovillage-design'],
-      more: ['Read the first letter: Starting With Nothing', '/letters/001-starting-with-nothing/'],
+      more: ['Read the first letter: Humble Beginnings', '/letters/001-humble-beginnings/'],
       path: {
         title: 'One path, in three parts',
         text: 'Working with land keeps sending me back to the same three things: remembering that it is alive, looking at what I bring to it, and asking what happened here before I came. I am still a student of all three.',
@@ -132,7 +132,7 @@ export const landscapes: Landscape[] = [
         'I see it in small places. Neighbours who share a firebreak and a nursery. A garden that belongs to the street it stands on. A project that carries on when the funding pauses, because the people in it like and trust each other.',
         'I don’t have a finished picture of it. This is where I ask the bigger questions out loud, and I would love to hear how you answer them.'
       ],
-      quote: 'The landscapes and spaces that we design and transform, change us in return, shaping our behaviours, the way we think, and the way we live.', quoteFrom: '/letters/001-starting-with-nothing/',
+      quote: 'The landscapes and spaces that we design and transform, change us in return, shaping our behaviours, the way we think, and the way we live.', quoteFrom: '/letters/001-humble-beginnings/',
       partsTitle: 'Questions I keep coming back to',
       parts: [
         { title: 'What do we count as wealth?', text: 'Soil, clean water, skill, trust and time are all wealth. What would change if we looked after them the way we look after money?' },

@@ -73,6 +73,9 @@ const elsewhere: [RegExp, string][] = [
   [/\bDavid Holmgren\b(?!’s)/, 'https://permacultureprinciples.com/permaculture-principles/'],
   [/\bSand Talk\b/, 'https://www.textpublishing.com.au/books/sand-talk']
 ];
+/** Greenpop's own words on its consulting. Its menu points to /consulting, which did not exist on 29 December 2026,
+ *  so this goes to the consulting part of the front page. Change it here once the page is back. */
+export const greenpopConsulting = `${GP}/#:~:text=Consulting%20for%20impact`;
 /** A project's own page on Greenpop's site, for the button on that project's page. */
 export const onGreenpop: Record<string, string> = {
   'forests-for-life': `${GP}/our-work/landscape-restoration/forests-for-life`,

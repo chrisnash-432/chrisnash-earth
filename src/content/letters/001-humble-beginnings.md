@@ -1,5 +1,5 @@
 ---
-title: "Starting With Nothing"
+title: "Humble Beginnings"
 number: 1
 date: 2026-07-25
 summary: "A compost heap, a wine farm, a forest after fire, and sixty-six trees. How restoring a piece of land changed me as much as I changed it."

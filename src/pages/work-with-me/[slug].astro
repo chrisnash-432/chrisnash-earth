@@ -6,7 +6,7 @@ import Held from '../../components/Held.astro';
 import LetterCta from '../../components/LetterCta.astro';
 import PhotoCard from '../../components/PhotoCard.astro';
 import { SITE } from '../../config';
-import { linker } from '../../data/links';
+import { greenpopConsulting, linker } from '../../data/links';
 import { offers, type Offer } from '../../data/offers';
 
 export function getStaticPaths() {
@@ -38,7 +38,9 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(o.subject)}`;
       {o.facts.map(([k, v]) => <div><dt>{k}</dt><dd set:html={link(v, true)} /></div>)}
       {o.photo.credit && <div><dt>Photo</dt><dd>{o.photo.credit.replace('Photo: ', '')}</dd></div>}
     </dl>
-    <div class="prose">{o.body.map((t) => <p set:html={link(t)} />)}</div>
+    <div class="prose">{o.body.map((t) => <p set:html={link(t)} />)}
+      {o.slug === 'consulting-with-greenpop' && <p class="btns"><a class="btn dark" href={greenpopConsulting}>Consulting on Greenpop’s site ↗</a></p>}
+    </div>
   </section>
 
   <section class="services">

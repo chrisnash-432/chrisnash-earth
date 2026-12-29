@@ -219,7 +219,7 @@ export const projects: Project[] = [
       { title: 'Share the load', text: 'Too much rested on one person. Restoration needs paid roles and more than one pair of shoulders.' },
       { title: 'Grants carry part of it', text: 'Name the income that will look after the land in the first three years.' }
     ],
-    threads: ['landscape-restoration', 'ecovillage-design', 'syntropic-agroforestry', 'ecological-design', 'regenerative-leadership'], links: [['Read the first letter, “Starting With Nothing”', '/letters/001-starting-with-nothing/']]
+    threads: ['landscape-restoration', 'ecovillage-design', 'syntropic-agroforestry', 'ecological-design', 'regenerative-leadership'], links: [['Read the first letter, “Humble Beginnings”', '/letters/001-humble-beginnings/']]
   },
   {
     slug: 'green-zones', trip: 'greenZones', title: 'Heineken Green Zones', card: 'Green Zones: ten neighbourhoods, ten community partners', tags: ['Four cities', 'Urban greening'],

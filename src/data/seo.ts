@@ -4,7 +4,7 @@ export const seo: Record<string, { title: string; description: string }> = {
   '/': { title: 'Chris Nash · Landscape restoration, regenerative culture', description: 'Chris Nash works on restoring land and the cultures that tend it, from Cape Town. Forests, farms, green cities and bioregions in Africa, and a monthly letter.' },
   '/about/': { title: 'About Chris Nash · Restoration leader, Cape Town', description: 'From a small wine farm outside Cape Town to restoration work in four African countries. The path, the teachers and the training of Chris Nash, agroecologist.' },
   '/letters/': { title: 'Inner & Outer Landscapes · A letter by Chris Nash', description: 'One letter a month from Chris Nash on ecological restoration, inner development and regenerative culture, written from live fieldwork in Africa.' },
-  '/letters/001-starting-with-nothing/': { title: 'Starting With Nothing · Letter 001 by Chris Nash', description: 'A compost heap, a wine farm, a forest after fire, and sixty-six trees. How restoring a piece of land on the Garden Route changed me as much as I changed it.' },
+  '/letters/001-humble-beginnings/': { title: 'Humble Beginnings · Letter 001 by Chris Nash', description: 'A compost heap, a wine farm, a forest after fire, and sixty-six trees. How restoring a piece of land on the Garden Route changed me as much as I changed it.' },
   '/thanks/': { title: 'Welcome · Chris Nash', description: 'You’re on the list for Inner & Outer Landscapes.' },
   '/check-your-email/': { title: 'Check your email · Chris Nash', description: 'One more click and you’re on the list for Inner & Outer Landscapes.' },
 

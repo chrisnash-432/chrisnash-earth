@@ -19,7 +19,7 @@ const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromi
 const pages = [
   ['home', '/'],
   ['letters', '/letters/'],
-  ['letter-001', '/letters/001-starting-with-nothing/'],
+  ['letter-001', '/letters/001-humble-beginnings/'],
   ['about', '/about/'],
   ['now', '/now/'],
   ['404', '/nope']
@@ -34,7 +34,7 @@ for (const [name, path] of pages) {
   await pg.close();
 }
 // mobile home + letter
-for (const [name, path] of [['home-mobile', '/'], ['letter-mobile', '/letters/001-starting-with-nothing/']]) {
+for (const [name, path] of [['home-mobile', '/'], ['letter-mobile', '/letters/001-humble-beginnings/']]) {
   const pg = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await pg.emulateMedia({ reducedMotion: 'reduce' });
   await pg.goto('http://localhost:4321' + path, { waitUntil: 'networkidle' });
