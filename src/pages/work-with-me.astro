@@ -10,17 +10,25 @@ import coast from '../assets/photos/cape-town-last-light.jpg';
 import seed from '../assets/photos/kraaibosch-seed.jpg';
 import valley from '../assets/photos/hogsback-valley.jpg';
 import path from '../assets/photos/kiambu-path.jpg';
+import regrowth from '../assets/reels/uil-regrowth.jpg';
+import greenZone from '../assets/reels/hgz-philippi-above.jpg';
+import settlement from '../assets/photos/kraaibosch-settlement.jpg';
+import circleGarden from '../assets/reels/lit-circular-garden.jpg';
+import soil from '../assets/reels/kra-beds-ready.jpg';
+import mural from '../assets/photos/urban-mural.jpg';
+import yellowwood from '../assets/photos/crags-yellowwood.jpg';
+import drone from '../assets/figures/nature-tech-landscape.jpg';
 import portrait from '../assets/photos/chris-nash-portrait.jpg';
 
 const talks = [
-  { icon: 'trees', title: 'Landscape restoration', href: '/threads/landscape-restoration/', text: 'My own path in it, from a burnt forest to work across four countries.' },
-  { icon: 'building-2', title: 'Urban greening', href: '/threads/urban-greening/', text: 'Community-led greening and rewilding across South Africa’s cities.' },
-  { icon: 'house', title: 'Ecovillage design', href: '/threads/ecovillage-design/', text: 'How people live and work together in a place, across all its dimensions.' },
-  { icon: 'drafting-compass', title: 'Permaculture design', href: '/threads/ecological-design/#permaculture', text: 'Landscapes designed to work with nature for water, soil and biodiversity.' },
-  { icon: 'shovel', title: 'Soil health', text: 'The living ground beneath every restoration project.' },
-  { icon: 'earth', title: 'Culture, worldviews and cosmologies', href: '/landscapes/regenerative-culture/', text: 'The stories people live by, and which of them help all life to be well.' },
-  { icon: 'eye', title: 'The inner path and restoration', href: '/landscapes/inner/', text: 'The connection between inner development and the outer work.' },
-  { icon: 'brain-circuit', title: 'AI and regenerative technology', href: '/threads/nature-tech/', text: 'How AI could be built & stewarded toward the conditions for life to thrive.' }
+  { icon: 'trees', title: 'Landscape restoration', photo: { img: regrowth }, href: '/threads/landscape-restoration/', text: 'My own path in it, from a burnt forest to work across four countries.' },
+  { icon: 'building-2', title: 'Urban greening', photo: { img: greenZone }, href: '/threads/urban-greening/', text: 'Community-led greening and rewilding across South Africa’s cities.' },
+  { icon: 'house', title: 'Ecovillage design', photo: { img: settlement }, href: '/threads/ecovillage-design/', text: 'How people live and work together in a place, across all its dimensions.' },
+  { icon: 'drafting-compass', title: 'Permaculture design', photo: { img: circleGarden }, href: '/threads/ecological-design/#permaculture', text: 'Landscapes designed to work with nature for water, soil and biodiversity.' },
+  { icon: 'shovel', title: 'Soil health', photo: { img: soil }, href: '/topics/soil-and-compost/', text: 'The living ground beneath every restoration project.' },
+  { icon: 'earth', title: 'Culture, worldviews and cosmologies', photo: { img: mural }, href: '/landscapes/regenerative-culture/', text: 'The stories people live by, and which of them help all life to be well.' },
+  { icon: 'eye', title: 'The inner path and restoration', photo: { img: yellowwood }, href: '/landscapes/inner/', text: 'The connection between inner development and the outer work.' },
+  { icon: 'brain-circuit', title: 'AI and regenerative technology', photo: { img: drone }, href: '/threads/nature-tech/', text: 'How AI could be built & stewarded toward the conditions for life to thrive.' }
 ];
 
 const faqs = [
@@ -51,7 +59,7 @@ const faqs = [
 
   <section class="related">
     <h2 class="h3">Four ways to work together</h2>
-    <div class="card-row">
+    <div class="card-row four">
       {offers.map((o) => <PhotoCard href={`/work-with-me/${o.slug}/`} photo={o.photo} icon={o.icon} title={o.title} />)}
     </div>
   </section>
@@ -61,7 +69,7 @@ const faqs = [
     <h2 class="h5">Keynotes, panels, teaching and workshops for organisations, funders, universities and networks. I speak from projects I have worked on, including the parts that did not go to plan, with real numbers.</h2>
     <p class="lead">Topics I have spoken and taught on (and would like to speak more on):</p>
     <ul>
-      {talks.map((t) => <li><Icon name={t.icon} /><div><h3>{t.href ? <a href={t.href}>{t.title}</a> : t.title}</h3><p>{t.text}</p></div></li>)}
+      {talks.map((t) => <li><PhotoCard href={t.href} photo={t.photo} icon={t.icon} title={t.title} text={t.text} /></li>)}
     </ul>
   </section>
 
