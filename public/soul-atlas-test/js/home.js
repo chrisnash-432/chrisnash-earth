@@ -14,6 +14,9 @@ import {AREA} from './map.js';
 import * as Sg from './signs.js';
 import * as Dv from './days.js';
 import * as Td from './today.js';
+import * as Yv from './review.js';
+import * as Op from './opening.js';
+import * as Su from './suits.js';
 const loose=i=>i.h==null,few=L=>L.filter(loose).length<3;
 const {esc}=Rd,DAY=864e5,$=i=>document.getElementById(i),D=(t,o)=>new Date(t).toLocaleDateString('en-GB',o),noon=s=>+new Date(s+'T12:00'),day=n=>{const d=new Date;return iso(+new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12))};
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},col=a=>AREA[a]?.[1]||'#7d8a8c';
@@ -33,8 +36,8 @@ const fitting=()=>card('c6','Find a fitting day',`<p>Choose a part of life, and 
 function moon(){const c=$('hmoon');if(!c)return;const d=Dy.disc0(((+c.dataset.a%360)+360)%360);if(!d)return setTimeout(moon,300);c.getContext('2d').drawImage(d,0,0,c.width,c.height);c.classList.add('in')}
 // one place to add anything
 const adds=own=>`<details class="addr"><summary>Add</summary><div class="acts">${see('li:add','A moment in my story')}${own?'<button class="lk" data-hm="note">A note for today</button>':''}${see('vis:intent','An intention')}${see('ph','A photo')}</div></details>`;
-function view(){const h=new Date().getHours(),own=Rd.get().own;setTimeout(moon);return`<div class="dsh"><div class="hi"><p>${D(Date.now(),{weekday:'long',day:'numeric',month:'long'})}</p><h2>Good ${h<12?'morning':h<18?'afternoon':'evening'}</h2>${Cm.vision()?`<button class="nth" data-k="vis:vision">${esc(Cm.vision())}</button>`:''}</div>${adds(own)}${own?'':`<section class="cd c7"><h3>Welcome</h3><p>Soul Atlas sets your own life beside the real sky. What you see here is a sample until you add your birth.</p><button class="big" data-k="birth">Add your birth</button></section>`}${acct_()}${Dv.parts.strip()}${todayBar()}${Dv.parts.calendar()}${three()}${Dv.parts.practiceCard()}${Bk.card()}${compass()}${growing()}${Dv.parts.noBoard()}${fitting()}</div>`}
-export function init(c){c.V.home=view;Rd.HOME.home='home';Dv.init(c);const lib=$('lib'),re=q=>{const s=$('ltext').scrollTop;Rd.show('home',1);$('ltext').scrollTop=s;if(q)lib.querySelector(q)?.focus({preventScroll:true})};
+function view(){const h=new Date().getHours(),own=Rd.get().own;setTimeout(moon);return`<div class="dsh"><div class="hi"><p>${D(Date.now(),{weekday:'long',day:'numeric',month:'long'})}</p><h2>Good ${h<12?'morning':h<18?'afternoon':'evening'}</h2>${Cm.vision()?`<button class="nth" data-k="vis:vision">${esc(Cm.vision())}</button>`:''}</div>${adds(own)}${own?'':`<section class="cd c7"><h3>Welcome</h3><p>Soul Atlas sets your own life beside the real sky. What you see here is a sample until you add your birth.</p><button class="big" data-k="birth">Add your birth</button></section>`}${own&&!Op.open()?Su.card():''}${acct_()}${own?Op.card():''}${own&&Op.open()?Su.card():''}${Dv.parts.strip()}${todayBar()}${Dv.parts.calendar()}${three()}${Dv.parts.practiceCard()}${Yv.card()}${Bk.card()}${compass()}${growing()}${Dv.parts.noBoard()}${own?'':fitting()}</div>`}
+export function init(c){c.V.home=view;Rd.HOME.home='home';Dv.init(c);Su.init();const lib=$('lib'),re=q=>{const s=$('ltext').scrollTop;Rd.show('home',1);$('ltext').scrollTop=s;if(q)lib.querySelector(q)?.focus({preventScroll:true})};
   lib.addEventListener('click',e=>{const b=e.target.closest('[data-hm]');if(!b)return;const [a,x,...y]=b.dataset.hm.split('|'),k=day(0),L=get(k).map(i=>({...i}));
     
     if(a==='note'){const t=lib.querySelector('.c8 textarea');t?.scrollIntoView({block:'center'});return t?.focus({preventScroll:true})}

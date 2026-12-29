@@ -9,7 +9,7 @@ import * as Ca from './care.js';
 import * as Mi from './mine.js';
 import {pinned} from './days.js';
 const {esc}=Rd,$=i=>document.getElementById(i),ID='compass',AK=Object.keys(AREA);let C=null,X=null,pull={},what='';
-const WORDS=['Honesty','Kindness','Courage','Freedom','Family','Friendship','Love','Community','Service','Justice','Nature','Beauty','Creativity','Play','Curiosity','Learning','Wisdom','Craft','Excellence','Adventure','Health','Rest','Simplicity','Stillness','Faith','Spirit','Presence','Patience','Loyalty','Trust','Generosity','Gratitude','Humour','Independence','Security','Leadership'];
+export const WORDS=['Honesty','Kindness','Courage','Freedom','Family','Friendship','Love','Community','Service','Justice','Nature','Beauty','Creativity','Play','Curiosity','Learning','Wisdom','Craft','Excellence','Adventure','Health','Rest','Simplicity','Stillness','Faith','Spirit','Presence','Patience','Loyalty','Trust','Generosity','Gratitude','Humour','Independence','Security','Leadership'];
 const doc=()=>Pr.all().find(([i])=>i===ID)?.[1]||{},txt=f=>String(doc()[f]??'').trim(),list=f=>{const v=doc()[f];return Array.isArray(v)?v:[]},slug=v=>'w-'+v.toLowerCase().replace(/[^a-z0-9]+/g,'-'),nice=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l.at(-1):l[0]||'',up=s=>s[0].toUpperCase()+s.slice(1);
 export const values=()=>list('values'),first=()=>list('first').filter(a=>AREA[a]),vision=()=>txt('vision');
 // how near the front a part of life stands: 0 is first

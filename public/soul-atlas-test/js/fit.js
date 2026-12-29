@@ -64,8 +64,9 @@ function sky(a){const {own,natal,MUSE}=Rd.get(),t=Date.now(),S=K.SIGNS,HS=houses
   if(who.length)out.push(`You were born with ${nice(who.map(([p,h])=>`<b>${TH(p)}</b> in the ${ORD[h-1]} house`))}.`);
   return`<ul class="now">${out.map(x=>`<li>${x}</li>`).join('')}</ul>`}
 const already=k=>[...X.aims().filter(a=>(a.state||'open')==='open'&&a.rhythm==='day'&&a.from===k&&a.id!==fit.id).map(a=>a.title),...Pr.ctx().LIFE.filter(e=>e.planned&&String(e.start)===k).map(e=>e.title),...Pr.gates().filter(g=>g.date===k).map(g=>g.title)];
-function view(id){const [base,ar]=String(id).split('|'),s=X.aims().find(a=>a.id===base);if(id!==fit.key)fit={key:id,id:s?base:'',a:AREA[ar]?ar:AREA[s?.area]?s.area:base==='new'&&AREA[X.area()]?X.area():'',w:'',len:fit.len,page:0};
-  const {own,MUSE}=Rd.get(),a=fit.a,w=fit.w,title=s?.title||(base==='new'?X.title():''),head=`<h2 class="pnt">Find a fitting day</h2>${title?`<p class="ld pnt">For “${esc(title)}”.</p>`:''}`,foot=`<div class="wnav"><button data-k="${s?'am:'+esc(base):'pn'}">${s?'Back to the seed':'Plan ahead'}</button><button data-k="home">Homebase</button></div>`;
+let said='';/* what the person typed, for the page and for the plan */export const name=t=>{said=t;fit.key=''};
+function view(id){const [base,ar,wo]=String(id).split('|'),s=X.aims().find(a=>a.id===base);if(id!==fit.key)fit={key:id,id:s?base:'',a:AREA[ar]?ar:AREA[s?.area]?s.area:base==='new'&&AREA[X.area()]?X.area():'',w:LIFE[ar]?.do[wo]?wo:'',len:fit.len,page:0};
+  const {own,MUSE}=Rd.get(),a=fit.a,w=fit.w,title=s?.title||(base==='new'?X.title():base==='any'?said:''),head=`<h2 class="pnt">Find a fitting day</h2>${title?`<p class="ld pnt">For “${esc(title)}”.</p>`:''}`,foot=`<div class="wnav"><button data-k="${s?'am:'+esc(base):'pn'}">${s?'Back to the seed':'Plan ahead'}</button><button data-k="home">Homebase</button></div>`;
   if(!a)return`${head}<p class="ld pnt">Which part of life is it for?</p><div class="spoke" role="group" aria-label="Part of life">${Cm.order().map(k=>`<button data-fd="a|${k}"><i style="background:${AREA[k][1]}"></i>${AREA[k][0]}</button>`).join('')}</div>${foot}`;
   const F0=LIFE[a],real=`<div class="keep first"><p><small>First, the real things</small>${F0.q}</p></div>`;let body='';
   if(w){const F=days(a,w,iso(Date.now()+DAY),fit.len),n=fit.page%Math.max(1,F.out.length),S=F.out[n]||[],rest=F.total-S.length,others=F.T.filter(p=>p!==F.P);
@@ -82,6 +83,6 @@ export const door=(id,t)=>`<button type="button" data-k="fd:${esc(id||'new')}">$
 export function init(c,x){C=c;X=x;c.V.fd=view;Rd.HOME.fd='pn';
   $('lib').addEventListener('click',e=>{const b=e.target.closest('[data-fd]');if(!b)return;const [a,v]=b.dataset.fd.split('|');
     if(a==='open')return c.day(v);
-    if(a==='use')return x.use(fit.id,v,fit.a,fit.key!=='new');
+    if(a==='use'){const t=fit.key.startsWith('any')?said:'';said='';return x.use(fit.id,v,fit.a,fit.key!=='new',t)}
     if(a==='a'){fit.a=v;fit.w='';fit.page=0;if(fit.key.startsWith('any'))fit.key='any|'+v}if(a==='w'){fit.w=v;fit.page=0}if(a==='len'){fit.len=+v;fit.page=0}if(a==='more')fit.page=(fit.page+1);
     const s=$('ltext').scrollTop;Rd.show('fd:'+fit.key,1);if(a!=='a')$('ltext').scrollTop=s;const n=$('lib').querySelector(`[data-fd="${CSS.escape(b.dataset.fd)}"]`);n?.focus({preventScroll:true});if(a==='w')$('fdo').scrollIntoView({block:'nearest'});if(a==='more')$('fdo').scrollIntoView({block:'start'})})}

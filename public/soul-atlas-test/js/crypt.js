@@ -5,7 +5,7 @@
 //   device key   from it: seals what waits on this device
 //
 // So a glance at the table of pages shows nothing, and pages cannot be swapped between people. It is NOT a promise that nobody
-// but the person can read them: whoever runs the service holds the key too. Chris chose this on 28 December 2026, over a
+// but the person can read them: whoever runs the service holds the key too. decided on 28 December 2026, over a
 // passphrase that could be lost.
 const S = crypto.subtle, enc = new TextEncoder(), dec = new TextDecoder();
 export const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };

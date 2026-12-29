@@ -1,4 +1,4 @@
-// One event of the sky circle, opened: what it is, its themes, how the tradition reads it, and where it falls for the person. Asked by Chris, 29 December 2026.
+// One event of the sky circle, opened: what it is, its themes, how the tradition reads it, and where it falls for the person. Asked for on 29 December 2026.
 // The first part is measured. Everything under "The tradition" is a reading, and is named as one.
 import * as K from './sky.js';
 import * as Rd from './readings.js';

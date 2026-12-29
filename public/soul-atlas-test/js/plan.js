@@ -130,10 +130,12 @@ export function today(){const N=now().slice(0,3),W=due().slice(0,2);if(!N.length
 const save=(id,o)=>{const [k,...r]=Object.entries(o).reverse();Pr.also(id,Object.fromEntries(r));Pr.set(id,k[0],k[1])},go=k=>Rd.show(k);
 const far=n=>{const d=new Date;return{years:n,...(n&&{from:iso(d),to:iso(+new Date(d.getFullYear()+n,d.getMonth(),d.getDate()))})}},put=(a,p,r)=>({rhythm:r,from:iso(p.a+DAY/2),to:iso(p.b-DAY/2)});
 // a day chosen on Find a fitting day: a seed moves there and remembers where it was, or a new one is started there
-const useDay=(id,k,area,fresh)=>{const a=aims().find(q=>q.id===id);if(a){save(id,{...(!a.area&&area&&{area}),was:a.was||{rhythm:a.rhythm||'',from:a.from||'',to:a.to||''},rhythm:'day',from:k,to:k});go('am:'+id)}else{draft={...(fresh?{}:draft),area};cur={r:'week',t:noon(k),day:k};go('pn');$('sowh')?.scrollIntoView();$('plt')?.focus({preventScroll:true})}};
+const useDay=(id,k,area,fresh,title)=>{const a=aims().find(q=>q.id===id);if(a){save(id,{...(!a.area&&area&&{area}),was:a.was||{rhythm:a.rhythm||'',from:a.from||'',to:a.to||''},rhythm:'day',from:k,to:k});go('am:'+id)}else{draft={...(fresh?{}:draft),area,...(title&&{title:title[0].toUpperCase()+title.slice(1)})};cur={r:'week',t:noon(k),day:k};go('pn');$('sowh')?.scrollIntoView();$('plt')?.focus({preventScroll:true})}};
 // seeds planted from The turning year: from one new moon to the end of the thirteen
+// planted from the wheel of a life, at the day, the month or the year that was chosen
+export const plantAt=(o,g,t)=>{const id=uid('aim-');save(id,{kind:'aim',state:'open',made:iso(Date.now()),...(g==='d'?{rhythm:'day',from:iso(t),to:iso(t)}:put({},span(g==='m'?'month':'year',t),g==='m'?'month':'year')),...Object.fromEntries(Object.entries(o).filter(q=>q[1]))});return id};
 export const plant=o=>save(uid('aim-'),{kind:'aim',type:'intention',state:'open',made:iso(Date.now()),...Object.fromEntries(Object.entries(o).filter(q=>q[1]))});
-export function init(c){C=c;Object.assign(c.V,{pn:view,am:seed,ls:learn,th:weave});Ft.init(c,{aims,use:useDay,title:()=>draft?.title||'',area:()=>draft?.area||''});
+export function init(c){C=c;Object.assign(c.V,{pn:k=>!draft&&Rd.RH.empty?.('pn')||view(k),am:seed,ls:learn,th:weave});Ft.init(c,{aims,use:useDay,title:()=>draft?.title||'',area:()=>draft?.area||''});
   // the compass plants its intentions here, so that they are ordinary seeds
   Cm.init(c,{aims,row,start:d=>{draft=d;go('pn');$('sowh')?.scrollIntoView()},plant:(o,r)=>save(uid('aim-'),{kind:'aim',state:'open',made:iso(Date.now()),...(/^y\d$/.test(r)?far(+r[1]):put({},span(r,Date.now()),r)),...Object.fromEntries(Object.entries(o).filter(q=>q[1]))})});const lib=$('lib');
   lib.addEventListener('keydown',e=>{const t=e.target.closest?.('text[data-pl],g[data-pl]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});

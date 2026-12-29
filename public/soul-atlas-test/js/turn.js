@@ -6,6 +6,7 @@ import * as Pr from './practice.js';
 import * as Hd from './hard.js';
 import * as Pn from './plan.js';
 import * as Kp from './keep.js';
+import * as Ci from './circle.js';
 const DAY=864e5,{esc}=Rd,N=13,$=i=>document.getElementById(i);
 const D=(t,o)=>new Date(t).toLocaleDateString('en-GB',o||{day:'numeric',month:'long'}),sm=t=>D(t,{day:'numeric',month:'short'}),full=t=>D(t,{day:'numeric',month:'long',year:'numeric'}),iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const said=(id,f)=>String(Pr.val(id,f)??'').trim(),sign=t=>K.SIGNS[Math.floor((K.lon('Moon',t)%360+360)%360/30)];
@@ -27,11 +28,11 @@ let old='',at=null,pick=null,draft={},wide=false;const cur=()=>old?round(Date.pa
 const seeds=R=>Pn.aims().filter(a=>a.turn===R.k);
 
 /* ---------- the ring ---------- */
-function ring(R,ahead){const C=173,r=126,T=ahead?R.on:R.back,n=Date.now(),S=ahead?seeds(R):[],sel=ahead?pick:at,here=ahead?T.findLastIndex(t=>t<=n):-1;
-  const dots=T.map((t,i)=>{const a=(i/N*360-90)*Math.PI/180,x=(C+r*Math.cos(a)).toFixed(1),y=(150+r*Math.sin(a)).toFixed(1),w=ahead?S.some(s=>s.from===iso(t)):!!said(R.turn,'m'+i),on=i===sel;
-    return`<g class="obq${on?' on':''}" data-tu="${ahead?'new':'full'}|${i}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${ahead?'New':'Full'} Moon, ${full(t)}${w?ahead?', something begins here':', written':''}"><circle cx="${x}" cy="${y}" r="26" fill="transparent"/>${on?`<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`:''}<circle cx="${x}" cy="${y}" r="13" class="${ahead?'tun':'tuf'}${w?' w':''}"/>${ahead&&w?`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--hot)"/>`:''}${i===here&&n<R.end?`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="var(--hot)" stroke-width="1.6"/>`:''}</g>`}).join('');
-  const word=said(R.ahead,'word'),mid=ahead?[word||String(new Date(T[6]).getFullYear()),sel===null?(here>=0&&n<R.end?`moon ${here+1} of 13`:'thirteen moons'):`New Moon, ${sm(T[sel])}`]:[sm(T[sel]),`Full Moon in ${sign(T[sel])}`],big=mid[0].length>14?22:mid[0].length>9?28:38;
-  return`<div class="orb tur"><svg viewBox="0 0 346 300" role="group" aria-label="${ahead?'The thirteen new moons ahead':'The last thirteen full moons'}"><circle cx="${C}" cy="150" r="${r}" fill="none" stroke="var(--line)" stroke-width="1.2"/>${dots}<text x="${C}" y="152" text-anchor="middle" class="obn" style="font-size:${big}px">${esc(mid[0].length>22?mid[0].slice(0,21)+'…':mid[0])}</text><text x="${C}" y="178" text-anchor="middle" font-size="14" class="obs">${esc(mid[1])}</text></svg></div>`}
+// thirteen moons on the one circle: behind you a line for each full Moon you have written about, ahead of you the seeds. The chosen moon stands lit
+const lune=t=>Pr.moonAt(t+DAY/2).q;
+function ring(R,ahead){const T=ahead?R.on:R.back,n=Date.now(),sel=ahead?pick:at,here=ahead?T.findLastIndex(t=>t<=n):-1,word=said(R.ahead,'word'),end=i=>T[i+1]??R.end,q=sel===null?null:ahead?[T[sel],end(sel)]:[lune(T[sel])[0],lune(T[sel])[4]];
+  const mid=ahead?[word?word.length>16?word.slice(0,15)+'…':word:String(new Date(T[6]).getFullYear()),sel===null?here>=0&&n<R.end?`moon ${here+1} of 13`:'thirteen moons':`from ${sm(T[sel])}`]:[sm(T[sel]),`in ${sign(T[sel])}`];
+  return`<div class="tur">${Ci.draw(ahead?'tun':'tuf',{a:iso(ahead?T[0]:lune(T[0])[0]),b:iso(ahead?R.end:lune(T[N-1])[4]),lit:q&&[iso(q[0]),iso(q[1])],seeds:ahead?seeds(R).filter(s=>s.from).map(s=>({...s,to:s.to||iso(R.end-DAY)})):[],marks:ahead?[]:T.map((t,i)=>said(R.turn,'m'+i)&&{day:iso(t),c:'var(--hot)',t:said(R.turn,'m'+i)}).filter(Boolean),mid,label:ahead?'The thirteen new moons ahead':`The last thirteen full moons. Chosen: ${full(T[sel])}, in ${sign(T[sel])}`})}</div>`}
 const tabs=s=>`<div class="rh vw" role="group" aria-label="The parts of the turning year">${STEPS.map(([k,n])=>`<button data-k="tu:${k}" aria-pressed="${k===s}">${n}</button>`).join('')}</div>`;
 
 /* ---------- the four pages ---------- */
@@ -61,9 +62,11 @@ const view=a=>{const s=STEPS.some(q=>q[0]===a)?a:'moons',R=cur();return`<div cla
 export const door=()=>'<div class="tud"><p>You have reached now.</p><button class="big" data-k="tu">The turning year</button><small>Thirteen moons behind you, and thirteen ahead.</small></div>';
 
 export function init({V}){V.tu=view;const lib=$('lib'),again=(k,sel)=>{const T=$('ltext'),y=T.scrollTop;Rd.show('tu:'+k,1);T.scrollTop=y;if(sel)lib.querySelector(sel)?.focus({preventScroll:true})};
+  Rd.HOME.cu='lk';Ci.tapped('life',d=>{Pr.flush();Rd.show('cu:'+d)});
+  Ci.tapped('tuf',d=>{const t=Ci.noon(d),i=cur().back.findIndex(x=>t<lune(x)[4]);if(i>=0){Pr.flush();at=i;again('moons')}});
+  Ci.tapped('tun',d=>{const R=cur(),i=R.on.findLastIndex(x=>x<=Ci.noon(d)+DAY/2);if(beginAt(R).some(q=>q[1]===i)){pick=pick===i?null:i;again('ahead')}});
   lib.addEventListener('click',async e=>{const b=e.target.closest('[data-tu]');if(!b)return;const [a,x]=b.dataset.tu.split('|');
-    if(a==='full'){Pr.flush();at=+x;again('moons',b.matches('.obq')?`.obq[data-tu="${b.dataset.tu}"]`:'.aq textarea')}
-    if(a==='new'){pick=pick===+x?null:+x;again('ahead',`.obq[data-tu="${b.dataset.tu}"]`)}
+    if(a==='full'){Pr.flush();at=+x;again('moons','.aq textarea')}
     if(a==='old'){old=x;at=null;pick=null;Rd.show('tu:keep',1)}
     if(a==='copy'){const R=cur(),t='The turning year\n\n'+parts(R).map(([h,L])=>h+'\n\n'+L.map(q=>q[0]+'\n'+q[1]).join('\n\n')).join('\n\n\n');try{await navigator.clipboard.writeText(t);$('tuc').textContent='Copied. Paste it wherever you keep such things.'}catch{$('tuc').textContent='This browser did not allow copying. Select the words above instead.'}}});
   lib.addEventListener('submit',e=>{if(e.target.id!=='tuf')return;e.preventDefault();const v=i=>$(i).value.trim();if(!v('tu1')){$('tus').textContent='Give it a few words first.';return $('tu1').focus()}const R=cur(),i=+$('tu4').value;
