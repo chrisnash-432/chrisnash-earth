@@ -55,7 +55,7 @@ const parts=R=>[['Looking back',R.back.map((t,i)=>['Full Moon, '+D(t),said(R.tur
 function keep(R){const P=parts(R),W=written().filter(k=>k!==current().k);
   return`<h2>Your turning year</h2><p class="ld">${full(R.back[0])} to ${full(R.end)}.</p>${P.map(([h,L])=>`<h3 class="ctr">${h}</h3><div class="tur-r">${L.map(q=>`<p><small>${esc(q[0])}</small>${esc(q[1])}</p>`).join('')}</div>`).join('')||'<p class="ctr">Nothing written yet, and that is fine.</p>'}
   ${P.length?'<div class="askn"><span></span><button class="nx" data-tu="copy">Copy it as text</button><span></span></div><p class="note" id="tuc" role="status"></p>':''}
-  ${Kp.view()}${W.length||old?`<h3>Other rounds</h3><div class="lks">${old?'<button data-tu="old|"><b>This round</b></button>':''}${W.filter(k=>k!==old).map(k=>`<button data-tu="old|${k}"><b>From ${full(Date.parse(k))}</b></button>`).join('')}</div>`:''}`}
+  ${Kp.view()}${W.length||old?`<h3>Other rounds</h3><div class="lks">${old?'<button data-tu="old|"><b>This round</b></button>':''}${W.filter(k=>k!==old).map(k=>`<button data-tu="old|${k}"><b>From ${full(Date.parse(k+'T12:00'))}</b></button>`).join('')}</div>`:''}`}
 const view=a=>{const s=STEPS.some(q=>q[0]===a)?a:'moons',R=cur();return`<div class="sitp tu">${tabs(s)}${{moons,gather,ahead,keep}[s](R)}</div>`};
 // at the end of My story, where the list reaches now
 export const door=()=>'<div class="tud"><p>You have reached now.</p><button class="big" data-k="tu">The turning year</button><small>Thirteen moons behind you, and thirteen ahead.</small></div>';

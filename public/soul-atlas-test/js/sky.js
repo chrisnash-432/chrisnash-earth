@@ -17,7 +17,7 @@ export const lon=(name,ms)=>lonOf(geo(name,ms));
 export const node=ms=>mod(125.0445479-1934.1362891*((ms-946728e6)/DAY/36525),360);
 export const tilt=ms=>A.e_tilt(T(ms)).tobl;
 export const sidereal=(ms,lo)=>mod(A.SiderealTime(T(ms))*15+lo,360);
-export function angles(ms,la,lo){const th=sidereal(ms,lo)*R,e=tilt(ms)*R;return[mod(Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(e)+Math.tan(la*R)*Math.sin(e)))/R,360),mod(Math.atan2(Math.sin(th),Math.cos(th)*Math.cos(e))/R,360)]}
+export function angles(ms,la,lo){const th=sidereal(ms,lo)*R,e=tilt(ms)*R,over=Math.cos(e)+Math.sin(th)*Math.tan(la*R)*Math.sin(e)<0?180:0;/* beyond the polar circles the rising point can be on the other side */return[mod(over+Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(e)+Math.tan(la*R)*Math.sin(e)))/R,360),mod(Math.atan2(Math.sin(th),Math.cos(th)*Math.cos(e))/R,360)]}
 // a direction on the ecliptic to altitude and azimuth (from north, through east)
 export function horizon(name,ms,la,lo){const t=T(ms),o=new A.Observer(la,lo,0),q=A.Equator(name,t,o,true,true),h=A.Horizon(t,o,q.ra,q.dec,'normal');return{alt:h.altitude,az:h.azimuth}}
 // the local frame as ecliptic vectors: up, north, east

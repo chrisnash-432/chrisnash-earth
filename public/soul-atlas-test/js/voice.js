@@ -55,19 +55,19 @@ Pluto:[['The real reason, admitted to yourself.','The tight grip.'],['One cupboa
 const the=p=>p==='Sun'||p==='Moon'?'the '+p:p,cap=t=>t[0].toUpperCase()+t.slice(1);
 const N=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'],num=n=>N[n]||String(n);
 // the day's number in a long count, and the moon's. Together they choose among the images, so that days in a row differ and two moons running do not read alike. The two planets that fill the most days, Jupiter and Saturn, have more to say
-const dn=b=>Math.round(Date.parse(b.k+'T00:00Z')/864e5),moonNo=b=>Math.round((b.m.q[0]-Date.UTC(2000,0,6,18,14))/2551442877),four=(b,L)=>L[(dn(b)+moonNo(b))%L.length];
+const dn=b=>Math.round(Date.parse(b.k+'T00:00Z')/864e5),moonNo=b=>Math.round((b.m.q[0]-Date.UTC(2000,0,6,18,14))/2551442877),mod=(a,n)=>(a%n+n)%n,four=(b,L)=>L[mod(dn(b)+moonNo(b),L.length)];
 // b.sky is the strongest thing in the sky that day. It is the day's event too, unless that comes from the person's own dates
-export const word=b=>four(b,WORD[b.sky.p]),hand=b=>four(b,HAND[b.sky.p]),adj=(b,p)=>four(b,ADJ[p]),lead=b=>DO[b.ph][dn(b)%5];
+export const word=b=>four(b,WORD[b.sky.p]),hand=b=>four(b,HAND[b.sky.p]),adj=(b,p)=>four(b,ADJ[p]),lead=b=>DO[b.ph][mod(dn(b),5)];
 // why this pair. "Not picked at random" is only said where a real event of the sky chose the planet
 export const why=(b,own)=>{const p=the(b.sky.p),day=b.today?'today':'that day';if(b.sky.s===8)return b.sky.p==='Moon'?`Both come from the Moon, who is in her own sign ${day}.`:dn(b)%2?`Both come from ${p}, who looks after ${b.sky.t.split(' ').pop()}, where the Moon is ${day}.`:`The Moon is in ${b.sky.t.split(' ').pop()} ${day}, and both of these come from ${p}, who looks after that sign.`;
   return four(b,[`Not picked at random: both come from ${p}, the strongest note in ${own?'your':'the'} sky ${day}.`,`Both come from ${p}, the planet in this reading.`,`Both are ${p==='the Sun'||p==='the Moon'?p+'’s':b.sky.p+(/s$/.test(b.sky.p)?'’':'’s')}, because of what it is doing ${day}.`.replace('the Moon’s, because of what it is','the Moon’s, because of what she is'),`${cap(p)} is behind both of these.`])};
-export function sky(b,sign){const f=(b.n+432e5-b.m.q[b.ph])/(b.m.q[b.ph+1]-b.m.q[b.ph]),k=moonNo(b)%2,a=b.turn>=0?TURN[k][b.turn%4]:MOON[k][b.ph][Math.min(3,Math.max(0,Math.floor(f*4)))],o=dn(b)%2;return`${a} ${o?`She is passing through ${sign[1]}, which astrologers link with ${PLACE[1][sign[0]]}.`:`She is in ${sign[1]}, a sign the tradition gives to ${PLACE[0][sign[0]]}.`}`}
+export function sky(b,sign){const f=(b.n+432e5-b.m.q[b.ph])/(b.m.q[b.ph+1]-b.m.q[b.ph]),k=mod(moonNo(b),2),a=b.turn>=0?TURN[k][b.turn%4]:MOON[k][b.ph][Math.min(3,Math.max(0,Math.floor(f*4)))],o=dn(b)%2;return`${a} ${o?`She is passing through ${sign[1]}, which astrologers link with ${PLACE[1][sign[0]]}.`:`She is in ${sign[1]}, a sign the tradition gives to ${PLACE[0][sign[0]]}.`}`}
 const born=q=>`the ${q} you were born with`;
 export function theme(b){
   // an event of the person's own, or of astronomy, is told as it is
   if(b.s.tag!=='Astrology'&&b.s.tag!=='Astrology, for everyone')return`${b.s.t}. ${b.s.x}`;
   const s=b.s,img='In astrology, '+four(b,IMG[s.p]),e=s.ev,today=b.today?'Today':'On this day';
-  if(s.s===8)return`${['The rest of the sky is quiet, so she has the day to herself. ','','It is a quiet sky otherwise, and the Moon has the floor. ','','Nothing else in the sky is asking for much, so the day is hers. ','','The planets are keeping to themselves. '][dn(b)%7]}${s.p==='Moon'?'This is her own sign.':dn(b)%2?`Her sign is looked after by ${the(s.p)}.`:`${cap(the(s.p))} looks after the sign she is in.`} ${img}`;
+  if(s.s===8)return`${['The rest of the sky is quiet, so she has the day to herself. ','','It is a quiet sky otherwise, and the Moon has the floor. ','','Nothing else in the sky is asking for much, so the day is hers. ','','The planets are keeping to themselves. '][mod(dn(b),7)]}${s.p==='Moon'?'This is her own sign.':dn(b)%2?`Her sign is looked after by ${the(s.p)}.`:`${cap(the(s.p))} looks after the sign she is in.`} ${img}`;
   if(!e)return`${today} ${s.t.replace(/^The /,'the ').replace(/^Sun /,'the Sun ')}. ${img}`;
   const a=the(e.p),to=e.own?born(e.q):e.q,far=e.t?Math.round((Date.parse(e.day+'T00:00Z')-Date.parse(b.k+'T00:00Z'))/864e5):0;
   if(e.p==='Moon')return`${today} ${e.q==='Moon'?'the Moon is back where she stood at your birth':'the Moon passes '+to}. ${img}`;
