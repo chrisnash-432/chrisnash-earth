@@ -21,7 +21,8 @@ export const held: HeldGroup[] = [
       { when: 'Nov 2026', title: 'Organic waste and soil health workshop', where: 'Greenpop Eco Hub, Woodstock, Cape Town, for the Go2Africa team', text: 'Composting, worm farming and bokashi. Co-facilitated.' },
       { when: '2026', title: 'Community-Led Strategies for Lasting Change', where: 'Online, then in person in Cape Town, Pretoria and Durban', text: 'A Greenpop Academy course for community leaders, Green Zones partners among them. Co-facilitated.', href: '/projects/green-zones/' },
       { when: 'Sept 2025', title: 'Agroecology and syntropic agroforestry', where: 'Ga-Rankuwa, Pretoria, with Faith and Hope Foundation', text: 'A two-day workshop.', href: '/threads/syntropic-agroforestry/' },
-      { when: 'Jan, Aug 2025', title: 'Corporate planting days', where: 'Greenpop Eco Hub, Cape Town, and a Living Landscapes day in Alexandra, Johannesburg', text: 'Co-facilitated with the Greenpop team.' },
+      { when: '2025', title: 'Corporate planting days', where: 'Cape Town and Johannesburg', text: 'Living Landscapes days at Philippi Village and in Alexandra, and a day at the Greenpop Eco Hub. Co-facilitated with the Greenpop team.' },
+      { when: '2024 to 2025', title: 'Ten launch events, one for each Green Zone', where: 'Cape Town, Johannesburg, Durban and Pretoria', href: '/projects/green-zones/' },
       { when: '2023 to 2025', title: 'Ten stakeholder meetings, one for each Green Zone', where: 'Cape Town, Johannesburg, Durban and Pretoria', places: ['Philippi', 'Lawley', 'Eldorado Park', 'Durban North Beach', 'Lavender Hill', 'Soshanguve', 'Ga-Rankuwa', 'Alexandra, Suthani', 'Alexandra, Ndoni', 'Inanda'] }
     ]
   },
