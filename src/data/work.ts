@@ -12,6 +12,8 @@ import channel from '../assets/photos/kraaibosch-channel.jpg';
 import seed from '../assets/photos/kraaibosch-seed.jpg';
 import beds from '../assets/photos/kraaibosch-beds.jpg';
 import rows from '../assets/photos/kiambu-agroforestry.jpg';
+import banyan from '../assets/reels/auro-banyan.jpg';
+import replanting from '../assets/reels/uil-replanting.jpg';
 import path from '../assets/photos/kiambu-path.jpg';
 import mural from '../assets/photos/urban-mural.jpg';
 import garden from '../assets/reels/lit-garden-2017.jpg';
@@ -53,7 +55,7 @@ export const threads: Thread[] = [
       { title: 'Owned by the people it serves', text: 'Who holds the data, who may see it and who benefits are settled before the tool is built.' }
     ],
     open: 'How do we use this technology so that it leaves a community more capable, and not more dependent?',
-    projects: ['uilenkraal', 'mulanje', 'matamp']
+    projects: ['uilenkraal', 'mulanje', 'matamp', 'regional-resilience-fellowship']
   },
   {
     slug: 'bioregional-strategy', icon: 'map', title: 'Bioregional Strategy',
@@ -175,7 +177,7 @@ export const threads: Thread[] = [
       { title: 'Learn in public', text: 'Say what did not work, early and kindly, so that others can build on it.' }
     ],
     open: 'What would our organisations look like if they were tended like a living soil?',
-    projects: ['kraaibosch', 'green-zones', 'mulanje']
+    projects: ['kincentric-leadership', 'kraaibosch', 'green-zones', 'mulanje']
   }
 ];
 
@@ -357,6 +359,42 @@ export const projects: Project[] = [
       { title: 'Some things should not be mapped', text: 'Sacred places and private knowledge belong to their keepers. The report can say so, and leave them be.' }
     ],
     threads: ['bioregional-strategy', 'nature-tech']
+  },
+  {
+    // Public facts only. No fellow person or team member is named (December 2026).
+    slug: 'regional-resilience-fellowship', title: 'Regional Resilience Fellowship', card: 'Regional Resilience Fellowship: a year of learning with 13 other organisations', tags: ['Online', 'Shared learning'],
+    photo: { img: replanting, alt: 'Rows of small green seedlings in a mulched, fire-cleared slope in the Uilenkraal valley', credit: 'Planting again in the Uilenkraal valley, April 2026. Greenpop' },
+    lead: 'A year of learning beside organisations who care for the places they live in.',
+    facts: [['Where', 'Online, with organisations working across 19 countries'], ['When', 'November 2025 to November 2026'], ['My role', 'I led Greenpop’s part in it'], ['With', 'Open Future Coalition, and 13 other fellows']],
+    body: [
+      'Most work on the land is done by small teams with full days. They learn a great deal, and little of it travels. The Regional Resilience Fellowship brings such teams together for a year. Open Future Coalition offers its shared platform, training and regular sessions, and the fellows bring what they know from their own places.',
+      'Greenpop was one of 14 fellows. The others work with young people, food cooperatives, Indigenous knowledge, soil and water, from Senegal to Canada and from Uganda to India.',
+      'We came with a question from our own landscapes: how do you measure restoration so that the people doing it can learn from the answer? That question has shaped the baselines and tools I work on now.'
+    ],
+    learned: [
+      { title: 'Tools need time around them', text: 'A good platform still needs people with hours to learn it.' },
+      { title: 'Keep the doors between tools open', text: 'Each place will build its own, so they should be able to speak to each other.' },
+      { title: 'The people are the infrastructure', text: 'What lasts after a programme is who you can call.' }
+    ],
+    threads: ['bioregional-strategy', 'nature-tech'], links: [['Meet the fellows', 'https://www.openfuturecoalition.org/fellows-2026'], ['Inside a knowledge commons', '/topics/knowledge-commons/']]
+  },
+  {
+    // Public facts only. No other participant is named (December 2026).
+    slug: 'kincentric-leadership', title: 'Kincentric Leadership', card: 'Kincentric Leadership: a week in Auroville, and a question that stayed', tags: ['Auroville, India', 'Leadership'],
+    photo: { img: banyan, alt: 'A wide old banyan tree with a curtain of hanging roots and climbing plants', focus: '50% 45%', credit: 'A banyan in Auroville, December 2023. Chris Nash' },
+    lead: 'How would we decide things if the rest of life were family?',
+    facts: [['Where', 'Auroville, India, and online'], ['When', '2023 to 2025, with a week together in December 2023'], ['My role', 'Participant in the first international pilot'], ['With', 'Kincentric Leadership']],
+    body: [
+      'In December 2023 I spent a week in Auroville, in the south of India, with people who lead in very different ways. We had come to ask one question together: what changes when we treat rivers, forests and animals as relatives, and not only as resources?',
+      'The week was called “Leading from within the wider web of life”. It was the last of four retreats in the first Kincentric Leadership pilot, after Colorado, Devon and Findhorn. About 80 people took part in all, and afterwards we kept meeting online.'
+    ],
+    learned: [
+      { title: 'Listening takes practice', text: 'It is a skill like any other, and it gets better with use.' },
+      { title: 'Nature is my teacher', text: 'Learning from and with nature had long been at the centre of my journey. The programme affirmed it.' },
+      { title: 'Bring what we hear into our decisions', text: 'Into everyday awareness first, and then into the meeting where the budget is decided.' },
+      { title: 'The land holds me, and I serve her', text: 'It is a relationship, and it goes both ways.' }
+    ],
+    threads: ['regenerative-leadership', 'bioregional-strategy'], links: [['The retreat in Auroville', 'https://www.kincentricleadership.org/events/india'], ['Learning from ancient wisdom', '/landscapes/inner/']]
   },
   {
     slug: 'farm-near-plettenberg-bay', trip: 'plett-farm', title: 'A farm near Plettenberg Bay', card: 'Designing with a working farm by the sea', tags: ['Plettenberg Bay', 'Ecological design'],

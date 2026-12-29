@@ -1143,6 +1143,8 @@ a.out::after { content: "\2060\00a0↗"; font-size: .72em; vertical-align: .12em
 .numbers.fine strong, .learned.fine li::before { color: var(--olive-ink); }
 .numbers.fine dl div, .learned.fine li { border-top-color: rgb(18 18 18 / .22); }
 .learned.fine li:last-child { border-bottom: 1px solid rgb(18 18 18 / .22); }
+/* One portrait beside the words, at the width of the text column. */
+@media (min-width: 900px) { #what-i-brought-home .figures.even { grid-column: 2; } }
 /* Two directions: the line of time, and the two arrows that meet at now. */
 .d-ways path.base { stroke: rgb(255 255 255 / .28); stroke-width: 3; }
 .d-ways path.back { stroke: var(--orange); }

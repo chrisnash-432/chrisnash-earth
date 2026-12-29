@@ -14,6 +14,7 @@ import facilitating from '../assets/photos/saca-facilitating.jpg';
 import { journey } from './journey';
 import { baselineReel, type Reel } from './reels';
 import gaiaPlanting from '../assets/reels/gaia-planting.jpg';
+import matrimandir from '../assets/reels/auro-matrimandir.jpg';
 import banyan from '../assets/reels/auro-banyan.jpg';
 import kiambu from '../assets/photos/kiambu-agroforestry.jpg';
 import { greenPairs, bedsPair, type Pair } from './pairs';
@@ -30,6 +31,51 @@ export interface Figure { img: ImageMetadata; alt: string; caption: string; cred
 export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'two-ways' | 'succession' | 'matter' | 'chain' | 'trend')[]; film?: Film; land?: boolean; linked?: boolean; even?: boolean; }
 
 export const sections: Record<string, Section[]> = {
+  'kincentric-leadership': [
+    {
+      id: 'what-i-brought-home', title: 'What I brought home',
+      body: [
+        'What stayed with me was an affirmation. Learning from and with nature had long been at the centre of my own journey: nature as my teacher, and the land as a living entity that I could commune with and speak to. She held me, and I served her. It was a reciprocal relationship.',
+        'The question I brought home is how to put that into words, and bring it into everyday awareness and into the way decisions are made. I want to be better at speaking for nature, through the practice of deep listening and nature communication.',
+        'In my own work it often comes down to something quite practical. Who speaks for the river when the budget is decided?'
+      ],
+      figures: [{ img: matrimandir, alt: 'Chris Nash in a dark blue shirt in the sun, with red earth and the golden dome of the Matrimandir behind', caption: 'At the Matrimandir, Auroville, December 2023.', credit: 'Chris Nash' }], even: true
+    },
+    {
+      id: 'right-relationship', title: 'How do we live in right relationship?',
+      body: [
+        'There is a theme all of this brings up for me: sacred reciprocity, and the balance of giving and taking.',
+        'How do we meet our own needs while staying in right relationship with all life? For me it means giving and receiving in balance, and making sure that we give back more than we take. It means making sure that our life isn’t at the cost of other life, or of the ecosystems we are part of.',
+        'How do we strike that balance? I am still asking.'
+      ]
+    },
+    {
+      id: 'speaking-for-nature', title: 'How do you speak for nature?',
+      body: [
+        'The word comes from Indigenous scholarship. Enrique Salmón, an ethnobotanist who is Rarámuri, wrote about kincentric ecology in the journal Ecological Applications in 2000. He described people who see themselves as part of an extended family with the plants, animals and places around them.',
+        'There are several ways to bring that into a meeting, a design or a law. I spend most of my time with the last one here. A bioregional baseline is one way for a whole valley to be heard before the planning starts, and it needs the others beside it.'
+      ],
+      steps: [
+        ['A council of all beings', 'People step out of their own role for a while, and speak for a river, a tree or a soil.'],
+        ['Nature as a director', 'A person or a group holds a formal seat for nature when an organisation decides. A British soap company, Faith In Nature, did this with its board in 2022.'],
+        ['Rights of nature', 'The law recognises a river or a forest as having rights of its own. The Whanganui River in New Zealand has been a legal person since 2017.'],
+        ['Data', 'Soil tests, species records and satellite images can show what a place is going through, if we ask them the right questions.']
+      ],
+      link: ['The programme’s handbook, free to read online', 'https://www.kincentricleadership.org/handbook']
+    }
+  ],
+  'regional-resilience-fellowship': [
+    {
+      id: 'three-subjects', title: 'What has to be in place first?',
+      body: ['Behind that question sit three subjects that anyone building tools for land work will meet sooner or later.'],
+      steps: [
+        ['Monitoring, reporting and verification', 'The field shortens it to MRV. You collect evidence of change on the land, report it in a consistent way, and let somebody else check it. For restoration that means joining field plots, drone surveys and satellite time series, each with its own scale and its own error.'],
+        ['Interoperability', 'Whether separate systems can exchange data without losing its meaning, its source or its date. In its reflection on the year, the coalition writes that customisation and interoperability have to grow together. A river basin may hold a dozen organisations, each with its own maps, so a shared standard can do more than a single shared tool.'],
+        ['Governance of a knowledge commons', 'Who may add to it, who may see it, who can take something out, and what should never be mapped.']
+      ],
+      link: ['The coalition’s wider synthesis', 'https://salonsynthesis.openfuturecoalition.org/']
+    }
+  ],
   // A project page. The facts come from the February 2019 strategy, the project's reports and the review of the organic matter model.
   kraaibosch: [
     {

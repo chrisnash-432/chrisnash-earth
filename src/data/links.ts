@@ -28,7 +28,7 @@ const words: [RegExp, string][] = [
   [/\burban greening\b/i, '/threads/urban-greening/'],
   [/\b(?:landscape|forest) restoration\b(?! cent)/i, '/threads/landscape-restoration/'],
   [/\bTheory U\b/, '/topics/theory-u/'],
-  [/\bKincentric Leadership\b/, '/threads/regenerative-leadership/'],
+  [/\bKincentric Leadership\b/, '/projects/kincentric-leadership/'],
   [/\bnature tech\b|\bknowledge base\b/i, '/threads/nature-tech/'],
   [/\bregenerative culture\b/i, '/landscapes/regenerative-culture/'],
   [/\bdepth psychology\b/i, '/landscapes/inner/#depth-psychology']
