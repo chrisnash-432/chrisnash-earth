@@ -2,7 +2,7 @@
 // Plan ahead (pn), one seed (am), lessons from chapters and relationships (ls), and the long threads of a life (th).
 // Everything is a document in the practice store, so it saves as you write and only the owner can read it.
 import * as K from './sky.js';
-import {under} from './wheel.js';
+import {under,hit} from './wheel.js';
 import * as Rd from './readings.js';
 import * as Pr from './practice.js';
 import * as Mp from './map.js';
@@ -140,7 +140,7 @@ export function init(c){C=c;Object.assign(c.V,{pn:view,am:seed,ls:learn,th:weave
   lib.addEventListener('click',async e=>{const b=e.target.closest('[data-pl]');if(!b)return;const [a,x,y]=b.dataset.pl.split('|'),re=()=>{const s=$('ltext').scrollTop;Rd.show('pn',1);$('ltext').scrollTop=s;lib.querySelector(`[data-pl="${CSS.escape(b.dataset.pl)}"]`)?.focus({preventScroll:true})};
     if(a==='r'){cur.r=x;cur.day='';re()}
     if(a==='sky'||a==='your'){flip?.(a==='your');re()}
-    if(a==='ring'){const i=under(e,b);if(i<0)return;const t=noon(b.dataset.a)+i*DAY,q=span(cur.r,cur.t);if(cur.r==='year'){cur.r='month';cur.t=t}else if(t>=q.a&&t<q.b){cur.r='week';cur.t=t}else cur.t=t;cur.day='';re();$('lib').querySelector('.rh [aria-pressed=true]')?.focus({preventScroll:true})}
+    if(a==='mine')return;if(a==='ring'){const H=hit(e,b);if(H.length)return go('ev:'+H[0]);const i=under(e,b);if(i<0)return;const t=noon(b.dataset.a)+i*DAY,q=span(cur.r,cur.t);if(cur.r==='year'){cur.r='month';cur.t=t}else if(t>=q.a&&t<q.b){cur.r='week';cur.t=t}else cur.t=t;cur.day='';re();$('lib').querySelector('.rh [aria-pressed=true]')?.focus({preventScroll:true})}
     if(a==='go'){cur.t=step(cur.r,+x);cur.day='';re()}
     if(a==='today'){cur.t=Date.now();cur.day='';re()}
     if(a==='all'){cur.all=1;re()}

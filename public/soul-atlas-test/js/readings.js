@@ -360,6 +360,7 @@ V.ry=()=>{if(!own)return`<h2>Rhythms</h2><p>Add your birth details to see the lo
   <h3>Hold it lightly</h3><p>All but the nines go by age, so everyone meets them at nearly the same time of life. With seven of them, some will always fall near something that mattered.</p><p class="q">Which of these turns did you feel at the time, and which only now?</p>`};
 })();
 
+let PR={};
 /* DEEP READING: weighs the whole chart in the order traditional readers use, then lets Claude weave it if asked */
 (()=>{
 const PS=[
@@ -372,7 +373,7 @@ const PS=[
 ['The lesson is patience with beginnings. Courage may be learned the long way.','The lesson is about security and worth: what is enough, and what is only heavy.','The lesson is in words: study, precision, and trusting one\'s own voice.','The lesson is about home and need. Asking for care can be harder than giving it.','The lesson is about being seen. Confidence is earned, then becomes real.','The lesson is about standards. Skill grows, and so must kindness to the one who works.','The lesson is about fairness and commitment. Agreements are taken seriously.','The lesson is about trust and control. Endurance is great.','The lesson is about belief. Faith has to survive questions.','The lesson is mastery over time. Duty comes naturally, and rest may need permission.','The lesson is about structure that serves everyone. Principle holds firm.','The lesson is about boundaries around compassion. Form gives the dream a home.']];
 const RI=['directly, often before the plan is ready','calmly, at a steady pace, with an eye for quality','with questions, humour and quick interest','gently and indirectly, sensing the mood first','with warmth and presence, so that a room tends to notice','with modesty and a sharp eye for what needs doing','with tact, looking for common ground','with reserve and a steady gaze, giving little away','with openness, frankness and appetite for more','with composure and a sense of duty','as an observer with ideas of their own','softly, taking on the colour of the place'];
 const PV=['The wish to live as oneself shows up in','The need for comfort and belonging is drawn to','Thought and talk keep returning to','Love, taste and ease are found in','Energy, and sometimes argument, goes into','Growth and good faith gather around','Patience, limits and slow mastery are asked for in','Surprise and the need for freedom enter through','Dreams, ideals and some fog gather around','Depth, power and renewal work through'];
-const PR={
+PR={
 '0-1':['Will and feeling work out how to live in one house.','A person at ease with themselves','Wanting one thing and needing another','What would satisfy both?'],
 '0-2':['Identity and mind sit side by side.','A clear, personal voice','Hearing criticism of an idea as criticism of the self','Which of your thoughts are truly yours?'],
 '0-3':['The self is drawn to beauty and to being liked.','Charm, art, gladness','Smoothing over what needs saying','Where does pleasing others cost you yourself?'],
@@ -528,4 +529,4 @@ export{RH,Vo as Voice};export const seasons=y=>{const s=Astronomy.Seasons(y);ret
 export const begins=y=>{const T=[seasons(y-1)[3],...seasons(y)];return[0,1,2,3].map(i=>[new Date((T[i]+T[i+1])/2).setHours(0,0,0,0),i])};
 export const DX={YR,PL,NO,AN,SKYN:SKY.map(p=>p.name)};
 export const get=()=>({own,natal,birthMs,asc,mc,LIFE,trail,MUSE:MUSE()});
-export{places,place,yOf,V,HOME,show,quietly,formDone,learn,YR,PLACES,MEAN,CYC,PL,SI,SKY,S as SIGNS,SG,AN,TX,EV,CIV,DEV,when,said,esc,natalAsp,signOf,houseOf,ord,up1,two,MUSE,angles,offset,lon};
+export{HO,PR,places,place,yOf,V,HOME,show,quietly,formDone,learn,YR,PLACES,MEAN,CYC,PL,SI,SKY,S as SIGNS,SG,AN,TX,EV,CIV,DEV,when,said,esc,natalAsp,signOf,houseOf,ord,up1,two,MUSE,angles,offset,lon};
