@@ -28,7 +28,7 @@ import forestGarden from '../assets/reels/kra-forest-garden.jpg';
 import plantingDay from '../assets/reels/kra-planting-day.jpg';
 
 export interface Figure { img: ImageMetadata; alt: string; caption: string; credit?: string; zoom?: boolean; }
-export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'two-ways' | 'succession' | 'matter' | 'chain' | 'trend')[]; film?: Film; land?: boolean; linked?: boolean; even?: boolean; }
+export interface Section { id?: string; step?: number; title: string; body: string[]; steps?: [string, string, string?][]; reel?: Reel; figures?: Figure[]; pairs?: Pair[]; link?: [string, string]; loop?: boolean; diagrams?: ('growth' | 'money' | 'ladder' | 'sides' | 'hub' | 'u' | 'two-ways' | 'succession' | 'matter' | 'chain' | 'trend')[]; film?: Film; land?: boolean; linked?: boolean; even?: boolean; plants?: boolean; }
 
 export const sections: Record<string, Section[]> = {
   'kincentric-leadership': [

@@ -1156,3 +1156,34 @@ a.out::after { content: "\2060\00a0↗"; font-size: .72em; vertical-align: .12em
 .cookie-notice .btns { margin-top: 18px; }
 .cookie-notice .btn { flex: 1 1 auto; justify-content: center; border: 0; cursor: pointer; }
 [data-cookie-notice][hidden], [data-cookie-choices][hidden] { display: none; }
+
+/* A landscape path with four parts */
+.path header ol.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .path header ol.four { grid-template-columns: minmax(0, 1fr); } }
+
+/* Plant pages, and the row of plants */
+.work-head .latin { margin: -8px 0 0; font: italic 400 22px/30px var(--body); color: var(--pale); }
+.plant-facts dl { max-width: none; gap: 0; }
+.plant-facts dl div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-top: 1px solid rgb(18 18 18 / .16); }
+.plant-facts dt { padding-top: 5px; }
+.plant-facts dd { margin: 0; }
+.plant-credit { margin-top: 20px; font-size: 14px; line-height: 21px; color: #57524c; }
+.plant-credit a, .plant-second small a { text-decoration: underline; text-underline-offset: 2px; }
+.plant-second img { aspect-ratio: 16 / 9; object-fit: cover; }
+.plant-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 12px; margin-top: 32px; }
+.plant-row.nine { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.plant-row a { display: block; }
+.plant-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
+.plant-row span { display: block; margin-top: 10px; }
+.plant-row strong { display: block; font: 600 19px/26px var(--body); letter-spacing: -.015em; }
+.plant-row em { display: block; font-size: 15px; line-height: 21px; color: #57524c; }
+.plant-row a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .plant-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+}
+@media (max-width: 640px) {
+  .plant-row.nine { grid-template-columns: minmax(0, 1fr); }
+  .plant-row.nine a { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .plant-facts dl div { grid-template-columns: minmax(0, 1fr); }
+}
+#nutrient-dense .figures img { aspect-ratio: 3 / 2; object-fit: cover; }

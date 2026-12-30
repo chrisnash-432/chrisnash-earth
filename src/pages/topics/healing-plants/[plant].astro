@@ -1,0 +1,85 @@
+---
+// One healing plant or fungus: its names and home, how people have used it, what studies show, how to grow it, and care.
+import { Image } from 'astro:assets';
+import Site from '../../../layouts/Site.astro';
+import LetterCta from '../../../components/LetterCta.astro';
+import PlantRow from '../../../components/PlantRow.astro';
+import { plants, type Plant } from '../../../data/plants';
+import { linker } from '../../../data/links';
+
+export function getStaticPaths() {
+  return plants.map((p) => ({ params: { plant: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Plant };
+const path = `/topics/healing-plants/${p.slug}/`;
+const link = linker(path);
+const [first, second] = p.photos;
+const parts = [
+  ['meet', p.kind === 'Plant' ? 'Meeting the plant' : 'Meeting the fungus', p.meet],
+  ['used', 'How people have used it', p.used],
+  ['properties', 'Medicinal properties, and what studies show', p.shows]
+] as const;
+---
+<Site title={p.title} description={p.lead} path={path} parent={['Healing plants', '/topics/healing-plants/']} image={{ img: first.img, alt: first.alt }} schema={{ about: p.latin }}>
+  <section class="work-head">
+    <Image src={first.img} alt={first.alt} widths={[700, 1100, 1441]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" style={first.focus && `object-position:${first.focus}`} />
+    <div>
+      <p><a class="tag on-dark" href="/topics/healing-plants/">Healing plants</a></p>
+      <h1>{p.title}</h1>
+      <p class="latin">{p.latin}</p>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </section>
+
+  <section class="work-body plant-facts">
+    <div>
+      <h2 class="h4">At a glance</h2>
+      <p class="plant-credit">Picture above: <a href={first.from}>{first.by}</a>{first.licence && <>, <a href={first.licence}>CC BY 4.0</a>, resized</>}</p>
+    </div>
+    <dl>{p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </section>
+
+  {parts.map(([id, title, body]) => (
+    <section class="chapter" id={id}>
+      <div><h2 class="h4">{title}</h2></div>
+      <div class="chapter-words"><div class="prose">{body.map((t) => <p set:html={link(t)} />)}</div></div>
+      {id === 'meet' && (
+        <div class="figures plant-second">
+          <figure>
+            <Image src={second.img} alt={second.alt} widths={[700, 1300]} sizes="(max-width: 900px) 92vw, 1392px" />
+            <figcaption>{second.caption}<small>Picture: <a href={second.from}>{second.by}</a>{second.licence && <>, <a href={second.licence}>CC BY 4.0</a>, resized</>}</small></figcaption>
+          </figure>
+        </div>
+      )}
+    </section>
+  ))}
+
+  <section class="chapter" id="grow">
+    <div><h2 class="h4">How to grow it</h2></div>
+    <div class="chapter-words"><ol class="steps">{p.grow.map(([t, x]) => <li><h3>{t}</h3><p>{x}</p></li>)}</ol></div>
+  </section>
+
+  <section class="chapter" id="care">
+    <div><h2 class="h4">With care</h2></div>
+    <div class="chapter-words"><div class="prose">
+      {p.care.map((t) => <p>{t}</p>)}
+      <p>I write as a grower, and this is background, not medical advice. Please speak to a doctor, a pharmacist or a trained herbalist before you take anything.</p>
+    </div></div>
+  </section>
+
+  <section class="question">
+    <p class="tag">A question to sit with</p>
+    <p class="h4">{p.ask}</p>
+  </section>
+
+  <section class="related">
+    <h2 class="h4">Meet the others</h2>
+    <PlantRow except={p.slug} />
+    <p class="onward"><a class="btn dark" href="/topics/healing-plants/">Healing plants, the whole story →</a></p>
+    <div class="sources">
+      <h2>Where this comes from</h2>
+      <ul>{p.sources.map(([text, href]) => <li>{href ? <a href={href}>{text}</a> : text}</li>)}</ul>
+    </div>
+  </section>
+  <LetterCta />
+</Site>

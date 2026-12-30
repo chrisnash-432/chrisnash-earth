@@ -31,6 +31,9 @@ import terraces from '../assets/reels/lit-terraces.jpg';
 import medicineBeds from '../assets/reels/hgz-indoni.jpg';
 import lithosGarden from '../assets/reels/lit-garden-2017.jpg';
 import facilitating from '../assets/photos/saca-facilitating.jpg';
+import harvest from '../assets/reels/lit-harvest.jpg';
+import lavender from '../assets/reels/lavender-hill-garden.jpg';
+import cityFarm from '../assets/reels/hgz-durban-farm.jpg';
 
 export interface Topic {
   slug: string; title: string; photo: Picture; lead: string;
@@ -520,6 +523,110 @@ export const topics: Topic[] = [
     projects: ['lithos', 'forests-for-life', 'uilenkraal'], threads: ['landscape-restoration', 'ecological-design']
   },
   {
+    slug: 'physical-healing', title: 'Physical healing',
+    photo: { img: harvest, alt: 'Carrots, beetroot, strawberries, tomatoes, gooseberries, a cauliflower and an aubergine on a kitchen counter', focus: '50% 60%' },
+    lead: 'Let food be your medicine, and medicine be your food.',
+    opening: {
+      title: 'It starts in the soil',
+      body: [
+        'Those words are usually given to Hippocrates. Scholars have looked for them in the old Greek texts and believe it is a misquotation. I am keeping them anyway, because so many food cultures have arrived at the same thought.',
+        'Our bodies are made from what we eat, and what we eat is made from soil, water and light. So the health of a person, a farm and a river belong to one conversation. At Lithos we grew food and medicine in the same garden, and it was hard to say where one stopped.',
+        'This page is about the outer side of healing: food grown well, close by, by people whose names you know. Food can do a great deal for us. It does not replace a doctor when we need one.'
+      ]
+    },
+    sections: [
+      {
+        id: 'nutrient-dense', title: 'What makes food nourishing?',
+        body: [
+          'Nutrient density means how much a food gives us, in minerals, vitamins and protective plant compounds, for the energy it holds. Whole and fresh foods do well by that measure. Ultra-processed ones do badly.',
+          'The way food is grown seems to matter too. A review of 343 studies found that organic crops held roughly 20 to 40 percent more of several antioxidant compounds than conventional ones, and about half the cadmium, a toxic metal. A small American study compared neighbouring farms and found more of some vitamins, minerals and plant compounds where the soil had been built up with cover crops and diverse rotations.',
+          'These are averages and early findings. The variety, the season and the days since harvest can matter just as much, and long studies that follow people’s health are still missing. What I take from it is simple. Care for the soil, eat many kinds of plants, and eat them fresh.'
+        ],
+        figures: [
+          { img: lavender, alt: 'Rows of spinach, lettuce and cabbage, with blocks of flats and mountains behind', caption: 'The food garden in Lavender Hill, Cape Town, September 2024.' },
+          { img: cityFarm, alt: 'Rows of vegetables in dark soil, with papaya and banana trees and tall white city towers behind in low sun', caption: 'Sisonke City Farm, Durban, July 2025.' }
+        ]
+      },
+      {
+        id: 'without-poisons', title: 'What does “chemical free” mean?',
+        body: [
+          'People use it to mean food grown without synthetic pesticides, herbicides and fertilisers. Everything is made of chemicals, of course, so I find it more useful to ask a grower what they use, and what they do when the pests arrive.',
+          'The same review found pesticide residues about four times as often in conventional crops. Most residues in food are measured against legal limits. The people most exposed are usually the ones who mix and spray, and the families who live beside the fields.',
+          'South Africa has felt this sharply. In 2024 six children in Soweto died after being exposed to terbufos, a farm pesticide sold illegally on the street as rat poison. The country banned it in May 2026.'
+        ]
+      },
+      {
+        id: 'agroecology', title: 'What is agroecology?',
+        body: [
+          'Agroecology is farming that works with living systems, and it is also a way of asking who decides about food. It is a science, a practice and a social movement at once. The Food and Agriculture Organization of the United Nations describes it through ten elements, and only some of them happen in a field.',
+          'On the land it can mean diverse crops, trees among the vegetables, animals that feed the soil, compost and saved seed. Around the land it means fair prices, shared knowledge, food traditions and a real say for farmers. Growing food like a forest is one form of it.'
+        ],
+        steps: [
+          ['On the land', 'Diversity, synergies, efficiency, recycling and resilience.'],
+          ['Between people', 'Co-creation and sharing of knowledge, human and social values, culture and food traditions.'],
+          ['In the wider system', 'Responsible governance, and a circular and solidarity economy.']
+        ],
+        link: ['Growing food like a forest', '/threads/syntropic-agroforestry/']
+      },
+      {
+        id: 'local-food', title: 'How does a local food system change?',
+        body: [
+          'South Africa grows and exports a great deal of food. More than one in four of its young children are stunted all the same, and nearly 40 percent of children live below the food poverty line. Overweight among young children has risen quickly in the same years. The trouble lies in who can reach good food, and at what price.',
+          'A local food system gets stronger one relationship at a time. A school buys from the garden next door. A clinic starts a herb and vegetable bed. Ten small growers share a cold room and a delivery van. None of it is glamorous, and it keeps money, seed and skill close to home.'
+        ],
+        steps: [
+          ['Eat closer', 'Choose one thing you buy every week and find out who grows it nearby.'],
+          ['Buy together', 'A box scheme or a buying group gives a farmer a sure income and brings the price down.'],
+          ['Ask your institutions', 'Schools, clinics, crèches and offices buy food every day. Ask where it comes from.'],
+          ['Protect the land', 'Speak up for farmland and commonage near the city before it is built over.'],
+          ['Grow something', 'A bucket of spinach counts, and it teaches you what a farmer does all day.']
+        ]
+      },
+      {
+        id: 'know-your-farmer', title: 'Know your farmer',
+        body: [
+          'The strongest label I know is a conversation. Visit if you are welcome, and go with curiosity. Growing food is hard work, and most farmers like to be asked about it.'
+        ],
+        steps: [
+          ['How do you feed your soil?', 'Listen for compost, cover crops, manure and mulch.'],
+          ['What do you do about pests?', 'Every farm has them. The interesting part is what gets tried first.'],
+          ['Where does your seed come from?', 'Some growers save their own, and seed has stories.'],
+          ['Who works here, and how are they treated?', 'Healthy food includes the people who pick it.'],
+          ['What is in season now?', 'Then cook that.']
+        ]
+      },
+      {
+        id: 'find-organic-food', title: 'Find organic food near you',
+        body: [
+          'No South African law says who may use the word organic on fruit and vegetables, so trust has to be built in other ways. Large farms often pay for an outside certifier. Many small ones use a Participatory Guarantee System, or PGS: farmers, buyers and neighbours visit each farm together and check it against a shared standard.',
+          'The South African Organic Sector Organisation, SAOSO, looks after the standard, and PGS South Africa supports the local groups. Their own map shows local groups, markets and shops.'
+        ],
+        link: ['Find organic food near you, on the PGS South Africa map', 'https://www.pgssa.org.za/find-organic-food/']
+      }
+    ],
+    learned: {
+      title: 'Where to begin this week',
+      items: [
+        { title: 'Eat one more plant', text: 'Add a vegetable, a herb or a bean you do not usually buy.' },
+        { title: 'Meet one grower', text: 'Go to a market and ask a question before you ask the price.' },
+        { title: 'Cook for somebody', text: 'Food heals in company too.' },
+        { title: 'Make compost', text: 'Send your peels back to the ground they came from.' },
+        { title: 'Grow a healing herb', text: 'One pot by the kitchen door is enough to start.' }
+      ]
+    },
+    open: 'Whose hands grew the last thing you ate?',
+    sources: [
+      ['The Hippocrates saying: STAT, 2017', 'https://www.statnews.com/2017/08/07/food-medicine-hippocrates/'],
+      ['Organic and conventional crops, 343 studies: Washington State University on Barański and others, 2014', 'https://csanr.wsu.edu/significant-benefits-organic-plant-based-foods/'],
+      ['Soil health and nutrient density: Montgomery and others, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8801175'],
+      ['The terbufos ban: Mail & Guardian, May 2026', 'https://mg.co.za/the-green-guardian/2026-05-15-agriculture-minister-bans-toxic-pesticide-tied-to-soweto-child-deaths/'],
+      ['The ten elements of agroecology: Food and Agriculture Organization', 'https://www.fao.org/agroecology/overview/10-elements/en'],
+      ['Children and food in South Africa: The Conversation, 2026', 'https://theconversation.com/south-africas-food-system-is-failing-children-what-must-change-287198'],
+      ['How organic claims are guaranteed in South Africa: PGS South Africa and SAOSO', 'https://www.pgssa.org.za/wp-content/uploads/2022/10/Organic-Certification-landscape_final.pdf']
+    ],
+    projects: ['green-zones', 'syntropic-agroforestry'], threads: ['syntropic-agroforestry', 'urban-greening']
+  },
+  {
     slug: 'healing-plants', title: 'Healing plants',
     photo: { img: terraces, alt: 'Terraces of herbs, shrubs and orange pincushion flowers behind a low wall set with river stones, at Lithos', focus: '60% 45%' },
     lead: 'A healing plant belongs to a place and to a people long before it reaches a shelf.',
@@ -569,6 +676,11 @@ export const topics: Topic[] = [
         ]
       },
       {
+        id: 'each-one', title: 'A page for each one',
+        body: ['Names, home ground, history, medicinal properties, how to grow it, and what to be careful of.'],
+        plants: true
+      },
+      {
         id: 'grow-your-own', title: 'How do you begin a healing garden?',
         body: ['Two or three plants that you know well will teach you more than a long list.'],
         steps: [
@@ -602,7 +714,7 @@ export const topics: Topic[] = [
           'A plant strong enough to help is strong enough to hurt. Comfrey is a good example. It is a fine plant to grow for mulch, and it contains pyrrolizidine alkaloids, which can damage the liver, so it should not be eaten or drunk as a tea.',
           'Herbs can also interfere with medicines, and some are unsafe in pregnancy or for children. Speak to a doctor, a pharmacist or a trained herbalist before you take anything, and tell them what else you are using. Please do not stop a treatment because of something you read here.'
         ],
-        link: ['The inner side of healing', '/landscapes/inner/#healing']
+        link: ['Food as medicine, and where to find it', '/topics/physical-healing/']
       }
     ],
     learned: {

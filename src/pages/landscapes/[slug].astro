@@ -70,7 +70,7 @@ const link = linker(l.href);
       <header>
         <h2 class="h3">{p.path.title}</h2>
         <p>{p.path.text}</p>
-        <ol>{p.path.strands.map((s) => <li><a href={`#${s.id}`}><span>{s.step}</span>{s.title}</a></li>)}</ol>
+        <ol class:list={[p.path.strands.length === 4 && 'four']}>{p.path.strands.map((s) => <li><a href={`#${s.id}`}><span>{s.step}</span>{s.title}</a></li>)}</ol>
       </header>
       {p.path.strands.map((s) => (
         <article id={s.id}>

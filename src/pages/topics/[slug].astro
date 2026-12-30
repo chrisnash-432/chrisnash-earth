@@ -11,6 +11,7 @@ import Diagram from '../../components/Diagram.astro';
 import Film from '../../components/Film.astro';
 import Numbers from '../../components/Numbers.astro';
 import { linker } from '../../data/links';
+import PlantRow from '../../components/PlantRow.astro';
 
 export function getStaticPaths() {
   return topics.map((t, i) => ({ params: { slug: t.slug }, props: { t, next: topics[(i + 1) % topics.length] } }));
@@ -49,6 +50,7 @@ const link = linker(path);
         {s.steps && <ol class="steps">{s.steps.map(([title, text]) => <li><h3>{title}</h3>{s.linked ? <p set:html={link(text)} /> : <p>{text}</p>}</li>)}</ol>}
         {s.link && <p class="chapter-link"><a class="btn dark" href={s.link[1]}>{s.link[0]} →</a></p>}
       </div>
+      {s.plants && <PlantRow />}
       {s.film && <Film film={s.film} />}
       {s.diagrams && <div class="d-set">{s.diagrams.map((d) => <Diagram kind={d} />)}</div>}
       {s.figures && (

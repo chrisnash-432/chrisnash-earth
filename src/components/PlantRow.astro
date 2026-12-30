@@ -1,0 +1,15 @@
+---
+// Small picture links to the plant and fungus pages. except leaves one out, so that eight fill the row; all nine make rows of three.
+import { Image } from 'astro:assets';
+import { plants } from '../data/plants';
+const { except } = Astro.props as { except?: string };
+const list = plants.filter((p) => p.slug !== except);
+---
+<ul class:list={['plant-row', list.length === 9 && 'nine']}>
+  {list.map((p) => (
+    <li><a href={`/topics/healing-plants/${p.slug}/`}>
+      <Image src={p.photos[0].img} alt="" widths={[460]} sizes="(max-width: 640px) 46vw, 340px" />
+      <span><strong>{p.title}</strong><em>{p.latin}</em></span>
+    </a></li>
+  ))}
+</ul>

@@ -12,6 +12,7 @@ import tallTree from '../assets/reels/ffl-tall-tree.jpg';
 import compostBeds from '../assets/reels/kra-beds-ready.jpg';
 import regrowth from '../assets/reels/uil-regrowth.jpg';
 import type { Picture } from './work';
+import harvest from '../assets/reels/lit-harvest.jpg';
 
 // A longer strand on a landscape page. Each one stands alone, so any of them can be deleted.
 export interface Strand {
@@ -56,8 +57,8 @@ export const landscapes: Landscape[] = [
       threads: ['regenerative-leadership', 'ecovillage-design'],
       more: ['Read the first letter: Humble Beginnings', '/letters/001-humble-beginnings/'],
       path: {
-        title: 'One path, in three parts',
-        text: 'Working with land keeps sending me back to the same three things: remembering that it is alive, looking at what I bring to it, and asking what happened here before I came. I am still a student of all three.',
+        title: 'One path, in four parts',
+        text: 'Working with land keeps sending me back to the same things: remembering that it is alive, looking at what I bring to it, asking what happened here before I came, and caring for the body I do it all with. I am still a student of all four.',
         strands: [
           {
             id: 'ancient-wisdom', step: 'Remember', title: 'Learning from ancient wisdom',
@@ -92,6 +93,17 @@ export const landscapes: Landscape[] = [
             ],
             ask: 'What happened here, and who is still carrying it?',
             links: [['Healing plants, and the people who know them', '/topics/healing-plants/'], ['Thomas Hübl’s own site', 'https://thomashuebl.com/about/'], ['A review of the research, Yehuda and Lehrner, 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6127768/']]
+          },
+          {
+            id: 'physical-healing', step: 'Feed the body', title: 'Physical healing, from the ground up',
+            photo: { img: harvest, alt: 'Carrots, beetroot, strawberries, tomatoes, gooseberries, a cauliflower and an aubergine on a kitchen counter', caption: 'From the garden, 2016.' },
+            body: [
+              'Let food be your medicine, and medicine be your food. The body is the nearest piece of land any of us looks after, and it is fed by all the others.',
+              'Food grown in living soil, without synthetic poisons, eaten fresh and shared, is a quiet kind of healing that happens every day. It reaches past the plate as well. When we buy from a farmer we know, we take part in the health of that farm, its workers and its river.',
+              'Healing plants belong here too, along with the people who have kept the knowledge of them. I write about both as a grower. For illness, please see someone qualified.'
+            ],
+            ask: 'What did the land have to give for this meal, and what will I give back?',
+            links: [['Physical healing: food as medicine, and organic food near you', '/topics/physical-healing/'], ['Healing plants, one by one', '/topics/healing-plants/']]
           }
         ]
       }
