@@ -30,7 +30,7 @@ I first visited three months after the fire. Kraaibosch lies right beside the an
 
 It had already started. Along its edges, [the indigenous forest was regenerating](/topics/forest-after-fire/) with its pioneer species. The invasive species were germinating too, and taking up space. They looked as if they were marching, trying to gain the territory where the fire had pierced the forest edge deeper than ever before.
 
-I usually tell the next part as starting with nothing. There was no funding for the work yet, that much is true. But when I look back properly, there were trees.
+I usually tell the next part as starting from the ground up. There was no funding for the work yet, that much is true. But when I look back properly, there were trees.
 
 In January 2019 I arrived with sixty-six of them from the wine farm nursery: twenty-two keurbooms and forty-four yellowwoods. Keurbooms grow fast and feed the soil. Yellowwoods take their time. We planted the first forty together, the quick ones around the slow ones. A few months later I moved there.
 
