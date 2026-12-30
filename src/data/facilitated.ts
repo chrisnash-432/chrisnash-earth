@@ -20,6 +20,7 @@ export const held: HeldGroup[] = [
     items: [
       { when: 'Nov 2026', title: 'Organic waste and soil health workshop', where: 'Greenpop Eco Hub, Woodstock, Cape Town, for the Go2Africa team', text: 'Composting, worm farming and bokashi. Co-facilitated.' },
       { when: '2026', title: 'Community-Led Strategies for Lasting Change', where: 'Online, then in person in Cape Town, Pretoria and Durban', text: 'A Greenpop Academy course for community leaders, Green Zones partners among them. Co-facilitated.', href: '/projects/green-zones/' },
+      { when: 'Nov 2025', title: 'Introduction to agroecology and syntropic agroforestry', where: 'Alexandra, Johannesburg, with Indoni Beautiful Seeds', text: 'Under a tree at one of the Green Zones, with a flip chart. Hosted and facilitated.', href: '/threads/syntropic-agroforestry/' },
       { when: 'Sept 2025', title: 'Agroecology and syntropic agroforestry', where: 'Ga-Rankuwa, Pretoria, with Faith and Hope Foundation', text: 'A two-day workshop.', href: '/threads/syntropic-agroforestry/' },
       { when: '2025', title: 'Corporate planting days', where: 'Cape Town and Johannesburg', text: 'Living Landscapes days at Philippi Village and in Alexandra, and a day at the Greenpop Eco Hub. Co-facilitated with the Greenpop team.' },
       { when: '2024 to 2025', title: 'Ten launch events, one for each Green Zone', where: 'Cape Town, Johannesburg, Durban and Pretoria', href: '/projects/green-zones/' },
@@ -31,6 +32,7 @@ export const held: HeldGroup[] = [
     text: 'Courses where people learn by designing a real piece of land, and the agreements to share it.',
     items: [
       { when: 'Oct 2023', title: 'Introduction to ecovillage design', where: 'Noordhoek, Cape Town', text: '13 people.' },
+      { when: '2020 to 2022', title: 'Pachamama council meetings', where: 'Pachamama, Kraaibosch, Garden Route', text: 'I facilitated the meetings, and presented the ecovillage designs there.', href: '/projects/kraaibosch/' },
       { when: '2020, 2021', title: 'Permaculture design courses', where: 'Pachamama, Kraaibosch, Garden Route', text: 'Two courses, hosted and co-facilitated.', href: '/projects/kraaibosch/' },
       { when: '2019', title: 'Ecovillage Design Education', where: 'Gaia Ashram, Thailand', text: 'Four weeks on the facilitation team. I led the economics week.', href: '/threads/ecovillage-design/' },
       { when: 'Dec 2017', title: 'Permaculture design course', where: 'Lithos, Sir Lowry’s Pass, Cape Town', text: '15 people. Hosted and co-facilitated.', href: '/projects/lithos/' },
