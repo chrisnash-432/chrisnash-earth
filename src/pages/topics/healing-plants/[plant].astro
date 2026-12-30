@@ -34,7 +34,7 @@ const parts = [
   <section class="work-body plant-facts">
     <div>
       <h2 class="h4">At a glance</h2>
-      <p class="plant-credit">Picture above: <a href={first.from}>{first.by}</a>{first.licence && <>, <a href={first.licence}>CC BY 4.0</a>, resized</>}</p>
+      <p class="plant-credit">{first.from ? <>Picture above: <a href={first.from}>{first.by}</a></> : <>Picture above: {first.caption} My own photo.</>}{first.licence && <>, <a href={first.licence}>CC BY 4.0</a>, resized</>}</p>
     </div>
     <dl>{p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </section>
@@ -47,7 +47,7 @@ const parts = [
         <div class="figures plant-second">
           <figure>
             <Image src={second.img} alt={second.alt} widths={[700, 1300]} sizes="(max-width: 900px) 92vw, 1392px" />
-            <figcaption>{second.caption}<small>Picture: <a href={second.from}>{second.by}</a>{second.licence && <>, <a href={second.licence}>CC BY 4.0</a>, resized</>}</small></figcaption>
+            <figcaption>{second.caption}<small>Picture: {second.from ? <a href={second.from}>{second.by}</a> : second.by}{second.licence && <>, <a href={second.licence}>CC BY 4.0</a>, resized</>}</small></figcaption>
           </figure>
         </div>
       )}

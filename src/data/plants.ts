@@ -1,11 +1,11 @@
 // One page for each healing plant and fungus, under /topics/healing-plants/.
 // Uses are told as history and credited; what studies show is kept apart from them. No doses, no treatments, nothing for sale.
-// Pictures come from iNaturalist under open licences. by names the photographer; from is the original. Swap in Chris's own when there is one.
+// Pictures come from iNaturalist under open licences. by names the photographer; from is the original. own() is for Chris's own pictures: check in Google Photos that nobody else shared them.
 import type { ImageMetadata } from 'astro';
 const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/plants/*.jpg', { eager: true });
 const img = (name: string) => imgs[`../assets/plants/${name}.jpg`].default;
 
-export interface PlantPicture { img: ImageMetadata; alt: string; caption: string; by: string; from: string; licence?: string; focus?: string }
+export interface PlantPicture { img: ImageMetadata; alt: string; caption: string; by: string; from?: string; licence?: string; focus?: string }
 export interface Plant {
   slug: string; kind: 'Plant' | 'Fungus'; title: string; latin: string; lead: string;
   photos: [PlantPicture, PlantPicture];
@@ -16,6 +16,7 @@ export interface Plant {
 }
 const pic = (name: string, alt: string, caption: string, id: number, by?: string, focus?: string): PlantPicture =>
   ({ img: img(name), alt, caption, by: by ?? 'iNaturalist, public domain', from: `https://www.inaturalist.org/observations/${id}`, licence: by && 'https://creativecommons.org/licenses/by/4.0/', focus });
+const own = (name: string, alt: string, caption: string, focus?: string): PlantPicture => ({ img: img(name), alt, caption, by: 'my own', focus });
 const cc = (name: string) => name;
 const sanbi = (what: string, node: number): [string, string] => [`${what}: South African National Biodiversity Institute`, `https://pza.sanbi.org/node/${node}`];
 const zones = (n: string) => `It grows in ${n} of the ten Heineken Green Zones I worked on with Greenpop and our community partners.`;
@@ -25,7 +26,7 @@ export const plants: Plant[] = [
     slug: 'wilde-als', kind: 'Plant', title: 'Wilde als', latin: 'Artemisia afra',
     lead: 'Brush past it once and you will know it again anywhere: grey, bitter and strongly scented.',
     photos: [
-      pic('wilde-als-1', 'Bright green, finely cut, fern-like leaves of wilde als filling the frame', 'The finely cut leaves.', 11110187),
+      own('wilde-als-own', 'A tall, soft bush of wilde als with finely cut grey-green leaves, in a garden bed in full sun', 'Wilde als in one of the Green Zones, June 2024.', '35% 50%'),
       pic('wilde-als-2', 'A flowering stem of wilde als with small nodding cream-yellow heads', 'In flower, with small nodding heads.', 72886134)
     ],
     facts: [['Names', 'Wilde als (Afrikaans), umhlonyane (isiXhosa), mhlonyane (isiZulu), lengana (Setswana), zengana (Sesotho), African wormwood (English)'], ['Family', 'Asteraceae, the daisies'], ['Where it belongs', 'Damp slopes, streamsides and forest edges, from the Cederberg to Ethiopia'], ['Size', 'A soft shrub, up to about 2 metres'], ['In the wild', 'Not threatened (Least Concern)']],
