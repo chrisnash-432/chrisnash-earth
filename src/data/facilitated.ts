@@ -32,7 +32,7 @@ export const held: HeldGroup[] = [
     text: 'Courses where people learn by designing a real piece of land, and the agreements to share it.',
     items: [
       { when: 'Oct 2023', title: 'Introduction to ecovillage design', where: 'Noordhoek, Cape Town', text: '13 people.' },
-      { when: '2020 to 2022', title: 'Pachamama council meetings', where: 'Pachamama, Kraaibosch, Garden Route', text: 'I facilitated the meetings, and presented the ecovillage designs there.', href: '/projects/kraaibosch/' },
+      { when: '2020 to 2022', title: 'Pachamama council meetings', where: 'Pachamama, Kraaibosch, Garden Route', text: 'I facilitated the meetings, and the participatory process in which we co-developed the ecovillage designs.', href: '/projects/kraaibosch/' },
       { when: '2020, 2021', title: 'Permaculture design courses', where: 'Pachamama, Kraaibosch, Garden Route', text: 'Two courses, hosted and co-facilitated.', href: '/projects/kraaibosch/' },
       { when: '2019', title: 'Ecovillage Design Education', where: 'Gaia Ashram, Thailand', text: 'Four weeks on the facilitation team. I led the economics week.', href: '/threads/ecovillage-design/' },
       { when: 'Dec 2017', title: 'Permaculture design course', where: 'Lithos, Sir Lowry’s Pass, Cape Town', text: '15 people. Hosted and co-facilitated.', href: '/projects/lithos/' },
