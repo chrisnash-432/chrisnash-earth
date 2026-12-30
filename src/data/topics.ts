@@ -27,6 +27,9 @@ import settlement from '../assets/photos/kraaibosch-settlement.jpg';
 import mapsTable from '../assets/photos/saca-flipchart.jpg';
 import mountainPool from '../assets/photos/mulanje-pool.jpg';
 import baselineScreen from '../assets/figures/baseline-screen-uilenkraal.png';
+import terraces from '../assets/reels/lit-terraces.jpg';
+import medicineBeds from '../assets/reels/hgz-indoni.jpg';
+import lithosGarden from '../assets/reels/lit-garden-2017.jpg';
 import facilitating from '../assets/photos/saca-facilitating.jpg';
 
 export interface Topic {
@@ -515,6 +518,126 @@ export const topics: Topic[] = [
       ['Gathering wild seed: International Standards for Native Seeds in Ecological Restoration, 2020, Restoration Ecology', 'https://espace.curtin.edu.au/handle/20.500.11937/80991']
     ],
     projects: ['lithos', 'forests-for-life', 'uilenkraal'], threads: ['landscape-restoration', 'ecological-design']
+  },
+  {
+    slug: 'healing-plants', title: 'Healing plants',
+    photo: { img: terraces, alt: 'Terraces of herbs, shrubs and orange pincushion flowers behind a low wall set with river stones, at Lithos', focus: '60% 45%' },
+    lead: 'A healing plant belongs to a place and to a people long before it reaches a shelf.',
+    opening: {
+      title: 'Food and medicine in one garden',
+      body: [
+        'At Lithos we grew food and medicine together. In October 2017 I hosted a herbalism workshop there called Grow Your Own Medicine, and co-facilitated it with Guerilla House. A second one, on practical herbalism, followed in February 2018.',
+        'A garden map of Pachamama from 2017, drawn before my time there, marks wormwood, sutherlandia, imphepho, comfrey and nettle among the vegetables. Somebody had already planted the kitchen and the medicine chest in the same beds.',
+        'Health is one of the places where the inner and the outer landscape meet. This page is about growing these plants, and about the people who know them. I write as a grower, so you will find no doses or treatments here.'
+      ]
+    },
+    sections: [
+      {
+        id: 'what-is-a-healing-plant', title: 'What makes a plant a healing plant?',
+        body: [
+          'Plants cannot walk away from an insect or a hungry buck, so many of them defend themselves with chemistry. The bitter leaves, strong oils and resins that we notice are often secondary metabolites, compounds a plant makes beyond what it needs simply to grow. Some of them also act on the human body, for good or for harm.',
+          'People found this out over a very long time, by watching, tasting and remembering. The study of that relationship is called ethnobotany. The South African National Biodiversity Institute estimates that 2,062 of the country’s indigenous plants are used in traditional medicine. That is about one in every ten.',
+          'The same species can differ from one valley to the next. Soil, season, rainfall and parentage all change what is in the leaf. So the place a plant comes from is part of what it is.'
+        ]
+      },
+      {
+        id: 'six-plants', title: 'Six plants, and where they belong',
+        body: ['All six are indigenous to South Africa. I have given the names people use as well as the botanical ones, because one common name can cover several species.'],
+        steps: [
+          ['Wilde als, umhlonyane', 'Artemisia afra. A grey, bitter, strongly scented shrub that grows from the Cederberg all the way to Ethiopia, on damp slopes, along streams and at the edge of forests. It is one of the oldest and best known medicinal plants in the country, and one of the easiest to grow.'],
+          ['Kooigoed, imphepho', 'Helichrysum petiolare. A soft silver plant of sheltered slopes and forest edges. The Khoikhoi slept on its leaves and flowers, and the Afrikaans name still means bedding. It spreads quickly in full sun and drained soil, and likes to be cut back.'],
+          ['Kankerbos, umnwele', 'Lessertia frutescens, long known as sutherlandia. A quick, short-lived shrub of dry country, with red flowers and papery pods. The Khoi, San and Nama used it long before it had a botanical name. The Afrikaans name means cancer bush, and there is no scientific support for the claim that it cures cancer.'],
+          ['Buchu', 'Agathosma betulina. An aromatic fynbos shrub from the rocky sandstone slopes of the Cape mountains, used by the San and Khoi for hundreds of years. It regrows from its base after fire or cutting. One small study supported the older custom of leaving a plant three years between harvests.'],
+          ['Sceletium, kanna, kougoed', 'Sceletium tortuosum. A low, creeping succulent of the dry country from Namaqualand to Montagu and Aberdeen, often growing in the half shade of a bush. The San and Khoi have chewed it for a very long time to lift the mood and ease hunger and thirst, and kougoed means something to chew. It rests in summer, when it wants no water, and cuttings root readily in sand.'],
+          ['Wilde dagga, umfincafincane', 'Leonotis leonurus. A tall shrub with square stems and whorls of furry orange flowers, common in grassland and among rocks across much of the country. Sunbirds come for the nectar. It has a long history in teas, baths and washes, for coughs, fevers and sore muscles among other things. In spite of the name it is not related to cannabis.']
+        ],
+        figures: [
+          { img: medicineBeds, alt: 'Newly planted curving beds of a medicine garden under a clear sky', caption: 'New beds in the medicine garden at Indoni Beautiful Seeds, Alexandra, December 2025.' },
+          { img: lithosGarden, alt: 'Log-edged beds fanning out from a round bed ringed with stones, with tall pines behind', caption: 'The garden at Lithos, November 2017.' }
+        ]
+      },
+      {
+        id: 'three-fungi', title: 'Three fungi that keep them company',
+        body: [
+          'Fungi are not plants. They make their living by breaking down wood, by partnering with roots or by feeding on other creatures. Some of them have been medicine and food for a very long time, above all in China, Japan and Korea. All three of these can be grown, so nobody needs to strip a forest for them.',
+          'Interest in them has run ahead of the evidence. What we have so far is a great deal of laboratory work and a smaller number of short human trials.'
+        ],
+        steps: [
+          ['Lion’s mane', 'Hericium erinaceus. A white, shaggy mushroom of dead and dying hardwood in North America, Europe and Asia, and a good one to eat. It is being studied for memory and mood. The human trials are small, and their results are mixed.'],
+          ['Reishi, lingzhi', 'Ganoderma lucidum. A glossy red bracket, too woody to eat, with a long place in the medicine of China, Japan and Korea. It can be grown on hardwood logs, which take 9 to 18 months before they are ready to fruit. It can increase the risk of bleeding with blood thinners, and liver injury has been reported.'],
+          ['Cordyceps', 'The famous one, Ophiocordyceps sinensis, grows out of a caterpillar in the high meadows of the Himalaya and the Tibetan Plateau, and overharvesting and a changing climate are driving it down. Its orange cousin, Cordyceps militaris, can be cultivated, and that is the one to look for.']
+        ]
+      },
+      {
+        id: 'grow-your-own', title: 'How do you begin a healing garden?',
+        body: ['Two or three plants that you know well will teach you more than a long list.'],
+        steps: [
+          ['Be sure of the name', 'Buy from a nursery that labels with the botanical name. If you are not certain what a plant is, do not use it.'],
+          ['Match the plant to the ground', 'Wilde als, kooigoed and kankerbos all want full sun. Kooigoed and kankerbos need soil that drains well.'],
+          ['Take cuttings', 'Wilde als roots easily from cuttings in spring and summer, and an old clump can be divided. One healthy plant can become a hedge.'],
+          ['Sow what grows from seed', 'Soak kankerbos seed overnight and sow it in autumn or spring. It should come up in two to three weeks.'],
+          ['Cut it back', 'Prune wilde als hard in winter, and it will answer with fresh growth in spring.'],
+          ['Harvest gently', 'Pick on a dry morning, once the dew has gone. Dry the leaves in the shade, and keep them airtight, dark and labelled.']
+        ]
+      },
+      {
+        id: 'grow-or-gather', title: 'Why grow them, when they grow wild?',
+        body: [
+          'Because the wild cannot keep up. The national Red List of 2024 counts 154 commonly used medicinal species at risk of extinction from overuse. How we harvest matters as much as how much we take. A leaf grows back. A root, a bulb or a ring of bark often costs the plant its life. In a survey of herbal shops in Limpopo, half of the plant products on sale were roots.',
+          'Sceletium feels this pressure too. It has become a product far beyond the Karoo, and the South African National Biodiversity Institute warns of what wild harvesting is doing to this group of plants. Yet it roots easily from a cutting. A gardener with a pot of sand never needs to dig one out of the veld.'
+        ]
+      },
+      {
+        id: 'whose-knowledge', title: 'Whose knowledge is it?',
+        body: [
+          'Every use of a plant was learned by somebody. For much of our history that knowledge was written down, sold and exported without a word to the people it came from.',
+          'Rooibos is where this began to change on the scale of a whole industry. In 2019 the rooibos processors signed an agreement with the South African San Council and the National Khoi-San Council. A levy of 1.5 percent of the farm gate price goes to San and Khoi trusts, in equal shares. This is called access and benefit sharing. In South Africa it is also law, so anyone who wants to trade in an indigenous plant should look into permits first.',
+          'The San have written a code of ethics for the researchers who come to them. It asks for respect, honesty, justice and fairness, care, and proper process. I think it is a good code for gardeners and writers too. Ask before you share. Say who taught you. If something was told to you in trust, leave it where it was told.',
+          'Language carries this knowledge as well. A study of North America, the Amazon and New Guinea found that more than three quarters of the medicinal uses it counted were known in one language only. When a language falls silent, the plant may still be on the hill, with nobody left who knows what it is for.'
+        ]
+      },
+      {
+        id: 'with-care', title: 'Natural does not mean harmless',
+        body: [
+          'A plant strong enough to help is strong enough to hurt. Comfrey is a good example. It is a fine plant to grow for mulch, and it contains pyrrolizidine alkaloids, which can damage the liver, so it should not be eaten or drunk as a tea.',
+          'Herbs can also interfere with medicines, and some are unsafe in pregnancy or for children. Speak to a doctor, a pharmacist or a trained herbalist before you take anything, and tell them what else you are using. Please do not stop a treatment because of something you read here.'
+        ],
+        link: ['The inner side of healing', '/landscapes/inner/#healing']
+      }
+    ],
+    learned: {
+      title: 'If you want to begin',
+      items: [
+        { title: 'Start with one plant', text: 'Grow it for a year. Learn its smell, its season and its names.' },
+        { title: 'Choose leaves over roots', text: 'Take a little from many stems, and let the plant recover before you come back.' },
+        { title: 'Leave the wild ones wild', text: 'Buy or propagate nursery plants. Picking in the veld may need a permit, as well as the landowner’s yes.' },
+        { title: 'Ask an elder', text: 'Somebody near you knows these plants. Go to listen, and credit what you are given.' },
+        { title: 'Give plants away', text: 'A cutting for a neighbour is one less plant pulled from the hill.' }
+      ]
+    },
+    open: 'Which plant outside your door has a name in a language you have never learned?',
+    sources: [
+      ['My own records of Lithos and Pachamama, 2017 and 2018. The advice on harvesting and drying draws on the booklet for the 2017 workshop, by Guerilla House.'],
+      ['How many plants are used, and how many are at risk: South African government news, October 2026', 'https://www.sanews.gov.za/node/84911'],
+      ['Wilde als: South African National Biodiversity Institute, Artemisia afra', 'https://pza.sanbi.org/node/9770'],
+      ['Kooigoed, from the same institute', 'https://pza.sanbi.org/node/10381'],
+      ['Kankerbos, from the same institute', 'https://pza.sanbi.org/node/11023'],
+      ['Sceletium, from the same institute', 'https://pza.sanbi.org/node/10920'],
+      ['How sceletium has been used, and what is known: Drugs.com, from the Review of Natural Products', 'https://www.drugs.com/npp/sceletium-tortuosum.html'],
+      ['Wilde dagga: South African National Biodiversity Institute, Leonotis leonurus', 'https://pza.sanbi.org/node/10505'],
+      ['Lion’s mane, the human trials so far: Alzheimer’s Drug Discovery Foundation', 'https://www.alzdiscovery.org/uploads/cognitive_vitality_media/Lion_s-Mane-UPDATE.pdf'],
+      ['Reishi, evidence and cautions: Memorial Sloan Kettering Cancer Center', 'https://www.mskcc.org/cancer-care/integrative-medicine/herbs/reishi-mushroom'],
+      ['Growing reishi: Oregon State University', 'https://extension.oregonstate.edu/catalog/pub/em-9364-nontimber-forest-products-small-woodland-owners-reishi-mushroom-growing-guide'],
+      ['Cordyceps in the wild and in cultivation: a review, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12734330/'],
+      ['How buchu recovers after harvest: a University of Cape Town thesis, 2003', 'https://science.uct.ac.za/media/145531'],
+      ['Buchu and its history: People and Plants International', 'https://peopleandplants.org/buchu'],
+      ['What the Limpopo herbal shops sell: a survey of 35 shops', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6500648'],
+      ['The rooibos agreement', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7065993'],
+      ['San Code of Research Ethics', 'https://www.globalcodeofconduct.org/wp-content/uploads/2018/04/San-Code-of-RESEARCH-Ethics-Booklet_English.pdf'],
+      ['Languages and medicinal knowledge: Cámara-Leret and Bascompte, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8214696'],
+      ['Comfrey and the liver: Memorial Sloan Kettering Cancer Center', 'https://www.mskcc.org/cancer-care/integrative-medicine/herbs/comfrey']
+    ],
+    projects: ['lithos', 'green-zones'], threads: ['ecological-design', 'urban-greening']
   },
   {
     slug: 'learning-centres', title: 'Learning centres and BioHubs',

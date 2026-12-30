@@ -91,7 +91,7 @@ export const landscapes: Landscape[] = [
               'I am not a clinician, and nothing here is treatment. If it touches something painful, please talk to someone you trust or to a qualified professional.'
             ],
             ask: 'What happened here, and who is still carrying it?',
-            links: [['Thomas Hübl’s own site', 'https://thomashuebl.com/about/'], ['A review of the research, Yehuda and Lehrner, 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6127768/']]
+            links: [['Healing plants, and the people who know them', '/topics/healing-plants/'], ['Thomas Hübl’s own site', 'https://thomashuebl.com/about/'], ['A review of the research, Yehuda and Lehrner, 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6127768/']]
           }
         ]
       }

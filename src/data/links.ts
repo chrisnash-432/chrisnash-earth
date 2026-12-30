@@ -16,6 +16,7 @@ const words: [RegExp, string][] = [
   [/\bsyntropic agroforestry\b|\bagroforestry system\b/i, '/threads/syntropic-agroforestry/'],
   [/\bfood forests?\b/i, '/topics/food-forests/'],
   [/\b(?:tree |community )?nurser(?:y|ies)\b(?! school)/i, '/topics/tree-nurseries-and-seed/'],
+  [/\bhealing plants\b|\b(?:medicinal|medicine|healing) (?:plants?|gardens?)\b|\bherbalism\b/i, '/topics/healing-plants/'],
   [/\bknowledge commons\b/i, '/topics/knowledge-commons/'],
   [/\b(?:bioregional )?financing facilit(?:y|ies)\b/i, '/topics/bioregional-financing/'],
   [/\bBioHubs?\b|\b(?:living |bioregional )?learning centres?\b/i, '/topics/learning-centres/'],
