@@ -105,7 +105,7 @@ export const sections: Record<string, Section[]> = {
         'Peter Senge wrote about this difference in 1990 and called the second one creative tension. The energy comes from the vision, and the vision has to sit beside an honest picture of how things are now. A team that only dreams will miss what is in the way.'
       ],
       diagrams: ['two-ways'],
-      link: ['The thinking behind this', '/topics/theory-u/#behind-it']
+      link: ['The thinking behind this', '/topics/theory-u/#working-back']
     },
     {
       id: 'what-wants-to-begin', title: 'Leading from what wants to begin',

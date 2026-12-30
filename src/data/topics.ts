@@ -57,9 +57,10 @@ export const topics: Topic[] = [
       {
         id: 'living-soil', title: 'What makes a soil alive?',
         body: [
-          'Living soil is minerals, water and air, held together by organic matter and by the creatures that feed on it. Plants help to make it. They turn sunlight into sugars and let some of those sugars out through their roots. Bacteria and fungi gather there to feed, and minerals and water come back to the plant.',
-          'When those small lives end, some of what is left clings to the finest particles of clay and silt, and it can stay there for a very long time. A good part of the carbon held in soil is what remains of microbes. I love that thought, that the ground is partly made of everyone who has lived in it.',
-          'Sandy soils, like many around the Cape, have little clay to hold on to all this. Some even shed water when they are dry, because of the waxes that plants leave behind. They need covering, and they need patience.'
+          'Living soil is minerals, water and air, held together by organic matter and by the creatures that feed on it. Plants help to make it. They turn sunlight into sugars and let some of those sugars out through their roots. Bacteria and fungi gather there to feed, and minerals and water come back to the plant. That narrow zone around the root is called the rhizosphere, and a good deal of a soil’s trade happens there.',
+          'When those small lives end, some of what is left binds to the surfaces of clay and silt. Soil scientists call this mineral-associated organic matter, and it can last for decades, and sometimes for centuries. The other pool is particulate organic matter, the loose fragments of leaf and root, which turn over much faster and are easily lost when the ground is disturbed. The first stores carbon. The second feeds the life that makes the first.',
+          'A good part of that long-lived carbon is necromass, the remains of microbes. I love that thought, that the ground is partly made of everyone who has lived in it.',
+          'Sandy soils, like many around the Cape, have little clay and silt, so there is less mineral surface for carbon and nutrients to bind to. More of what you add stays in the loose pool, and has to be topped up. Some of these sands turn water repellent when they dry, because waxes from plants coat the grains. They need covering, and they need patience.'
         ]
       },
       {
@@ -67,17 +68,17 @@ export const topics: Topic[] = [
         body: ['This is how I teach it. My own notes from 2017 asked for a richer mix, at 20 parts carbon to one of nitrogen. That is too rich, and the heap loses its goodness to the air as smell. I have changed it here.'],
         steps: [
           ['Gather brown and green', 'Straw, dry leaves and woodchip carry the carbon. Kitchen scraps, fresh cuttings and manure carry the nitrogen. Aim for 25 to 30 parts carbon to one part nitrogen, which usually means much more brown than green.'],
-          ['Build it big enough to warm up', 'At least a metre wide, a metre deep and a metre high, in layers, wetting each one as you go.'],
-          ['Keep it damp', 'Like a sponge you have just wrung out. If it smells sour, it needs air.'],
+          ['Build it big enough to warm up', 'At least a metre wide, a metre deep and a metre high, in layers, wetting each one as you go. Much smaller than that, and it loses heat faster than the microbes can make it.'],
+          ['Keep it damp', 'Between 50 and 60 percent moisture, which feels like a sponge you have just wrung out. A sour smell means the heap has gone anaerobic, and it needs air.'],
           ['Turn it, or wait', 'For a hot heap, leave it four days, then turn it every second day for about eighteen days. For a cold one, leave it alone for three to six months.'],
-          ['Use it with care', 'Heat only deals with germs when the whole heap gets hot enough for long enough: 55 degrees or more over fifteen days, with at least five turnings. Keep fresh manure and cold manure compost away from salad beds.']
+          ['Use it with care', 'The hot, thermophilic phase only deals with pathogens when the whole heap gets hot enough for long enough: 55 degrees or more over fifteen days, with at least five turnings. Keep fresh manure and cold manure compost away from salad beds.']
         ]
       },
       {
         id: 'feeding-the-ground', title: 'How do you feed ground you already have?',
         body: [
           'Three things do most of the work: something growing, something covering, and something being returned. Living roots feed the soil from below. Mulch shades it and slows the rain. Prunings, leaves and compost go back on top.',
-          'For a new bed I like to leave the spade in the shed. Lay down cardboard, then twigs, manure or kitchen scraps, straw, compost and a last layer of mulch. Open a pocket in the mulch and plant into soil. Ask first whether the hay or manure was ever sprayed, because some weedkillers last a long time in it.',
+          'For a new bed I like to leave the spade in the shed. Digging breaks up the aggregates and the fungal threads that give a soil its structure, and it speeds up the loss of organic matter. Lay down cardboard, then twigs, manure or kitchen scraps, straw, compost and a last layer of mulch. Open a pocket in the mulch and plant into soil. Ask first whether the hay or manure was ever sprayed, because some herbicides, such as clopyralid and aminopyralid, can come through a compost heap and still harm your beans and tomatoes.',
           'Deep sand asks for the opposite. On the Cape Flats a raised bed dries out quickly, so it can help to go down: dig out about half a metre, fill it with organic matter, and plant into the hollow where the water gathers.'
         ]
       },
@@ -88,7 +89,7 @@ export const topics: Topic[] = [
           'The trees taught me something harder. On one terrace the planting was weak, and when I looked at why, I wrote that the soil had needed far more compost, woodchip and ground cover before any tree went in.',
           'At Kraaibosch the topsoil is thin, over heavy clay. There we tried to waste nothing that was cleared. Invasive trees became planks, poles and firewood, and what was left became woodchip, charcoal and compost. In 2021 we made about fifteen cubic metres of compost, most of it with the help of chickens scratching through woodchip.',
           'I had a name for that way of working, the Holistic Organic Matter Management Model, and it has a page of its own.',
-          'Did it heal the soil? I would love to say so. We timed how fast water sank in at eighteen points in 2021, and went back in early 2023. Eight were faster, six were slower, and the rest were the same or could not be compared. So I can tell you what we did, and I am still learning what it did.'
+          'Did it heal the soil? I would love to say so. We measured infiltration, how fast water sinks in, at eighteen points in 2021, and went back in early 2023. Eight were faster, six were slower, and the rest were the same or could not be compared. So I can tell you what we did, and I am still learning what it did.'
         ],
         figures: [
           { img: sunflower, alt: 'One large yellow sunflower in front of a bare block of orange, stony soil, with pines behind', caption: 'The first cover on bare ground at Lithos, February 2015.' },
@@ -99,7 +100,8 @@ export const topics: Topic[] = [
       {
         id: 'where-compost-does-not-belong', title: 'Where does compost not belong?',
         body: [
-          'Some landscapes are rich because their soil is poor. Fynbos is one of them. Its plants are made for lean, sandy ground, and extra food mostly helps the weeds and grasses that crowd them out. So I keep compost for gardens, farms and land that has already been changed, and leave wild fynbos and wetlands as they are.'
+          'Some landscapes are rich because their soil is poor. Fynbos is one of them. Its plants are made for lean, sandy ground, and extra food mostly helps the weeds and grasses that crowd them out.',
+          'Proteas show it well. They grow cluster roots, dense brushes of fine rootlets that can draw phosphorus out of ground where there is almost none. Some species cannot turn that uptake down, so in a phosphorus-rich soil it builds up in the plant and harms it. So I keep compost for gardens, farms and land that has already been changed, and leave wild fynbos and wetlands as they are.'
         ]
       }
     ],
@@ -110,7 +112,7 @@ export const topics: Topic[] = [
         { title: 'Keep it covered', text: 'Bare ground bakes, washes and blows. Straw, leaves or a living crop will hold it while you think.' },
         { title: 'Think twice before the bonfire', text: 'What you cleared can be a pole, a path, a mulch or a heap. In fire country, keep the piles small and away from young trees.' },
         { title: 'Hold the fashionable things lightly', text: 'I have taught people to brew compost tea, and I still like it. The studies so far are too few to say what it does for a harvest. Compost and cover come first.' },
-        { title: 'Test before you begin', text: 'I never had the soil at Lithos tested. A simple test, and a jar of water poured into the ground and timed, would have told me so much more.' }
+        { title: 'Test before you begin', text: 'I never had the soil at Lithos tested. Texture, pH, organic carbon and nutrients from a laboratory, and infiltration timed in the field, would have told me so much more.' }
       ]
     },
     open: 'How would we farm, and how would we live, if we met the soil as a community we belong to?',
@@ -118,6 +120,9 @@ export const topics: Topic[] = [
       ['My own notes and records from Lithos, 2014 to 2018, and Pachamama at Kraaibosch, 2019 to 2023.'],
       ['Compost mix, heat and turning: University of Illinois Extension', 'https://extension.illinois.edu/livestock/manure-composting'],
       ['Microbes and soil carbon: Sokol and others, 2022, Nature Reviews Microbiology', 'https://link.springer.com/article/10.1038/s41579-022-00695-z'],
+      ['The two pools of organic matter: Cotrufo and Lavallee, 2022, Advances in Agronomy', 'https://desertblooms.nmsu.edu/documents/Cotrufo_2022_SOM-formation-persistence%2C-and-functioning.pdf'],
+      ['Cape proteas and phosphorus: Harris, 2006, thesis, University of Cape Town', 'https://open.uct.ac.za/handle/11427/26186'],
+      ['Herbicides that survive composting: University of Vermont, 2024', 'https://www.uvm.edu/d10-files/documents/2024-10/PersistentHerbicidesFlyer.pdf'],
       ['Compost tea and harvests: Curadelli and others, 2023, Sustainability', 'https://mdpi.com/2071-1050/15/2/1357']
     ],
     projects: ['lithos', 'kraaibosch'], threads: ['ecological-design', 'syntropic-agroforestry']
@@ -148,8 +153,10 @@ export const topics: Topic[] = [
         id: 'the-idea', title: 'What is the model?',
         body: [
           'It is a value chain that bends round into a circle. Organic matter comes in at one end as a problem, and moves through primary, secondary and tertiary processes. At every step something is made that can be used on the land or sold, and what it earns goes back into the clearing and planting where it all began.',
+          'In the language of the circular economy this is a cascade. Biomass is made into a product, used, and used again as material or energy. Most cascades end in a boiler. In this one the last step is soil, and the nutrients and carbon that reach it start the next round of growth.',
           'The vision, as I wrote it in 2019, was “a holistic and circular system in which the full potential of the energy stored in organic matter is realised”. I hoped it would create economic value, build a healthy and balanced soil ecology, strengthen food security, store carbon, and bring indigenous landscapes back.',
-          'Raw woodchip is worth very little. Compost made from that woodchip is worth more, and a tree raised in that compost is worth more again. The further along the chain the matter travels, the more value and energy it holds.'
+          'Raw woodchip is worth very little. Compost made from that woodchip is worth more, and a tree raised in that compost is worth more again. The further along the chain the matter travels, the more value and energy density it holds.',
+          'The paper calls it a service to product model. Clearing, firebreaks and chipping are sold first, as services. They bring in cash early, and the feedstock arrives at little or no cost. That income then helps to set up the secondary and tertiary stages, which cost more to build and are worth more.'
         ],
         diagrams: ['chain']
       },
@@ -157,26 +164,26 @@ export const topics: Topic[] = [
         id: 'the-stages', title: 'What happens at each stage?',
         body: ['Each stage feeds the next. A project can stop at any of them, and still be better off than with a bonfire. Working across all of them is what gives it flexibility: when one product sells slowly, the same wood can take another path.'],
         steps: [
-          ['Primary processes: clearing and sorting', 'Invasive trees are felled and sorted by what they are good for. Straight trunks are kept as logs. Thinner wood is chopped for firewood. Branches go through the chipper, and what cannot be chipped, such as half-burnt wood after a fire, is charred with very little oxygen. Logs, firewood, woodchip and raw char carry the least value in the chain, but they can be sold quickly, and everything later depends on them.'],
-          ['Secondary processes: transforming', 'The logs are milled into beams and planks, and stacked to dry. Woodchip is composted, together with manure, kitchen scraps and char. Char is mostly empty pores, and in the compost those pores fill with nutrients and microbes. That is when it becomes biochar. Worms make castings, and coarse chip becomes mulch. Woodchip can also grow mushrooms, which on paper was the most valuable step of all.'],
+          ['Primary processes: clearing and sorting', 'Invasive trees are felled and sorted by what they are good for. Straight trunks are kept as logs. Thinner wood is chopped for firewood. Branches go through the chipper, and what cannot be chipped, such as half-burnt wood after a fire, is charred by pyrolysis, with very little oxygen. Logs, firewood, woodchip and raw char carry the least value in the chain, but they can be sold quickly, and everything later depends on them.'],
+          ['Secondary processes: transforming', 'The logs are milled into beams and planks, and stacked to dry. Woodchip is composted, together with manure, kitchen scraps and char, and the char becomes biochar on the way. Worms make vermicompost, and coarse chip becomes mulch. Woodchip can also grow mushrooms, which on paper was the most valuable step of all.'],
           ['Tertiary processes: growing and making', 'The compost feeds a nursery, which raises trees, herbs and food plants. It feeds gardens and agroforestry, which feed people. The planks go to the carpentry workshop, and become buildings and furniture. The paper also had room for teas, tinctures and soaps from the herb garden. These are the most valuable things in the chain, and they need the most skill and care.'],
           ['Reinvestment: back to the land', 'Young trees go into the ground where the invasive ones stood, with mulch and compost around them. Income from the other stages helps to pay for the next piece of clearing.'],
           ['Alongside: services', 'Clearing, chipping, firebreaks and landscaping can be offered to neighbours. Courses, volunteers and visitors bring in people who learn by doing the work, and they bring income too.']
         ]
       },
       {
-        id: 'technical', title: 'The same model, in technical terms',
+        id: 'woodchip-to-compost', title: 'How does woodchip become compost?',
         body: [
-          'Everything above can be said more precisely, and it helps to know the terms when you talk to an engineer, a soil scientist or a funder. This part is for people who want to design one.',
-          'In the language of the circular economy this is a cascade. Biomass is turned into a product, used, and used again as material or energy. Most cascades end in a boiler. In this one the last step is soil, and the nutrients and carbon that reach it start the next round of growth.'
-        ],
-        steps: [
-          ['Service to product', 'The paper calls this a service to product model. Clearing, firebreaks and chipping are sold first, as services. They bring in cash early, and the feedstock arrives at little or no cost. That income then pays for the secondary and tertiary stages, where value and energy density are higher and the set-up costs more.'],
-          ['Carbon to nitrogen ratio', 'Microbes work best when a heap starts near 30 parts carbon to 1 part nitrogen by weight. Wood chips sit somewhere between 100 and 500 to 1, so chip alone stays cool and rots slowly. Manure and kitchen scraps supply the missing nitrogen. As the heap matures, about two thirds of the carbon leaves as carbon dioxide, and the ratio settles at around 10 to 15 to 1.'],
-          ['Thermophilic composting', 'A well-built heap passes through a hot phase, between about 40 and 60 °C, and then a slower curing phase. It wants 50 to 60 percent moisture and enough air in the pores. Holding it above 55 °C for part of the hot phase is what brings pathogens down. A thermometer and a squeeze of the hand tell you most of what you need.'],
-          ['Pyrolysis', 'Heat wood with very little oxygen and it cannot burn properly. Gases leave, and a porous solid rich in carbon stays behind. That carbon is slow to break down. A review of 24 studies put 97 percent of it in a pool that lasts for about 556 years on average. The rest is gone within months.'],
-          ['Inoculation', 'Fresh char has a very large inner surface and few nutrients, so it can take nitrogen up from the soil before it gives any back. Composting it first, or soaking it in worm leachate or compost tea, fills the pores with nutrients and microbes. In the paper that is the line between raw char, a primary product, and biochar, a secondary one.'],
-          ['Nitrogen immobilisation', 'The same carbon to nitrogen gap matters on the ground. As fresh chip breaks down, its microbes draw in nitrogen from around it. Spread on the surface, that can be useful. After logging in a New York forest, wood chips held back part of the nitrate that would have washed away. Dug into a vegetable bed, the same effect can starve the crop, so fresh chip belongs on top, around trees and on paths.']
+          'Slowly, if you leave it to itself. Microbes work best when a heap starts near 30 parts carbon to 1 part nitrogen by weight, and wood chips sit somewhere between 100 and 500 to 1. Manure and kitchen scraps supply the missing nitrogen. As the heap matures, about two thirds of the carbon leaves as carbon dioxide, and the ratio settles at around 10 to 15 to 1.',
+          'A well-built heap passes through a thermophilic phase, between about 40 and 60 °C, and then a slower curing phase. It wants 50 to 60 percent moisture and enough air in the pores. Holding it above 55 °C for part of the hot phase is what brings the pathogens down. A thermometer and a squeeze of the hand tell you most of what you need.',
+          'The same ratio matters when chip goes straight onto the ground. As it breaks down, its microbes draw in nitrogen from around it, which is called immobilisation. On the surface that can be useful: after logging in a New York forest, wood chips held back part of the nitrate that would have washed away. Dug into a vegetable bed, it can starve the crop. So fresh chip belongs on top, around trees and on paths.'
+        ]
+      },
+      {
+        id: 'char-to-biochar', title: 'When does char become biochar?',
+        body: [
+          'When wood is heated with very little oxygen it cannot burn properly. Gases leave, and a porous solid rich in carbon stays behind. That carbon is slow to break down. A review of 24 studies put 97 percent of it in a pool that lasts for about 556 years on average. The rest is gone within months.',
+          'Fresh char has a very large inner surface and few nutrients, so it can take nitrogen up from the soil before it gives any back. It needs to be inoculated first, by composting it, or by soaking it in worm leachate or compost tea, until the pores hold nutrients and microbes. In the model that is the line between raw char, a primary product, and biochar, a secondary one.'
         ]
       },
       {
@@ -218,12 +225,12 @@ export const topics: Topic[] = [
         body: [
           'A huge amount of organic matter was processed at Pachamama, cycled, and returned to the landscape. Early on, most of the open ground on the first site was covered with woodchip mulch. In 2021 we made about fifteen cubic metres of compost for the nursery, the beds and the new trees. Compost feeds the life in the soil, mulch protects bare ground, and both help the land to hold more water. So I believe that it did build soil health.',
           'What we lack is the proof, because our monitoring had gaps. We timed water soaking into the ground at eighteen points in 2021 and went back in early 2023, and those readings showed no clear change. Much of what we returned was never weighed. We also left no piece of land untouched to compare with, so I cannot say how much would have grown back without us.',
-          'In monitoring terms, we had a before and after design without a control. A stronger one is called BACI: before, after, control, impact. You measure the treated plot and an untreated one, both before the work and after it, and the difference between the two changes is your effect. Bulk density, infiltration rate and soil organic carbon, taken at fixed points and fixed depths, would have answered most of what I still wonder about.'
+          'We had a before and after design without a control. A stronger one is called BACI: before, after, control, impact. You measure the treated plot and an untreated one, both before the work and after it, and the difference between the two changes is your effect. Bulk density, infiltration rate and soil organic carbon, taken at fixed points and fixed depths, would have answered most of what I still wonder about.'
         ]
       },
       {
         id: 'the-books', title: 'How did we keep track?',
-        body: ['I had started a set of books at the wine farm. At Pachamama two volunteers who understood money helped me rebuild them, so that they showed how each part of the place supported the others. It was one of the most useful things we made.', 'An accountant would call it double entry with internal transfer prices. Each enterprise is its own cost centre, and what passes between them is priced as if it had been bought. That is how you find a part of the system that looks like a cost in the bank account and is holding up three others.'],
+        body: ['I had started a set of books at the wine farm. At Pachamama two volunteers who understood money helped me rebuild them, so that they showed how each part of the place supported the others. It was one of the most useful things we made.', 'It is double entry bookkeeping with internal transfer prices. Each enterprise is its own cost centre, and what passes between them is priced as if it had been bought. That is how you find a part of the system that looks like a cost in the bank account and is holding up three others.'],
         steps: [
           ['Give each part its own page', 'Sawmill, soils, nursery, garden, kitchen and forest.'],
           ['Write every exchange down twice', 'When compost goes to the nursery, the soils page gains and the nursery page pays, even though no money moves.'],
@@ -281,23 +288,25 @@ export const topics: Topic[] = [
       {
         id: 'does-it-come-back', title: 'Does a forest come back by itself?',
         body: [
-          'In part, and it depends on the tree. About two years after one of the 2018 fires, researchers went into the burnt forest between George and Knysna and looked at 1,378 trees. Close to half were alive. Nearly a third of all of them had sprouted again from their own stems.',
-          'Stinkwood was especially good at it. Yellowwoods mostly were not, and small trees of every kind fared worse than large ones. By the researchers’ rough estimate, a young tree may need two hundred years to grow thick enough to have a good chance in a fire.',
+          'In part, and it depends on the tree. About two years after one of the 2018 fires, researchers went into the burnt forest between George and Knysna and looked at 1,378 trees of 40 species. They found 45 percent alive, and 32 percent sprouting again from their own stems.',
+          'Species and size decided most of it. More than 70 percent of the stinkwoods resprouted, and fewer than 20 percent of the yellowwoods. A tree had a three in four chance of surviving once its trunk was about 50 centimetres across. These trees thicken by about two millimetres a year, so by the researchers’ rough estimate a young one needs about two hundred years to get there.',
           'That study came out three years after our first planting. Forty-four of the sixty-six trees I had brought were yellowwoods. We did not know it then, but we were bringing back a tree that finds it hard to come back alone.'
         ]
       },
       {
         id: 'who-comes-first', title: 'Who gets there first?',
         body: [
-          'Fire opens the ground to everyone. Keurbooms come up quickly from seed, feed the soil and make shade for the slower trees. Wattles, pines and gums do the same work for themselves, and they can close over the open ground before the forest reaches it.',
-          'They also change the next fire. In the Knysna fire of 2017, land taken over by invasive trees burnt 13 percent more plant matter than natural fynbos. So pulling a wattle seedling after a fire is forest work and fire work at once. It is a small job in the first year, and a chainsaw job by the fifth.'
+          'Fire opens the ground to everyone. Keurbooms come up quickly, from seed that can lie in the soil for decades until heat wakes it. They are legumes, and fix nitrogen from the air. They live fast, for twelve to twenty years, and forest seedlings usually appear in their shade five to ten years after the stand forms.',
+          'Ecologists call this facilitation: one species makes the conditions for the next. A study at four sites in the southern Cape found more nitrogen in the soil under keurbooms than under fynbos, on average, and leaf litter with a carbon to nitrogen ratio of about 23, against 52 in the fynbos. Litter with a lower ratio usually breaks down sooner. The samples were few and the sites differed, so the authors call the link to richer soil tentative.',
+          'Wattles, pines and gums can use the same opening, and they can close over the open ground before the forest reaches it.',
+          'They also change the next fire. In the Knysna fire of 2017, land taken over by invasive trees burnt 13 percent more biomass than natural fynbos. More fuel means a hotter fire, and more work for the people in front of it. So pulling a wattle seedling after a fire is forest work and fire work at once. It is a small job in the first year, and a chainsaw job by the fifth.'
         ]
       },
       {
         id: 'forest-and-fynbos', title: 'Forest and fynbos want different fires',
         body: [
-          'Fynbos needs to burn. On the Garden Route it does well with a good fire every ten to twenty years, which wakes its seeds and clears the old growth. Burn it too often and the slow plants never get to flower. The forest beside it needs the fire to stay out.',
-          'Between the two there is often a belt of scrub that can look like damaged land. It is worth leaving alone. Around Platbos and Grootbos it shelters the forest from fire, and it is where the forest moves forward when it is ready. A study there advises planting trees only where that belt is missing, or where nothing is returning by itself.',
+          'Fynbos needs to burn. On the Garden Route it does well with a good fire every ten to twenty years, which wakes its seeds and clears the old growth. The proteas set the lower limit. They take four to nine years to flower for the first time, so a fire return interval shorter than about nine years can lose them from a slope. The forest beside it needs the fire to stay out.',
+          'Where the two meet is an ecotone, often a belt of scrub that can look like damaged land. It is worth leaving alone. Around Platbos and Grootbos it shelters the forest from fire, and it is where the forest moves forward when it is ready. A study there reads the milkwood forests as an alternative stable state: the same ground can carry forest or fynbos, and fire helps to decide which. It advises planting trees only where that belt is missing, or where nothing is returning by itself.',
           'I find that humbling. Sometimes the best thing to do with a burnt edge is to take out the invasive trees, and wait.'
         ]
       },
@@ -306,7 +315,7 @@ export const topics: Topic[] = [
         body: [
           'We planted the first forty trees together, quick keurbooms around slow yellowwoods. Then, with Greenpop and a great many volunteers, we cleared more than a hectare of invasive trees by hand and planted in three rounds, in 2020, 2021 and 2022. We laid the cut branches along the contour to hold the soil, and turned the rest into timber, firewood and mulch.',
           'When Greenpop went back in 2024 the three plantings had gone three different ways. In the first, most of the planted trees were gone and fynbos was leading. The second was patchy. The third was growing well. They are close neighbours, and each had made up its own mind.',
-          'Some of it was our doing. We drilled planting holes into heavy clay, and in the wet they held water like buckets, and trees drowned in them. We were slow to tag the trees, so the early counts looked better than they were.'
+          'Some of it was our doing. We drilled planting holes into heavy clay. An auger can smear and seal the sides of a hole in clay, and in the wet ours held water like buckets, and trees drowned in them. We were slow to tag the trees, so the early counts looked better than they were. Survival can only be measured on the same marked trees, counted again.'
         ],
         figures: [
           { img: cleared, alt: 'Bare mulched ground between tall gum trees, with the first beds marked out', caption: 'Kraaibosch, October 2019: cleared ground under a mulch of its own branches.' },
@@ -343,6 +352,7 @@ export const topics: Topic[] = [
     sources: [
       ['My own records from Kraaibosch, 2019 to 2023, and Greenpop’s field reports from Kraaibosch and Uilenkraal.'],
       ['Trees after the 2018 fire: Giddey and others, 2022, Fire Ecology', 'https://link.springer.com/article/10.1186/s42408-022-00128-5'],
+      ['Keurboom and the forest edge: Coetsee and Wigley, 2013, Koedoe', 'https://koedoe.co.za/index.php/koedoe/article/view/1128'],
       ['The Knysna fire of 2017: Kraaij and others, 2018, Fire Ecology', 'https://link.springer.com/10.1186/s42408-018-0001-0'],
       ['How often coastal fynbos burns: Kraaij, Cowling and van Wilgen, 2013, Koedoe', 'https://koedoe.co.za/index.php/koedoe/article/view/1104'],
       ['Advice for landowners: CapeNature’s guide to fire management', 'https://www.capenature.co.za/uploads/files/Engage-Nature/Fire-Prevention-images/Landowners-Guide-to-Fire-Management-Fact-Sheet-English-1.pdf'],
@@ -365,7 +375,8 @@ export const topics: Topic[] = [
       {
         id: 'what-is-a-food-forest', title: 'What is a food forest?',
         body: [
-          'A food forest is a planting of trees, shrubs, herbs, roots and climbers that share one piece of ground and give food through the year. Most of the plants are perennial, so the soil is seldom dug. As the trees grow, their shade and fallen leaves take over some of the work that a gardener does in a vegetable bed. Syntropic agroforestry is one way of growing one, with close planting, a planned sequence and a great deal of pruning.',
+          'A food forest is a planting of trees, shrubs, herbs, roots and climbers that share one piece of ground and give food through the year. Most of the plants are perennial, so the soil is seldom dug. As the trees grow, their shade and fallen leaves take over some of the work that a gardener does in a vegetable bed.',
+          'Syntropic agroforestry, the method Ernst Götsch developed in Brazil, is one way of growing one. It designs along two lines at once. Stratification places each plant by the light it needs, from the emergent trees down to the lowest layer. Succession places it by when it peaks. Short-lived placenta plants cover the ground for the first year or two, secondary species carry the system for decades, and climax trees inherit it. A group planted together to fill every layer at every stage is called a consortium, and pruning is what moves it along.',
           'People in Africa have grown this way for a very long time. On the slopes of Kilimanjaro, Chagga families tend gardens of banana and coffee under tall trees. One survey found about 520 kinds of plants living in them, most of which nobody had planted. When I say I am learning to do this, that is the kind of teacher I have in mind.'
         ],
         steps: [
@@ -380,15 +391,15 @@ export const topics: Topic[] = [
         id: 'how-to-begin', title: 'How do you begin one?',
         body: [
           'Begin with whatever is hardest about the site. At Lithos I wanted fruit trees, and the slope was offering me wind and poor soil. So the windbreak and the tough pioneers should come first, and the fruit a year or more later, when there is some shelter to grow into.',
-          'Then plant for the soil as well as for yourself. In our plantings the trees that take nitrogen from the air stood right beside the yellowwoods and the fruit. We cut them back and laid the branches at the feet of their neighbours, so that they fed the soil from below and from above.',
-          'Many of the drawings in food forest books come from places with rain in summer. In the Western Cape the summers are dry. Give the trees more room, and know where the water is coming from before you plant. A small patch, well watered and well mulched, will teach you more than a big one you cannot get to.'
+          'Then plant for the soil as well as for yourself. In our plantings the legumes, trees that fix nitrogen from the air, stood right beside the yellowwoods and the fruit. Most of that nitrogen only reaches a neighbour once leaves and roots break down. So we cut the legumes back and laid the branches at the feet of the other trees. It is called chop and drop, and in a layered planting it does the work of mulch, compost and light management in one cut.',
+          'Many of the drawings in food forest books come from places with rain in summer. In the Western Cape the rain comes in winter, and the trees need most water when there is none. Every extra stem draws on the same store in the soil. Give the trees more room, and know where the water is coming from before you plant. A small patch, well watered and well mulched, will teach you more than a big one you cannot get to.'
         ]
       },
       {
         id: 'does-it-work', title: 'Does it work?',
         body: [
-          'There is good evidence that growing in layers can give more from one piece of land. In Bolivia, researchers have run a cacao trial for fifteen years. The plots planted in succession, with up to 22 crops, gave about three times the harvest of the plots with cacao alone. Each had less cacao, and much more of everything else.',
-          'That is one place, with rain and heat that we do not have in the Cape. Field trials from Africa are still hard to find, which is a good reason to weigh and write down what we pick.',
+          'There is good evidence that growing in layers can give more from one piece of land. In Bolivia, researchers have run a cacao trial for fifteen years. The successional plots, with 22 crops and no outside inputs, gave 3.3 times the marketable harvest of the plots with cacao alone. Cacao was only 7 percent of it. A 2025 review of 67 studies of syntropic and similar systems found some positive effect in 62 of them, and in 29 at least one result that was neutral or worse. Of the 19 that measured yield, 11 came out ahead.',
+          'Most of that work comes from Latin America, with rain and heat that we do not have in the Cape. Only five of the 67 studies are from Africa, which is a good reason to weigh and write down what we pick. A useful measure is the land equivalent ratio: how much land you would need to grow the same harvest as separate crops. Above one, the mixture is using the ground better.',
           'I did not do that well enough. The garden at Kraaibosch fed a course of thirteen people in December 2021, and beyond that I have no harvest records to show you. I can tell you it was beautiful, and that we ate from it.'
         ],
         figures: [
@@ -419,6 +430,8 @@ export const topics: Topic[] = [
     sources: [
       ['My own notes and planting records from Lithos and Kraaibosch, 2015 to 2023.'],
       ['Fifteen years of cacao and agroforestry in Bolivia: Rüegg and others, 2025, Agronomy for Sustainable Development', 'https://link.springer.com/article/10.1007/s13593-025-01073-8'],
+      ['A review of 67 studies: Jacobi and others, 2025, The Lancet Planetary Health', 'https://orgprints.org/id/eprint/55809/1/jaboci-etal-2025-TheLancetPlanetaryHealth-Vol9-Issue4-pe314-e325.pdf'],
+      ['Life cycle, stratification and succession: Dayana Andrade, Agenda Gotsch, 2018', 'https://agendagotsch.com/en/?p=11294'],
       ['The Chagga gardens of Kilimanjaro: Hemp, 2006', 'https://www.doi.org/10.1007/978-1-4020-5208-8_9']
     ],
     projects: ['kraaibosch', 'lithos', 'syntropic-agroforestry'], threads: ['syntropic-agroforestry', 'ecological-design']
@@ -438,9 +451,16 @@ export const topics: Topic[] = [
       {
         id: 'seed-or-cutting', title: 'Seed or cutting?',
         body: [
-          'A cutting is a copy. It grows into the same plant it was taken from, which is just what you want from a good fig or a lavender. Five hundred cuttings from one tree are still one tree, though, with the same strengths and the same weaknesses.',
-          'Every seed is new. For a forest that has to live through droughts and fires we have not met yet, that variety matters. So for restoration I would choose seed, gathered a little at a time from many parents. The international guidance for wild seed asks for fifty or more where there are that many.',
-          'Write down where it came from. A tree can be indigenous to South Africa and still be a stranger to your valley. A place, a date and the name of the plant, on a label that will last, are worth more than they look.'
+          'A cutting is a clone. It grows into the same plant it was taken from, which is just what you want from a good fig or a lavender. Five hundred cuttings from one tree are still one tree, though, with the same strengths and the same weaknesses.',
+          'Every seed is a new mix of its parents. For a forest that has to live through droughts and fires we have not met yet, that genetic diversity matters. So for restoration I would choose seed, gathered a little at a time from many parents. The international guidance for wild seed asks for fifty or more where there are that many.',
+          'Write down where it came from. Restorers call this the provenance. A tree can be indigenous to South Africa and still be a stranger to your valley. A place, a date and the name of the plant, on a label that will last, are worth more than they look.'
+        ]
+      },
+      {
+        id: 'seed-that-waits', title: 'Why will some seed wait, and some not?',
+        body: [
+          'Seed has two ways of getting through time. Orthodox seed can be dried and stored for years. Recalcitrant seed stays wet inside, and dies if it dries out. You need to know which one you are holding before you put it in a jar.',
+          'Yellowwood seed should be cleaned and sown fresh, because it germinates poorly once it dries. Keurboom is the opposite. Its hard coat keeps water out, so the seed can wait in the ground for a fire. In a nursery we do that work for it: soak it in hot water, or scratch through the coat, which is called scarification.'
         ]
       },
       {
@@ -448,18 +468,18 @@ export const topics: Topic[] = [
         body: ['These are the habits I would pass on.'],
         steps: [
           ['Put it on your daily path', 'Near the house and the tap, with morning sun and some shelter in the afternoon.'],
-          ['Mix simply', 'For seed, equal parts of sifted compost and coarse sand. For cuttings, about one part compost to three of sand.'],
+          ['Mix simply', 'For seed, equal parts of sifted compost and coarse sand. For cuttings, about one part compost to three of sand. Roots need air as much as water, and the sand keeps the pores open.'],
           ['Water every day, and look while you do it', 'Most problems are small when you first see them.'],
           ['Label everything', 'Species, source and date. You will not remember.'],
-          ['Move plants on in time', 'Pot them up before the roots start to circle, because a tree can carry that knot for life.'],
-          ['Toughen them slowly', 'Give young trees three to four weeks of more sun and less water before they go out to the field.']
+          ['Move plants on in time', 'Pot them up before the roots start to circle, because a root-bound tree can carry that knot for life.'],
+          ['Toughen them slowly', 'This is hardening off. Give young trees three to four weeks of more sun and less water before they go out to the field. A sturdy plant with a good root to shoot ratio does better than a tall one.']
         ]
       },
       {
         id: 'saving-seed', title: 'How do you start saving seed?',
         body: [
-          'Start in the vegetable garden, with beans, peas, lettuce and tomatoes. They mostly pollinate themselves, so the children look like the parents. Mark your best plants early, before somebody eats them. Let the seed ripen well past the point where you would pick it, dry it in the shade, and keep it cool, dark and labelled.',
-          'Squash and pumpkin cross easily with their relatives. If a home-saved one tastes bitter, spit it out and throw it away, because the bitterness is a poison.',
+          'Start in the vegetable garden, with beans, peas, lettuce and tomatoes. They mostly self-pollinate, so the seed comes true to the parent. Mark your best plants early, before somebody eats them. Let the seed ripen well past the point where you would pick it, dry it in the shade, and keep it cool, dark and labelled.',
+          'Squash and pumpkin are cross-pollinated by bees, and mix easily with their relatives. Keep varieties well apart, or pollinate by hand and close the flower. If a home-saved one tastes bitter, spit it out and throw it away. The bitterness comes from cucurbitacins, and they are poisonous.',
           'I have taught seed saving because it lowers the cost, and because it gives people back something that is theirs. A handful of seed is next year, held in your palm. It belongs to whoever has saved it, and it is very easy to give away.'
         ],
         figures: [
@@ -489,6 +509,9 @@ export const topics: Topic[] = [
     open: 'What would it take for every valley to have someone who knows its seeds by name?',
     sources: [
       ['My own nursery records from Lithos and Kraaibosch, 2015 to 2022, and Greenpop’s records from Platbos and Hogsback.'],
+      ['Seed that cannot be dried: Berjak and Pammenter, 2008, Annals of Botany', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2711015'],
+      ['Growing yellowwood and keurboom from seed: South African National Biodiversity Institute, Podocarpus latifolius', 'https://pza.sanbi.org/node/10807'],
+      ['And Virgilia, from the same institute', 'https://pza.sanbi.org/virgilia'],
       ['Gathering wild seed: International Standards for Native Seeds in Ecological Restoration, 2020, Restoration Ecology', 'https://espace.curtin.edu.au/handle/20.500.11937/80991']
     ],
     projects: ['lithos', 'forests-for-life', 'uilenkraal'], threads: ['landscape-restoration', 'ecological-design']
@@ -522,7 +545,7 @@ export const topics: Topic[] = [
         body: [
           'You can taste what the land grows. You can learn to graft a tree, read a river or run a meeting. There is a nursery, a kitchen, a room big enough for a difficult conversation, and somewhere to keep what the place has learned so that it is not lost when someone leaves.',
           'Each one should look like where it is. One landscape needs a seed bank and a sawmill. Another needs a clinic garden and a stage. I would spend the first months listening to what people there already care about, and to what they are already doing about it.',
-          'How long people stay matters as well. A day can inspire you. A season, with its mistakes and its washing up, is more likely to change how you live.'
+          'How long people stay matters as well. A day can inspire you. A season, with its mistakes and its washing up, is more likely to change how you live. Educators call it experiential learning: you do something, look back at it, draw an idea from it, and try again. On the land each turn of that cycle can take a season, so a short course only gets you through the first one.'
         ],
         diagrams: ['hub']
       },
@@ -556,7 +579,7 @@ export const topics: Topic[] = [
       {
         id: 'a-network', title: 'A network across Africa',
         body: [
-          'What I would love to help grow is a network of these places across Southern and East Africa. Each would be rooted in its own landscape and language. They would teach one another, share what they measure, and stand together when they look for support.',
+          'What I would love to help grow is a network of these places across Southern and East Africa. Each would be rooted in its own landscape and language. They would teach one another, share what they measure, and stand together when they look for support. In governance terms that is polycentric: many centres, each deciding for its own place, with a few agreements about what they share.',
           'It is early. There are places I admire and conversations I am grateful for, and nobody has it all worked out. If you are holding a place like this, I would love to hear what you are learning.'
         ]
       }
@@ -607,6 +630,7 @@ export const topics: Topic[] = [
         id: 'who-decides', title: 'Who decides what is shared?',
         body: [
           'The people whose knowledge it is. They choose what is open to everyone, what stays with a few, and what is never written down. Burial grounds, sacred places and the homes of the rarest plants stay off our public maps.',
+          'Two sets of principles help here. Open science asks for data that is FAIR: findable, accessible, interoperable and reusable. The Global Indigenous Data Alliance adds CARE: collective benefit, authority to control, responsibility and ethics. The first looks after the data. The second looks after the people it came from. The standard for asking is free, prior and informed consent, and it means a real chance to say no.',
           'We also have to be honest about limits. Someone can change their mind, and we can stop sharing from that day. We cannot call back a copy that has already travelled. So the careful conversation comes first, and the recording comes after it.',
           'The method can travel from one landscape to the next. The knowledge stays home unless it is invited out.'
         ]
@@ -614,7 +638,7 @@ export const topics: Topic[] = [
       {
         id: 'an-example', title: 'What could one look like?',
         body: [
-          'The baseline for the Uilenkraal valley is the nearest thing we have to a first deposit. It holds maps, readings and the story of the valley in one place. Each finding says where it came from and how sure we are of it. At the end is a list of questions a desk cannot answer, with a note of who might know.',
+          'The baseline for the Uilenkraal valley is the nearest thing we have to a first deposit. It holds maps, readings and the story of the valley in one place. Each finding carries its provenance, the source and the date, and a grade for how confident we are in it. At the end is a list of questions a desk cannot answer, with a note of who might know.',
           'It is not yet a commons. The people of the valley still have to read it, correct it and decide what they want to do with it. That is the part I look forward to.'
         ],
         figures: [
@@ -625,7 +649,7 @@ export const topics: Topic[] = [
       {
         id: 'keeping-it-alive', title: 'How does it stay alive?',
         body: [
-          'Elinor Ostrom spent her life studying people who share forests, fisheries and water, and who manage it well for generations. She found that they set clear edges, make their own rules, keep an eye on things themselves and settle quarrels early. I think a store of knowledge needs the same.',
+          'Elinor Ostrom spent her life studying people who share forests, fisheries and water, and who manage it well for generations. She drew eight design principles from the ones that last. They have clear boundaries, and rules that fit local conditions. The people affected can change those rules. They do their own monitoring, sanctions start small, and disputes are settled quickly and cheaply. Outside authorities respect their right to organise, and larger systems are nested, layer on layer. I think a store of knowledge needs the same.',
           'It also needs a person. Somebody has to answer the message, fix the broken link and visit the elder who does not use a phone. That job belongs in the budget.',
           'The tools can be simple. Ours are plain text notes that link to one another, and maps. AI helps us search them and find the gaps, and it only sees what people have agreed to share with it.'
         ],
@@ -647,6 +671,7 @@ export const topics: Topic[] = [
     sources: [
       ['My own practice with Greenpop’s bioregional baselines and shared knowledge base, 2025 to 2026.'],
       ['Governing the Commons, by Elinor Ostrom, Cambridge University Press, 1990.'],
+      ['The CARE principles: Global Indigenous Data Alliance, 2019', 'https://www.nnigovernance.arizona.edu/sites/default/files/resources/CARE%2520Principles_One%2520Pagers%2520FINAL_Oct_17_2019.pdf'],
       ['The knowledge commons work of r3.0, which describes a commons as a community, a body of shared wealth and a set of agreements', 'https://www.r3-0.org/knowledge-commons/']
     ],
     projects: ['uilenkraal', 'mulanje'], threads: ['bioregional-strategy', 'nature-tech']
@@ -667,7 +692,8 @@ export const topics: Topic[] = [
         id: 'what-is-it', title: 'What is a bioregional financing facility?',
         body: [
           'It is an institution that belongs to a place. It gathers different kinds of money around the whole family of projects there, and the people who live there have a real say in where it goes. The idea comes from Samantha Power and Leon Seefeld of the BioFi Project. Their 2024 book, Bioregional Financing Facilities, sets it out, and it is free to download.',
-          'One wetland or one food forest is rarely big enough to finance alone. Together with the farms, the nursery and the water they protect, they can be.'
+          'One wetland or one food forest is rarely big enough to finance alone. The cost of checking and managing the deal can outweigh the deal itself. Gathered into a portfolio with the farms, the nursery and the water they protect, they can be large enough, and the risk is spread.',
+          'Different money can then do different jobs, which is what people mean by blended finance or a capital stack. Grants pay for trust, design and early losses. Patient loans and investment come in once there is income to repay them. Payments for ecosystem services, such as cleaner or more reliable water, can keep the work going after that.'
         ],
         diagrams: ['money']
       },
@@ -679,8 +705,8 @@ export const topics: Topic[] = [
       {
         id: 'what-africa-knows', title: 'What does Africa already know about this?',
         body: [
-          'A good deal. Conservation trust funds have been at work here for decades, and one of them looks after Mount Mulanje. A 2022 evaluation of eight such funds, six of them African, found them well run and short of capital. Good governance alone did not fill the pot.',
-          'Near Cape Town, a water fund grew out of the drought years. Those who depend on the water help to pay for clearing thirsty invasive trees in the mountains it comes from. It is one of the clearest examples I know of a city and its catchment looking after each other.',
+          'A good deal. Conservation trust funds have been at work here for decades, and one of them looks after Mount Mulanje. A 2022 evaluation of eight such funds, six of them African, found them well run and short of capital. They covered only about 10 to 25 percent of what the protected areas needed for good management, and the authors put the minimum for a sound launch at about 15 million euros. Good governance alone did not fill the pot.',
+          'Near Cape Town, a water fund grew out of the drought years. Those who depend on the water help to pay for clearing thirsty invasive trees in the mountains it comes from. It is a payment for an ecosystem service, and one of the clearest examples I know of a city and its catchment looking after each other. In April 2026 it was joined by an outcomes bond of 2.5 billion rand. About 150 million of that is meant for the clearing, over five years, with the results checked by an independent party.',
           'I have not yet found a full bioregional financing facility running on this continent. There may be one I have missed. Either way, anything new should begin by learning from the people who have been doing this for years.'
         ]
       },
@@ -693,7 +719,7 @@ export const topics: Topic[] = [
           ['A shared strategy', 'Where the place wants to go, agreed by the people it belongs to.'],
           ['Real projects', 'A few that are already working, and can use money well.'],
           ['Clear rules', 'Who decides, who benefits, and how the accounts are shown to everyone.'],
-          ['Honest measuring', 'A simple way to tell whether the land and the people are better for it.']
+          ['Honest measuring', 'Monitoring, reporting and verification: a baseline, a few indicators people trust, and somebody independent to check whether the land and the people are better for it.']
         ]
       },
       {
@@ -718,8 +744,9 @@ export const topics: Topic[] = [
     open: 'What would change in your valley if the money stayed as long as the trees need it to?',
     sources: [
       ['Bioregional Financing Facilities: Reimagining Finance to Regenerate Our Planet, by Samantha Power and Leon Seefeld, 2024', 'https://www.bfi.org/programs/bfi-design-lab/the-biofi-project/'],
-      ['An evaluation of eight conservation trust funds by the French development agency AFD and the French environment facility FFEM, December 2022.'],
+      ['An evaluation of eight conservation trust funds by the French development agency AFD and the French environment facility FFEM, December 2022', 'https://afd.fr/sites/default/files/2022-12-10-25-13/EXPOST_92_VA_BD.pdf'],
       ['The Greater Cape Town Water Fund, published studies, 2018 to 2024.'],
+      ['The Cape Water Performance-Based Bond: The Nature Conservancy, April 2026', 'https://www.nature.org/en-us/newsroom/cape-water-performance-based-bond-launched/'],
       ['Notes on this subject gathered for Greenpop in October 2026, including our own search for examples in Africa.']
     ],
     projects: ['mulanje', 'uilenkraal'], threads: ['bioregional-strategy', 'landscape-restoration'],
@@ -754,16 +781,12 @@ export const topics: Topic[] = [
         diagrams: ['two-ways']
       },
       {
-        id: 'behind-it', title: 'The work behind it, in more technical terms',
+        id: 'working-back', title: 'How do you work back from it?',
         body: [
-          'Several people have studied this, each from their own side. The ideas and their names are theirs, and the short descriptions are mine.',
-          'They are not all the same thing. Scharmer’s practice listens for a future, and backcasting designs the way back from one. In a vision workshop I use them one after the other.'
-        ],
-        steps: [
-          ['Learning from the emerging future', 'Otto Scharmer describes two sources of learning. One is past experience, which most of our methods are built on. The other is the future as it emerges. When a challenge is new, the first is not enough by itself.'],
-          ['Creative tension', 'Peter Senge, 1990, building on Robert Fritz. In problem solving, the energy comes from wanting to get away from something. In creative tension it comes from the vision, held next to an honest picture of how things are now.'],
-          ['Backcasting', 'John B. Robinson, 1982. A forecast carries today’s trends forward. Backcasting describes a future you want, and works back step by step to see how it could be reached from here.'],
-          ['Mental contrasting', 'Gabriele Oettingen, and a useful caution. Only dreaming about a good future can lower the effort people make. Picturing it, then the obstacles in the way, and then a plan for them, helps. A review of 21 studies in 2021 found a small to medium effect.']
+          'Otto Scharmer describes two sources of learning. One is past experience, which most of our methods are built on. The other is the future as it emerges. When a challenge is new, the first is not enough by itself, so the practice is to listen for what wants to come.',
+          'Designing the way back has its own name, backcasting. John B. Robinson set it out in 1982. A forecast carries today’s trends forward. Backcasting describes a future you want, and works back step by step to see how it could be reached from here. In a vision workshop I use the two one after the other: first we listen, then we design.',
+          'What keeps a group moving is what Peter Senge, building on Robert Fritz, calls creative tension. In problem solving, the energy comes from wanting to get away from something. In creative tension it comes from the vision, held next to an honest picture of how things are now.',
+          'That honest picture matters. The psychologist Gabriele Oettingen found that only dreaming about a good future can lower the effort people make. Picturing it, then the obstacles in the way, and then a plan for them, helps. The method is called mental contrasting, and a 2021 review of 21 studies found a small to medium effect.'
         ]
       },
       {
