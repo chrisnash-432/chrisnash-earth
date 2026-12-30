@@ -2,7 +2,8 @@
 // Layout for the 2026 redesign by Meredith Detko. Every page uses it.
 import Head, { type Props } from '../components/Head.astro';
 import EmailField from '../components/EmailField.astro';
-import { SITE } from '../config';
+import Counters from '../components/Counters.astro';
+import { SITE, COUNTERS } from '../config';
 import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/inter';
 import '../styles/site.css';
@@ -75,7 +76,14 @@ const current = (href: string) => (!href.includes('#') && path.startsWith(href) 
       <span>© {new Date().getFullYear()} Chris Nash · Cape Town, South Africa</span>
       <span>{SITE.tagline}</span>
     </div>
-    <p class="foot-line">Designed with love by Meredith Detko</p>
+    <div class="foot-line">
+      <span>Designed with love by Meredith Detko</span>
+      <span class="foot-small">
+        <a href="/privacy/" aria-current={current('/privacy/')}>Privacy</a>
+        {COUNTERS.googleAnalytics && <button type="button" data-cookie-choices hidden>Cookie choices</button>}
+      </span>
+    </div>
   </footer>
+  <Counters />
 </body>
 </html>

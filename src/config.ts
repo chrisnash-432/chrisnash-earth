@@ -23,3 +23,10 @@ export const SITE = {
   roleAnchor:
     'Head of Restoration at Greenpop · programmes across South Africa, Malawi, Kenya and Sierra Leone'
 };
+
+// Visit counting. Both empty means nothing is counted and no notice shows.
+// The words on /privacy/ must match whatever is switched on here.
+export const COUNTERS = {
+  goatcounter: import.meta.env.PUBLIC_GOATCOUNTER ?? 'chrisnash', // the code before .goatcounter.com. No cookies, so no question.
+  googleAnalytics: import.meta.env.PUBLIC_GA_ID ?? '' // starts with G-. Loads only after a visitor says yes.
+};

@@ -1,0 +1,67 @@
+---
+// Visit counting and the cookie notice. Used by Site.astro, so it runs on the site's own pages only:
+// /soul-atlas, /soul-atlas-test and the land in 3D are separate files and are never counted.
+import { COUNTERS } from '../config';
+---
+{COUNTERS.googleAnalytics && (
+  <section class="cookie-notice" data-cookie-notice hidden aria-label="Cookie choices">
+    <p><strong>May I count your visit with Google Analytics?</strong> It uses cookies and helps me see how people move through the site. The site works the same either way. <a href="/privacy/">Privacy</a></p>
+    <p class="btns"><button class="btn light" type="button" data-no>No, thank you</button><button class="btn light" type="button" data-yes>Yes, count my visit</button></p>
+  </section>
+)}
+<script>
+import { COUNTERS } from '../config';
+const { goatcounter: GOATCOUNTER, googleAnalytics: GA_ID } = COUNTERS;
+const KEY = 'cookie-choice';            // 'yes' or 'no', kept in the visitor's browser
+const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+const save = (v: string) => { try { localStorage.setItem(KEY, v); } catch {} };
+
+function addScript(src: string, attrs: Record<string, string> = {}) {
+  const s = document.createElement('script');
+  s.async = true;
+  Object.entries(attrs).forEach(([k, v]) => s.setAttribute(k, v));
+  s.src = src;
+  document.head.append(s);
+}
+
+// 1. GoatCounter: no cookies, so no question is needed.
+if (GOATCOUNTER) {
+  addScript('https://gc.zgo.at/count.js', { 'data-goatcounter': `https://${GOATCOUNTER}.goatcounter.com/count` });
+}
+
+// 2. Google Analytics: loaded only after a yes.
+let started = false;
+function startGoogle() {
+  if (started) return;
+  started = true;
+  const w = window as any;
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function () { w.dataLayer.push(arguments); };
+  w.gtag('js', new Date());
+  w.gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  addScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`);
+}
+function clearGoogleCookies() {
+  const host = location.hostname;
+  document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+    ['', `;domain=${host}`, `;domain=.${host}`].forEach((d) => { document.cookie = `${n}=;path=/;max-age=0${d}`; });
+  });
+}
+
+const notice = document.querySelector<HTMLElement>('[data-cookie-notice]');
+const reopen = document.querySelector<HTMLElement>('[data-cookie-choices]');
+if (GA_ID && notice) {
+  if (reopen) reopen.hidden = false;
+  const choice = read();
+  if (choice === 'yes') startGoogle();
+  else if (choice !== 'no') notice.hidden = false;
+
+  notice.querySelector('[data-yes]')!.addEventListener('click', () => { save('yes'); notice.hidden = true; startGoogle(); });
+  notice.querySelector('[data-no]')!.addEventListener('click', () => {
+    const wasOn = started;
+    save('no'); clearGoogleCookies(); notice.hidden = true;
+    if (wasOn) location.reload(); // stops Google Analytics on the page already open
+  });
+  reopen?.addEventListener('click', () => { notice.hidden = false; notice.querySelector<HTMLElement>('[data-no]')!.focus(); });
+}
+</script>

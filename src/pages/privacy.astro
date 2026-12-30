@@ -1,0 +1,31 @@
+---
+// Say here whatever src/config.ts switches on under COUNTERS, and change the date when the words change.
+import Site from '../layouts/Site.astro';
+import LetterCta from '../components/LetterCta.astro';
+import { SITE } from '../config';
+const updated = '30 December 2026';
+---
+<Site title="Privacy" description="What chrisnash.earth collects, why, and how to have it removed." path="/privacy/">
+  <article class="article">
+    <h1 class="h3">Privacy</h1>
+    <div class="prose">
+      <p>This page says what this website collects, why, and what you can ask me to do about it. I am Chris Nash, in Cape Town, South Africa, and I am responsible for it. You can write to me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <h2>The letter</h2>
+      <p>If you sign up for the letter, I keep your email address so that I can send it to you. You are on the list only after you click the link in the confirmation email. Every letter has a link to unsubscribe.</p>
+      <p>I use a service called Kit, a company in the United States, to hold the list and send the letters. Kit also shows me whether a letter was opened and which links were clicked. I use that to learn what is useful to people. I do not sell or lend the list. You can read <a href="https://kit.com/privacy">Kit’s privacy policy</a>.</p>
+      <h2>Writing to me</h2>
+      <p>If you email me, I keep your message so that I can answer you.</p>
+      <h2>Counting visits</h2>
+      <p>I count visits so that I know which pages people read and how they found them. I use GoatCounter, which sets no cookies. It counts the page, the site or link you came from, your browser and system, your screen width, and your country or region. It uses your internet address to work out the region and to avoid counting you twice, and does not store that address. The counts are kept on servers in Finland and Germany. You can read <a href="https://www.goatcounter.com/privacy">GoatCounter’s privacy policy</a>.</p>
+      <h2>Films</h2>
+      <p>The films on this site are kept on YouTube. Nothing loads from YouTube until you press play. From then on, YouTube’s own rules apply.</p>
+      <h2>Where the site lives</h2>
+      <p>The site is hosted by GitHub, which records visitors’ internet addresses for security. Links to other websites lead to places with their own rules.</p>
+      <p>Soul Atlas and Earthmind are separate from these pages. The counting described here does not run on them.</p>
+      <h2>What you can ask for</h2>
+      <p>You can ask me what I hold about you, and ask me to correct it or delete it. Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. If you are not happy with my answer, you can complain to South Africa’s <a href="https://inforegulator.org.za/">Information Regulator</a>.</p>
+      <p>Last updated: {updated}</p>
+    </div>
+  </article>
+  <LetterCta />
+</Site>
