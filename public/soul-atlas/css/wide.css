@@ -1,0 +1,42 @@
+/* the closer look at the year: one strip, day to life, how it is drawn, and a plus to add with. The box to add with is folded away until asked for */
+#ltext .dv-pn .dv-one{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:0 34px}#ltext .dv-pn .dv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px}
+#lib .dv-plus{width:44px;height:44px;padding:0 0 2px;border:1.5px solid var(--hot);border-radius:50%;background:none;color:var(--ink);font-size:24px;line-height:1;transition:transform .2s}#lib .dv-plus[aria-expanded=true]{transform:rotate(45deg)}
+.dsy[data-pn=more]:not([data-ad]) #dvq{display:none!important}#ltext .dsh .dsy[data-pn=more] #dvq{margin:10px 0 14px;padding:12px 14px;border:0;border-radius:6px;background:rgb(var(--w)/.05)}#lib .dv-td{min-height:44px}.dsy[data-pn=add] .dv-pn .dv-td{display:none}
+/* Homebase on a wide screen: a dashboard that uses the whole width. Below 1280px everything stands in one column, in the same order */
+.dsL,.dsB{display:contents}
+/* the slim bar that stays at the top while scrolling: the six symbols alone */
+#lib .tdk .tdl1{display:none}#ltext .tdk{display:flex;justify-content:center;gap:0 clamp(9px,3vw,56px)}#ltext .tdk .gln{flex:none;gap:0 clamp(9px,3vw,56px)}@media(max-width:899px){#ltext .tdk{justify-content:space-between}}
+@media(min-width:1280px){
+#lib.dash>header{padding-right:max(40px,calc(50vw - 1180px));padding-left:max(40px,calc(50vw - 1180px))}#lib.dash #ltabs,#lib.dash #lsub{padding-left:max(40px,calc(50vw - 1180px))}#lib.dash #ltext:has(>.dsh){padding-inline:max(40px,calc(50vw - 1180px))}
+/* what you steer by, your year, and today, side by side */
+#ltext>.dsh{max-width:none;--g:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(500px,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr auto;column-gap:clamp(22px,2.4vw,52px);row-gap:0;align-items:start}#ltext>.dsh:has(>.dsy[data-pn=more]){grid-template-columns:minmax(0,.82fr) minmax(420px,1.1fr) minmax(430px,1.1fr)}
+.dsh>*{grid-column:1/-1}.dsh>.tds0{grid-row:1}
+/* the bar of the day, wide and low */
+#ltext .dsh .bar{grid-row:1;margin-bottom:24px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:12px 24px 6px}#ltext .dsh .bar .tdh{grid-template-columns:auto auto;gap:24px;align-items:center}#ltext .dsh .bar .tdh>div{max-width:400px}#ltext .dsh .bar .tdh>svg,#ltext .dsh .bar .tdh>:first-child>svg{width:136px;height:136px}
+.dsh>.dsL{display:flex;flex-direction:column;gap:18px;grid-column:1;grid-row:2/6}
+#ltext>.dsh>.dsy{display:contents}
+.dsh>.dsy>.dv-y{position:static!important;grid-column:2;grid-row:2/6;width:100%;max-width:min(100%,max(520px,calc(100vh - 230px)));justify-self:center}
+#ltext>.dsh>.dsy>.dv-pn{grid-column:3;grid-row:2;margin:0 0 var(--g)!important}
+#ltext>.dsh>.su{grid-column:3;grid-row:3;margin:0 0 var(--g)}
+.dsh>.dsc.two{grid-column:3;grid-row:4/6;display:flex;flex-direction:column;gap:var(--g);margin:0}
+#ltext .dsh>.ci-b{grid-row:6;margin:18px auto 0}
+.dsh>.dsB{display:flex;flex-direction:column;gap:var(--g);margin-top:26px}.dsh>:is(.dv-strip,.dv-v){margin-top:var(--g)!important}
+#ltext .dsL .hi{padding:6px 0 0}#ltext .dsL .dsn .slim{flex:1 1 100%;flex-wrap:wrap}
+.dsL .ori{grid-template:"v v" "c c" "g i"/minmax(0,1fr) minmax(0,1fr);gap:10px 22px;margin:0;border:0}#lib .dsL .ori .or-c{width:min(100%,360px)}.dsL .or-g,.dsL .or-i{justify-self:stretch;width:auto;max-width:none}
+#ltext .dsh>.su .sur{flex-direction:column;flex-wrap:nowrap;gap:0}#ltext .dsh>.su .sut{flex-direction:column;align-items:center}
+}
+/* the cards for goals, intentions, habits, journal and the year: one row when it fits */
+@media(min-width:1680px){.dsh>.dsB{display:grid;grid-template-columns:2fr 3fr}.dsB>:not(.dsg){grid-column:1/-1;order:2}}
+@media(max-width:560px){#ltext .dv-pn .dv-one{padding:0 34px 0 0;gap:8px 6px;justify-content:flex-start}#lib .dv-one .dv-seg button{padding:0 10px}#lib .dv-plus{width:42px;height:42px}}
+/* one story: the lines of a form that fit what is chosen, the mark of a turning point, and the other ways to see a thing */
+#ltext form .o-c{display:none}#ltext form[data-is=person] label.o-c{display:block}#ltext form[data-is=person] span.o-c{display:inline}#ltext form[data-is=person] :is(.o-t,.o-n){display:none!important}
+#ltext form:is([data-is=event],[data-is=turn],[data-is=plan],[data-is=aim],:not([data-is])) .o-e{display:none}
+#ltext [data-kind=life] .l{display:flex}#ltext #dvq .l.o-c{display:none}#ltext #dvq[data-kind=life][data-is=person] .l.o-c{display:flex}#ltext #dvqy{width:8.2em!important}
+.hd.tu{background:none!important;border-radius:0!important;width:14px!important;height:14px!important;position:relative}.hd.tu::before{content:"✦";position:absolute;inset:0;font:14px/14px system-ui,sans-serif;color:var(--c);text-align:center}
+#lib .ks{display:block;min-height:44px;margin:0 0 4px 78px;font-size:15px}
+
+.lw-f select{width:auto!important;margin:0!important}
+#ltext .dvq-x label.l{flex-direction:column;align-items:flex-start;gap:3px;flex:1 1 42%}#ltext .dvq-x .l :is(input,select){width:100%!important}
+#lib .dsh #dvq .dv-seg button{white-space:nowrap;padding:0 8px;font-size:14px}@media(max-width:560px){#lib .dsh #dvq .dv-seg button{padding:0 5px;font-size:13px}}
+.dsy:not([data-ad]) .dv-vw.life #lwf{display:none}#ltext .dv-pn{scroll-margin-top:96px}
+.lwk{display:block;color:var(--dim);font-size:14px}

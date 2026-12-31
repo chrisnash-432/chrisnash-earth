@@ -46,12 +46,12 @@ const adds=own=>`<details class="addr"><summary>Add</summary><div class="acts">$
 let eye=null;function watch(){eye?.disconnect();const b=$('tdb'),k=$('tdk');if(!b)return;eye=new IntersectionObserver(([e])=>{const on=!e.isIntersecting&&e.boundingClientRect.bottom<(e.rootBounds?.top??0)+60;k.classList.toggle('in',on);k.inert=!on},{root:$('ltext'),rootMargin:'-60px 0px 0px 0px'});eye.observe(b)}
 // down the middle: the bar of the day, what you steer by, a slim line for today, the year with a closer look beside it, two equal cards for the day, then goals and intentions in full, and the vision board last
 function view(){const h=new Date().getHours(),own=Rd.get().own,news=`${own?'':`<section class="cd slim"><div><h3>Welcome</h3><p>What you see here is a sample until you add your birth.</p></div><div class="acts"><button class="big" data-k="birth">Add your birth</button></div></section>`}${acct_()}${own?Op.card():''}${Af.card()}`;setTimeout(()=>{moon();watch()});
-  return`<div class="dsh">${todayBar()}<div class="hi"><h2>Good ${h<12?'morning':h<18?'afternoon':'evening'}</h2>${adds(own)}</div>${news?`<div class="dsn">${news}</div>`:''}
-  ${steer()}
+  return`<div class="dsh">${todayBar()}<div class="dsL"><div class="hi"><h2>Good ${h<12?'morning':h<18?'afternoon':'evening'}</h2>${adds(own)}</div>${news?`<div class="dsn">${news}</div>`:''}
+  ${steer()}</div>
   ${own?Su.card():''}
   ${Dv.parts.calendar()}
   <div class="dsc two"><div class="dsl">${three()}</div><div class="dsr">${own?Su.ask():fitting()}</div></div>
-  ${Gl.cards()}${More.put('home')}<div class="dsg tri">${Dv.parts.practiceCard()}${Bk.card()}${Yv.card()}</div>
+  <div class="dsB">${Gl.cards()}${More.put('home')}<div class="dsg tri">${Dv.parts.practiceCard()}${Bk.card()}${Yv.card()}</div></div>
   ${Dv.parts.strip()}${Dv.parts.noBoard()}</div>`}
 export function init(c){c.V.home=view;Rd.HOME.home='home';Dv.init(c);Su.init();Af.init(c);Wk.init(c);Gl.init();Dp.init(c);const lib=$('lib'),re=q=>{const s=$('ltext').scrollTop;Rd.show('home',1);$('ltext').scrollTop=s;if(q)lib.querySelector(q)?.focus({preventScroll:true})};
   lib.addEventListener('click',e=>{const b=e.target.closest('[data-hm]');if(!b)return;const [a,x,...y]=b.dataset.hm.split('|'),k=day(0),L=get(k).map(i=>({...i}));
