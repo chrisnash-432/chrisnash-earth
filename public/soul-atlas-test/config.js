@@ -1,1 +1,1 @@
-window.SOUL_ATLAS = {"url": "https://qzhcuicghkpzfgnutsrm.supabase.co", "key": "sb_publishable_ECKK1_0hWXM6k5mscJIMXg_zm4uQ2wP", "test": true, "backupDays": 0, "emailed": "link", "google": true, "tabs": "four"};
+window.SOUL_ATLAS = {"url": "https://qzhcuicghkpzfgnutsrm.supabase.co", "key": "sb_publishable_ECKK1_0hWXM6k5mscJIMXg_zm4uQ2wP", "test": true, "backupDays": 0, "emailed": "link", "google": true, "googleId": "222492605887-v7f42iug81bfj4hmmgune0seiebhea13.apps.googleusercontent.com", "tabs": "four"};
