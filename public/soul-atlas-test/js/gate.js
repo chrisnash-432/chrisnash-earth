@@ -18,9 +18,9 @@ let who = null, email = '';
    Two random words go along: one must come back in the address, and the other is sealed inside the note, so an answer that this browser did not ask for is refused.
    Without a googleId in config.js it goes the older way, over Supabase's address */
 const TRY = 'soul-atlas-accounts-google', hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''), rand = () => hex(crypto.getRandomValues(new Uint8Array(24)));
-async function toGoogle() {
+async function toGoogle(older) {
   const back = location.origin + location.pathname.replace(/index\.html$/, '');
-  if (!X.googleId) return (await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back, queryParams: { prompt: 'select_account' } } })).error;
+  if (older || !X.googleId) return (await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back, queryParams: { prompt: 'select_account' } } })).error;
   const raw = rand(), state = rand(); localStorage.setItem(TRY, JSON.stringify({ raw, state, at: Date.now() }));
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: X.googleId, redirect_uri: back, response_type: 'id_token', scope: 'openid email profile', nonce: hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))), state, prompt: 'select_account' }));
 }
@@ -30,7 +30,9 @@ async function fromGoogle() {
   if (!t || t.state !== back_.get('state') || Date.now() - t.at > 36e5) return 'That sign in was not finished in this browser. Please try once more.';
   const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: back_.get('id_token'), nonce: t.raw }); if (!error) return '';
   if (!error.status || error.name === 'AuthRetryableFetchError' && error.status !== 500) throw error;
-  console.warn(error.message); return /not_invited|saving new user/i.test(error.message) ? FULL : 'Google’s answer could not be used. Please try once more.';
+  console.warn(error.message); if (/not_invited|saving new user/i.test(error.message)) return FULL;
+  // the note was not taken: go the older way at once, so that nobody is left outside
+  return await toGoogle(true) ? 'Google’s answer could not be used. Please try once more.' : null;
 }
 const FULL = 'No new account could be opened just now. You can go on without one, and what you write stays in this browser.';
 // coming back from Google with the Back button can bring this page back as it was left, with the button still off
@@ -212,7 +214,7 @@ for (const e of document.body.children) if (e !== G && e !== B && !/SCRIPT|NOSCR
   if (!X?.url || !wants) { guest(); if (X?.url) invite(); return reveal(); }
   if (!crypto?.subtle || !window.indexedDB) return screen('<h1>Soul Atlas</h1><p>Accounts do not work in this browser. Try a newer browser.</p><p><button class="big" data-g="look">Go on without an account</button></p>', { look });
   try { await connect(); if (back_?.get('access_token')) { const { error } = await sb.auth.setSession({ access_token: back_.get('access_token'), refresh_token: back_.get('refresh_token') }); if (error && !error.status) throw error; }
-    if (back_?.get('id_token')) { const no = await fromGoogle(); if (no) return hello('', no); }
+    if (back_?.get('id_token')) { const no = await fromGoogle(); if (no === null) return; if (no) return hello('', no); }
     const { data } = await sb.auth.getSession(); who = data.session?.user; if (!who) return /not_invited|saving new user/i.test(back_?.get('error_description') || '') ? hello('', 'That Google account has no invitation yet. Press Continue with Google again and choose the address that was invited.') : hello(back_?.get('error') === 'access_denied' && !back_.get('error_code')?.startsWith('otp') ? 'You did not finish signing in with Google.' : back_ ? 'That link no longer works. Links work once, for about an hour. Ask for a new one.' : ''); await arrive(); }
   catch (x) { console.warn(x?.message); screen('<h1>No answer</h1><p>Your account could not be reached. Check your connection.</p><p><button class="big" data-g="again">Try again</button></p><p><button class="lk" data-g="look">Look around without your words</button></p>', { again: () => location.reload(), look }); }
 })();
