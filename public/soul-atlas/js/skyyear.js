@@ -18,6 +18,9 @@ export function events(a,b){const id=a+b;if(seen[id])return seen[id];const o=[],
   const v=(p,t)=>K.wrap(K.lon(p,t+DAY/4)-K.lon(p,t-DAY/4));
   for(const p of['Mercury','Venus','Mars']){let k=add(a,-90),u=v(p,start(k)),from=u<0?k:'';const z=add(b,90);while(k<z){const n=add(k,1),w=v(p,start(n));if(w<0&&u>=0)from=k;if(w>=0&&u<0){if(from<b&&k>a)o.push({day:from,end:k,kind:'back',t:`${p} moves backwards`,p});from=''}u=w;k=n}}
   return seen[id]=o.sort((x,y)=>x.day<y.day?-1:x.day>y.day?1:0)}
+// a year of the sky takes a phone a moment to work out. These let a wheel come to rest first: is it known already, and work it out in small pieces
+export const ready=(a,b)=>!!seen[a+b];
+export async function warm(a,b){const rest=()=>new Promise(y=>setTimeout(y,30));for(let y=+a.slice(0,4);y<=+b.slice(0,4);y++){Rd.YR.ecl(y);await rest();Rd.YR.shifts(y);await rest()}events(a,b)}
 // what one day holds, in words
 export const said=(L,k)=>L.flatMap(e=>e.kind==='back'?[...(e.day===k?[`${e.p} turns back`]:[]),...(e.end===k?[`${e.p} moves on again`]:[])]:e.day===k?[e.t]:[]);
 

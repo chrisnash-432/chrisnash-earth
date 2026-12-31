@@ -40,3 +40,5 @@
 #lib .dsh #dvq .dv-seg button{white-space:nowrap;padding:0 8px;font-size:14px}@media(max-width:560px){#lib .dsh #dvq .dv-seg button{padding:0 5px;font-size:13px}}
 .dsy:not([data-ad]) .dv-vw.life #lwf{display:none}#ltext .dv-pn{scroll-margin-top:96px}
 .lwk{display:block;color:var(--dim);font-size:14px}
+/* what comes first, any number of parts of life, under the compass on Homebase */
+.lead1{margin:0 auto 18px;text-align:center}#lib .lead1 button{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;min-height:44px;margin:0 auto;padding:6px 0;border:0;background:none;color:inherit;font:inherit}.lead1 small{flex:1 0 100%;color:var(--dim)}.lead1 span{white-space:nowrap}.lead1 i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%}

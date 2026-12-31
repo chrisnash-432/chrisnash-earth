@@ -13,7 +13,7 @@ const STEPS=[
   ['work','What you do','Your work, or how you spend your days',()=>!!work()],
   ['doing','What you are working on','Up to three projects or plans',()=>projects().length>0],
   ['values','What you value','Up to five words',()=>Cm.values().length>0],
-  ['first','What comes first now','Up to three parts of life',()=>Cm.first().length>0],
+  ['first','What comes first now','The parts of life that lead',()=>Cm.first().length>0],
   ['year','Your year in review','Five minutes of looking back',()=>Yv.begun()]];
 const left=()=>STEPS.filter(s=>!s[3]()),done=()=>STEPS.length-left().length,at=k=>'op:'+k,begin=k=>k==='year'?'yv':k==='birth'?'birth':at(k);
 export const open=()=>left().length>0&&!said('seen');
@@ -25,7 +25,7 @@ const PAGE={
   work:()=>sheet('work','What do you do?','Your work, your studies, or what fills most of your days.',`<form class="pf yvf"><label class="yvb"><input type="text" data-pf="${ID}|work" maxlength="120" aria-label="What do you do?" placeholder="Write here" value="${esc(raw('work'))}"></label></form>`),
   doing:()=>sheet('doing','What are you working on?','Up to three projects or plans, at work or at home. They grow in Plan ahead and on your homebase.',`<form class="pf yvf">${[1,2,3].map(n=>`<div class="yvq${said('p'+n)?' on':''}"><label class="yvb"><input type="text" data-pf="${ID}|p${n}" maxlength="120" aria-label="Project ${n}" placeholder="${n>1?'And another, if there is one':'Write here'}" value="${esc(raw('p'+n))}"></label><div class="yvm">${area(n)}</div></div>`).join('')}</form>`),
   values:()=>{const V=Cm.values();return sheet('values','What do you value most?','Choose up to five. These are things you would not trade away.',`<div class="spoke opv" role="group" aria-label="Values">${[...new Set([...Cm.WORDS,...V])].map(w=>`<button data-op="val|${esc(w)}" aria-pressed="${V.includes(w)}"${V.length>4&&!V.includes(w)?' disabled':''}>${esc(w)}</button>`).join('')}</div><p class="note ctr" role="status">${V.length} of 5 chosen</p>`)},
-  first:()=>{const F=Cm.first();return sheet('first','What comes first now?','Up to three parts of life that matter most this season. Your homebase follows this order.',`<div class="spoke opv" role="group" aria-label="Parts of life">${Object.entries(AREA).map(([k,q])=>`<button data-op="first|${k}" aria-pressed="${F.includes(k)}"${F.length>2&&!F.includes(k)?' disabled':''}><i style="background:${q[1]}"></i>${q[0]}</button>`).join('')}</div><p class="note ctr" role="status">${F.length} of 3 chosen</p>`)},
+  first:()=>{const F=Cm.first();return sheet('first','What comes first now?','The parts of life that matter most this season. Your homebase follows this order.',`<div class="spoke opv" role="group" aria-label="Parts of life">${Object.entries(AREA).map(([k,q])=>`<button data-op="first|${k}" aria-pressed="${F.includes(k)}"><i style="background:${q[1]}"></i>${q[0]}</button>`).join('')}</div><p class="note ctr" role="status">${F.length} chosen</p>`)},
   end:()=>{const L=left();return`<div class="sitp op">${dots('')}<h2>${L.length?'That is enough to begin':'Your atlas knows where to start'}</h2><p class="ld">${L.length===1&&L[0][0]==='year'?'One thing is left, and it is worth the five minutes: looking back on your year.':L.length?`Still open: ${L.map(s=>s[1].toLowerCase()).join(', ')}.`:'You can change any answer later, in My compass and Plan ahead.'}</p>${Yv.begun()?'':`<p class="ctr"><button class="big" data-k="yv">Review your year</button></p>`}<div class="wnav"><button data-k="${own()?'me':'birth'}">${own()?'My chart':'Add your birth'}</button><button class="big" data-k="home">Homebase</button></div></div>`}};
 const view=k=>{if(k&&PAGE[k])return PAGE[k]();const n=done(),nx=left()[0];
   return`<div class="sitp op"><h2>Let it get to know you</h2><p class="ld">${own()?'Your chart is ready. ':''}Tell it a little about your life, so that what you read here can speak to you.</p><p class="note">About ten minutes for all of it. The more you put in, the more you get back. It saves as you go.</p>
@@ -43,7 +43,7 @@ export function init({V}){Rd.RH.empty=empty;Rd.RH.projects=projects;V.op=view;Rd
   lib.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(!b)return;const [a,x]=b.dataset.op.split('|'),sel=`[data-op="${CSS.escape(b.dataset.op)}"]`,flip=(f,L,n)=>{if(L.includes(x))Pr.set('compass',f,L.filter(q=>q!==x));else if(L.length<n)Pr.set('compass',f,[...L,x])};
     if(a==='go'){plant();Rd.show(at(x))}
     if(a==='val'){flip('values',Cm.values(),5);again(at('values'),sel)}
-    if(a==='first'){flip('first',Cm.first(),3);again(at('first'),sel)}
+    if(a==='first'){flip('first',Cm.first(),99);again(at('first'),sel)}
     if(a==='see'){Pr.set(ID,'s'+x,'1');Rd.show(x,1)}
     if(a==='later'){plant();Rd.show('home')}
     if(a==='chart')Rd.show(own()?'me':'home');

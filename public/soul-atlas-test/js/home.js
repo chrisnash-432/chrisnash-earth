@@ -47,7 +47,7 @@ let eye=null;function watch(){eye?.disconnect();const b=$('tdb'),k=$('tdk');if(!
 // down the middle: the bar of the day, what you steer by, a slim line for today, the year with a closer look beside it, two equal cards for the day, then goals and intentions in full, and the vision board last
 function view(){const h=new Date().getHours(),own=Rd.get().own,news=`${own?'':`<section class="cd slim"><div><h3>Welcome</h3><p>What you see here is a sample until you add your birth.</p></div><div class="acts"><button class="big" data-k="birth">Add your birth</button></div></section>`}${acct_()}${own?Op.card():''}${Af.card()}`;setTimeout(()=>{moon();watch()});
   return`<div class="dsh">${todayBar()}<div class="dsL"><div class="hi"><h2>Good ${h<12?'morning':h<18?'afternoon':'evening'}</h2>${adds(own)}</div>${news?`<div class="dsn">${news}</div>`:''}
-  ${steer()}</div>
+  ${steer()}${Cm.first().length?`<p class="lead1"><button data-k="vis:first"><small>What comes first${Pr.val('compass','even')===true&&Cm.first().length>1?', all equal':''}</small>${Cm.first().map(a=>`<span><i style="background:${col(a)}"></i>${AREA[a][0]}</span>`).join('')}</button></p>`:''}</div>
   ${own?Su.card():''}
   ${Dv.parts.calendar()}
   <div class="dsc two"><div class="dsl">${three()}</div><div class="dsr">${own?Su.ask():fitting()}</div></div>
