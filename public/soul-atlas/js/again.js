@@ -1,6 +1,7 @@
 // The last time the sky did this: a slow planet at the birth chart now, the earlier visits it made to the very same place, and what the person has already written around then.
 // Only reads. Nothing is written, nothing is sent anywhere, and an empty visit is shown as an empty visit.
 // A hard time, an ending, and what is linked to either are never set beside the sky here (hard.js decides which those are).
+import * as Sm from './symbols.js';
 import * as Rd from './readings.js';
 import * as Pr from './practice.js';
 import * as Wa from './walk.js';
@@ -29,9 +30,9 @@ async function fill(){const me=++run,N=now(),n=Date.now(),b=yr(first()),G={},wan
   for(let y=b;y<=yr(n);y++){if(me!==run||!$('agl'))return;for(const h of YR.hits(y)){const k=key(h);if(want.has(k)&&h.t>=first())(G[k]??=[]).push(h)}if(y%4===0)await new Promise(r=>setTimeout(r))}
   if(me!==run||!$('agl'))return;
   const L=N.map(q=>({...q,past:visits(G[q.k]||[]).filter(v=>v.b<q.v.a-400*DAY).reverse()})),old=L.filter(q=>q.past.length),fresh=L.filter(q=>!q.past.length);
-  const one=q=>`<section class="agc"><h3>${Jo.name(q.h)}</h3><p class="note">${q.v.a>n?'Closest on':q.v.b<n?'Last closest on':'Closest more than once between'} ${q.v.a<=n&&q.v.b>=n&&q.v.n>1?`${dl(q.v.a)} and ${dl(q.v.b)}`:dl(q.v.a>n?q.v.a:q.v.b)}.</p>${q.past.map(v=>visit(v,q.k)).join('')}<details><summary>What the tradition says about it</summary><p>${Wa.say(q.h)}</p></details></section>`;
+  const one=q=>`<section class="agc"><h3>${Jo.name(q.h)}</h3>${Sm.line(Jo.name(q.h))}<p class="note">${q.v.a>n?'Closest on':q.v.b<n?'Last closest on':'Closest more than once between'} ${q.v.a<=n&&q.v.b>=n&&q.v.n>1?`${dl(q.v.a)} and ${dl(q.v.b)}`:dl(q.v.a>n?q.v.a:q.v.b)}.</p>${q.past.map(v=>visit(v,q.k)).join('')}<details><summary>What the tradition says about it</summary><p>${Wa.say(q.h)}</p></details></section>`;
   $('agl').innerHTML=old.slice(0,3).map(one).join('')+(old.length>3?`<details class="agm"><summary>${old.length-3} more at your chart now</summary>${old.slice(3).map(one).join('')}</details>`:'')
-   +(fresh.length?`<section class="agc"><h3>For the first time in your life</h3><ul class="as">${fresh.map(q=>`<li><b>${Jo.name(q.h)}</b><small>${span(q.v)}</small></li>`).join('')}</ul><p class="note">There is no earlier time to look back to.</p></section>`:'')
+   +(fresh.length?`<section class="agc"><h3>For the first time in your life</h3><ul class="as">${fresh.map(q=>`<li><b>${Jo.name(q.h)}</b>${Sm.line(Jo.name(q.h))}<small>${span(q.v)}</small></li>`).join('')}</ul><p class="note">There is no earlier time to look back to.</p></section>`:'')
    ||'<p>No slow planet is within a month of your birth chart now. It is a quiet stretch.</p>'}
 export const door=()=>{if(!C?.ctx().own)return'';const N=now();return N.length?`<p class="agd">${Jo.name(N[0].h)}.<br><button class="lk" data-k="ag">The last time the sky did this</button></p>`:''};
 function view(){if(!C.ctx().own)return'<h2>The last time the sky did this</h2><p>Add your birth details first.</p><button class="big" data-k="birth">Add birth details</button>';setTimeout(fill);

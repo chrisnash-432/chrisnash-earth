@@ -195,7 +195,7 @@ function entry(s,id){const o=Li.got(s.k),e=o.E[id];if(!e)return'<h2>Not found</h
   <div class="wnav">${a?`<button data-k="${s.k}:e.${a.id}">${esc(a.t)}</button>`:'<span></span>'}${b?`<button data-k="${s.k}:e.${b.id}">${esc(b.t)}</button>`:''}</div>`}
 
 /* the same thing in the person’s own chart, for lessons that come from a file */
-const PHN=['new','a waxing crescent','at first quarter','waxing, close to full','full','waning, just past full','at last quarter','a waning crescent'];
+const PHN=['germinating (new)','germinating (a waxing crescent)','in growth (first quarter)','in growth (waxing gibbous)','flowering (full)','flowering (waning gibbous)','seeding (last quarter)','seeding (a waning crescent)'];
 const MINE={
 'xa:zod':()=>{const g=ME(),d=new Date(g.birthMs),deg=x=>`${x.name} ${Math.floor(x.deg)}°`,row=(n,l,b)=>{const f=Z.frames(l,d,b);return`<tr><th scope="row">${n}</th><td>${deg(f.tropical)}</td><td>${deg(f.sidereal)}</td><td>${f.stars||'Not used'}</td></tr>`};return`</p><div class="tb"><table><thead><tr><th></th><th>Seasonal</th><th>Star, Lahiri</th><th>Behind it</th></tr></thead><tbody>${row('Sun',g.natal[0],'Sun')}${row('Moon',g.natal[1],'Moon')}${g.asc===null?'':row('Rising',g.asc,null)}</tbody></table></div><p>${g.MUSE?'Your birth time is a guess, so the Moon may be some degrees out. ':''}Your readings here use the first column.`},
 'xa:sect':()=>{const g=ME();if(g.asc===null)return'This needs a birth place and time.';const d=K.mod(g.natal[0]-g.asc,360)>180;return`The Sun was ${d?'above':'below'} the horizon, so yours is a ${d?'day':'night'} chart.${g.MUSE?' Your birth time is a guess, so check it.':''} The old teachers would look first to ${d?'the Sun, Jupiter and Saturn':'the Moon, Venus and Mars'}.`},

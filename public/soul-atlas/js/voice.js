@@ -4,7 +4,11 @@
 
 /* one set of names, for every room */
 // the four parts of a moon, and of every longer round
-export const PARTS=['Seed','Climb','Bloom','Harvest'];
+export const PARTS=['Germinating','Growth','Flowering','Seeding'];
+// the Moon's phase in the same four words, with the astronomer's term after it. a: degrees on from the Sun. The four turning points are named on their own day
+const TERM=['waxing crescent','waxing gibbous','waning gibbous','waning crescent'];
+export const QTERM=['new Moon','first quarter','full Moon','last quarter'],QN=QTERM.map((t,i)=>`${PARTS[i]} (${t})`);
+export const phase=a=>{a=((a%360)+360)%360;const q=Math.round(a/90)%4,at=Math.abs(((a-q*90+540)%360)-180)<6.2,i=at?q:Math.floor(a/90);return[PARTS[i],at?QTERM[q]:TERM[i]]},phaseName=a=>{const [n,t]=phase(a);return`${n} (${t})`};
 // one verb for each angle: now, plain, past, in -ing, and the astrologer's own word for it
 const ANG={0:['meets','meet','met','meeting','a conjunction'],60:['lends a hand to','lend a hand to','lent a hand to','lending a hand to','a sextile'],90:['pulls against','pull against','pulled against','pulling against','a square'],120:['flows with','flow with','flowed with','flowing with','a trine'],180:['stands across from','stand across from','stood across from','standing across from','an opposition']};
 export const verb=(an,k=0)=>ANG[an][k],term=an=>ANG[an][4],VERBS=Object.fromEntries(Object.keys(ANG).map(a=>[a,ANG[a][0]]));

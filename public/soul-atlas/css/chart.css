@@ -1,0 +1,84 @@
+/* My chart: the drawing on one side, what it means on the other, and the reading beneath */
+#ltext .cht{max-width:1180px;margin:0 auto}#ltext .cht>h2{text-align:center}
+#lib .dv-seg button{min-height:44px}#lib .dv-seg.cly{margin:14px auto 18px;width:max-content;max-width:100%}
+.cst{display:grid;gap:22px}.csw{min-width:0}#cwb{width:min(100%,640px);margin:0 auto}.cwv{display:block;width:100%;height:auto;overflow:visible;font-family:"Hanken Grotesk","Noto Sans Symbols",sans-serif}
+.cwn{transition:transform .7s cubic-bezier(.3,.7,.2,1)}.cwv.b .cwn{transform:scale(1.2857)}.cwv.t #cws{animation:cwin .7s ease}@keyframes cwin{from{opacity:0}}
+.cw-t,.cw-l{cursor:pointer}.cw-t:focus{outline:0}.cw-t:focus-visible .hit{stroke:var(--hot);stroke-width:2}.cw-t.on .hit{stroke:var(--hot);stroke-width:1.6;fill:var(--deep);fill-opacity:1}.cw-t.on text{fill:var(--hot)}@media(hover:hover){.cw-t:hover .hit{stroke:var(--edge);stroke-width:1.2}}
+#ltext .cwp{background:rgb(var(--w)/.031);border-radius:6px;padding:20px 22px;outline:0;min-width:0}#ltext .cwp h3{margin:0;font:400 var(--t4)/1.12 var(--disp)}#ltext .cwp header{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:0;border:0;background:none;position:static}#ltext .cwp header small{display:block;color:var(--dim);font-size:15px;line-height:1.35}#ltext .cwp header .sym{font-size:28px;flex:none;width:auto}#ltext .cwp header .nm{font:400 34px/1 var(--disp);color:var(--hot)}
+#ltext .cwp .cw{font-size:19px;line-height:1.4;margin:6px 0 10px}#ltext .cwp h4,#ltext .cch h4,#ltext .cevs h4{margin:20px 0 6px;font:600 15px/1.3 "Hanken Grotesk",sans-serif;color:var(--dim)}#ltext .cch h4{font:400 21px/1.2 var(--disp);color:var(--ink);margin:26px 0 8px}#ltext .cch h4:first-child{margin-top:4px}
+#lib .cpx{min-height:44px;padding:0;margin:-8px 0 4px;background:none;border:0;color:var(--dim);font-size:15px}
+#ltext .cpl{list-style:none;margin:0;padding:0}#ltext .cpl li{margin:0 0 4px;padding:0;border-left:3px solid var(--c)}#lib .cpl button{display:block;width:100%;text-align:left;min-height:48px;padding:6px 0 6px 12px;background:none;border:0;border-radius:0;line-height:1.3}.cpl b{display:block;font-weight:500;color:var(--ink)}.cpl span{display:block;color:var(--dim);font-size:15px}
+#ltext .cmo{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 0}#ltext .cwp .big{margin-top:14px}
+.cpc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}#lib .cpc button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 9px;border:1px solid var(--line);border-radius:22px;background:none;font-size:15px}.cpc .sym{font-size:17px;width:auto;flex:none}
+.cwh{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:0 8px;max-width:520px;margin:12px auto 0;text-align:center}#lib .cwh button{min-height:44px;font-size:22px;background:none;border:0}.cwh input{width:100%;min-height:44px;accent-color:var(--hot);cursor:pointer}.cwh b{grid-column:1/-1;font:400 21px/1.2 var(--disp)}
+.cwz{margin-top:36px}#ltext .cwz>h2{text-align:center;margin-bottom:14px}#ltext .cwz>.dv-seg,#ltext .cwz>.note{margin-left:auto;margin-right:auto;text-align:center}#lib .cwz>.dv-seg{width:max-content;max-width:100%}
+#ltext .cch,#ltext .cevs{max-width:760px;margin:0 auto;border-bottom:1px solid var(--line)}#ltext .cch>summary{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:16px 0;cursor:pointer;list-style:none;min-height:44px;color:var(--ink)}.cch>summary::-webkit-details-marker{display:none}.cch>summary b{font:400 25px/1.15 var(--disp)}.cch>summary small{grid-column:1;color:var(--dim);font-size:15px}.cch>summary::before{display:none}.cch>summary::after{content:"";grid-area:1/2/3/3;width:9px;height:9px;border:solid var(--hot);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .25s;margin-right:6px}.cch[open]>summary::after{transform:rotate(-135deg)}#ltext .cch>div{padding:0 0 26px}
+#ltext .cwz>.acts,#ltext .cwz>.mre,#ltext .cwz>.keep{max-width:760px;margin:22px auto 0}#ltext .cwz>.acts{justify-content:center}
+#ltext .cevs{border:0;margin-top:10px}#lib .cev{display:grid;grid-template-columns:64px 30px 1fr;gap:4px 8px;align-items:center;width:100%;text-align:left;min-height:56px;padding:8px 6px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;line-height:1.3}.cev b{font-weight:500;font-size:15px;color:var(--dim)}.cev .sym{font-size:20px;color:var(--dim);width:auto}.cev small{display:block;color:var(--dim);font-size:15px}.cev.big1 .sym,.cev.big1 b{color:var(--hot)}#lib .cev[aria-pressed=true]{background:rgb(var(--w)/.06)}
+.cdl{margin:0}.cdl div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:6px 0}.cdl dt{color:var(--hot)}.cdl dd{margin:0}
+#lcht{white-space:nowrap}
+@media(min-width:900px){.cst{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:34px;align-items:start}#ltext .cwp{max-height:min(680px,calc(100vh - 150px));overflow:auto;padding:24px 28px}}
+@media(max-width:560px){#ltext .cwp{padding:16px 14px}#cwb{width:calc(100% + 20px);margin:0 -10px}}
+@media(prefers-reduced-motion:reduce){.cwn,.cch>summary::after{transition:none}.cwv.t #cws{animation:none}}
+@media(min-width:900px){#lib.dash[data-g=Chart] #ltext:has(>.cht){padding-left:max(40px,calc(50vw - 610px));padding-right:max(40px,calc(50vw - 610px))}}
+#ltext .cwz>.dv-seg{margin:0 auto 6px}#ltext .cwz .sym{flex:none}
+.nw{white-space:nowrap}.cch>summary small{font-weight:400;margin-top:3px}#ltext .cch>div>p:first-child{margin-top:0}
+#ltext .cch h4 .sym{font-size:21px;width:auto;margin-right:4px}#ltext .cch h5{margin:18px 0 0;font:500 18px/1.3 "Hanken Grotesk",sans-serif;color:var(--ink)}#ltext .cfa{margin:0 0 14px}#ltext .cfa p{margin:0}
+#ltext .cwp .sy{margin:8px 0 14px}
+/* fire, earth, air and water under the drawing */
+#ltext .cel{margin:14px auto 0;max-width:640px}#ltext .cel h3{margin:0 0 8px;font:400 var(--t4)/1.12 var(--disp);text-align:center}.cels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#lib .cels button{display:grid;justify-items:center;gap:2px;min-width:0;padding:10px 6px 12px;border:1px solid var(--line);border-radius:6px;background:none;line-height:1.2}.cels svg{width:30px;height:30px}.cels path,.cei path{fill:none;stroke:var(--e);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.cels b{font-weight:500;font-size:16px}.cels i{font:400 28px/1 var(--disp)}.cels .cbr{display:block;width:80%;height:4px;margin:4px 0;border-radius:2px;background:rgb(var(--w)/.1)}.cels u{display:block;height:4px;border-radius:2px;background:var(--e)}.cels small{color:var(--dim);font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+#lib .cels .most path{fill:var(--e);fill-opacity:.3}#lib .cels button[aria-pressed=true]{border-color:var(--e);background:rgb(var(--w)/.06)}#ltext .cei{width:44px;height:44px;flex:none}
+#ltext .cel .gln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#lib .cel .gln button{max-width:none;width:100%}#ltext .cel .gls{text-align:center;margin:8px auto 0}#cwe{min-width:0}
+/* on a wide page they stand in one row above the drawing, so that both are seen at once */
+@media(min-width:900px){#cwe{grid-column:1/-1;order:-1}#ltext .cel{max-width:none;margin:0}#ltext .cel h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cels{gap:12px}
+#lib .cels button{grid-template-columns:34px auto 1fr;justify-items:start;align-items:center;gap:2px 10px;padding:10px 16px}.cels svg{grid-row:1/3}.cels i{font-size:24px}.cels .cbr{grid-column:2/-1;width:100%;margin:2px 0}.cels small{grid-column:1/-1}
+#ltext .cel .gln{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#lib .cel .gln button{border:1px solid var(--line);border-radius:6px;padding:10px 4px;gap:2px}#ltext .cel .gls{font-size:14px}}
+#ltext .cyr{max-width:560px;margin:0 auto 22px}#ltext .cyr .cir{margin:0 auto}
+
+/* Homebase: what you steer by, above the calendar */
+.ori{display:grid;grid-template:"v v" "c c" "g i"/minmax(0,1fr) minmax(0,1fr);gap:10px 18px;margin:2px 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line,#7d8a8c44)}
+#lib .ori button{border:0;background:none;padding:0;min-height:0;font:inherit;color:inherit;text-align:left}
+#lib .ori .or-v{grid-area:v;text-align:center;justify-self:center;min-height:44px}
+.ori small{display:block;color:var(--dim);font-size:var(--t0,.86rem)}
+.or-v>span{display:block;font:400 var(--t3)/1.3 var(--disp);max-width:34em}
+.or-v .none{text-decoration:underline;text-underline-offset:4px}
+#lib .ori .or-c{grid-area:c;justify-self:center}
+.or-w{display:none}.or-n{display:flex;align-items:center;gap:12px;min-height:44px}.or-n svg{width:54px;height:54px;flex:none}
+.or-g{grid-area:g}.or-i{grid-area:i}
+#ltext .ori h4{margin:0 0 2px;font-size:1rem;font-weight:600}
+#ltext .ori ul{list-style:none;margin:0;padding:0}#ltext .ori li{margin:0}
+#lib .ori li button{display:flex;gap:9px;align-items:baseline;width:100%;min-height:44px;padding:8px 0;line-height:1.3}
+.ori li i{flex:none;width:9px;height:9px;border-radius:50%}
+.ori li span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#lib .ori .lk{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:760px){.ori{grid-template:"v v v" "g c i"/minmax(0,1fr) minmax(0,340px) minmax(0,1fr);gap:4px 28px;align-items:center}
+.or-w{display:block}.or-n{display:none}#lib .ori .or-c{width:100%}.or-w svg{display:block;width:100%;height:auto}.or-g{justify-self:end;width:max-content;max-width:min(100%,300px)}.or-i{justify-self:start;width:max-content;max-width:min(100%,300px)}
+.or-v>span{font-size:var(--t4)}}
+.dsc.two{grid-template:"l r"/minmax(0,1fr) minmax(0,1fr)}
+/* Today, for you: slim */
+#ltext .dsh .su{padding:12px 16px;margin:0 0 20px;text-align:center}#ltext .dsh .su header{margin:0}#ltext .dsh .su h3{font-size:var(--t2);margin:0 0 4px}
+#sutb{display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px}#sutb>p{margin:4px 0}
+.sur{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px}
+#ltext .dsh .su .sur h4{margin:0;font-size:var(--t0,.86rem);font-weight:400;color:var(--dim)}
+#ltext .dsh .su .sut{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin:0;padding:0;list-style:none}#ltext .dsh .su .sut li{margin:0;padding:0;border:0}
+#lib .dsh .su .sut button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 2px;border:0;background:none;text-align:left}
+#lib .dsh .su .sut button::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+#ltext .dsh .su .sut span:not(.vh){color:var(--dim);font-size:var(--t0,.86rem)}
+#ltext .dsh .su details{flex:0 0 100%;margin:0;text-align:center}#ltext .dsh .su details>p{max-width:44em;margin:8px auto;text-align:left}
+.dsc.two{margin-top:22px}
+@media(max-width:759px){#lib .dsh .hi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;margin:14px 0 0}#ltext .dsh .hi h2{margin:0;font-size:var(--t4);text-align:left}#lib .dsh .hi .addr[open]{flex-basis:100%}.ori{margin-bottom:14px}}
+/* your year on its own; a small box to add to a day; the closer look only when asked for */
+#ltext .dsh .dsy{display:grid;grid-template-columns:minmax(0,680px);justify-content:center}
+.dsy[data-pn=""]>.dv-pn{display:none}
+.dv-ys{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 24px;margin-top:14px}#lib .dv-ys .lk{min-height:44px}
+#ltext .dv-pn{position:relative}#lib .dv-pn .dv-x{position:absolute;right:4px;top:4px;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;font-size:22px;z-index:2}
+.dsy[data-pn=add] .dv-pn :is(.dv-ctl,.dv-bar,.dv-now1,.dv-tl .sun,.dv-tl .free,.dv-0,.dv-day>section+section){display:none!important}
+#ltext .dsy[data-pn=add] .dv-pn{padding:14px 16px;box-shadow:0 0 0 1px rgb(var(--w)/.12)}
+#ltext .dsy[data-pn=add] #dvq{margin:0;padding:0 0 4px;border:0}#ltext .dsy[data-pn=add] #dvqd{padding:4px 36px}
+#ltext .dsy[data-pn=add] .dv-day{border-top:1px solid rgb(var(--w)/.12);padding-top:12px;margin-top:6px}
+.dv-c .sr-a{margin:8px 0 0}
+@media(min-width:960px){#ltext .dsh .dsy[data-pn=more]{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
+@media(min-width:1180px){#ltext .dsh .dsy:not([data-pn=more]){grid-template-columns:minmax(0,1fr) minmax(0,640px) minmax(0,1fr);gap:20px}.dsy:not([data-pn=more])>.dv-y{grid-column:2;position:static}.dsy[data-pn=add]>.dv-pn{grid-column:3;grid-row:1;margin-top:90px!important}
+.dsy[data-pn=add] #dvq .dv-seg{display:grid!important;grid-template-columns:1fr 1fr;width:auto!important}}
+#ltext .dsh .su details>summary{justify-content:center;text-align:center;min-height:40px;padding:6px 0;font-size:var(--t0,.86rem);border:0}#ltext .dsh .su details{border:0;padding:0}#ltext .dsh .su>p,#ltext .dsh .su .sur~p{text-align:center;margin:2px auto 4px;max-width:none}

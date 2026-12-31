@@ -1,6 +1,7 @@
 // The main events of the shared sky in one year, for the year circle. events() is the same for everyone, own() needs a birth. Every date comes from the sums the rest of Soul Atlas uses:
 // eclipses and the slow planets' changes of sign from YR, meetings from the plan, and turning back found on the same day as the daily page finds it.
 // Signs are the seasonal zodiac, counted from the March equinox, as in every reading here.
+import * as Sm from './symbols.js';
 import * as K from './sky.js';
 import * as Rd from './readings.js';
 import * as Pn from './plan.js';
@@ -27,3 +28,6 @@ export function own(a,b){const c=Pr.ctx();if(!c.own)return[];const o=[],G=Rd.get
     for(const [t,w] of Rd.DX.YR.ecl(y)){const l=K.lon(w,t),q=G.natal.map((n,j)=>[Math.abs(K.wrap(l-n)),j]).filter(x=>x[0]<=3&&!(guess&&x[1]===1)).map(x=>N[x[1]]);if(q.length)put(t,w,`Eclipse of the ${w} close to your birth ${q.length>1?q.slice(0,-1).join(', ')+' and '+q.at(-1):q[0]}`,'now')}
     const d=new Date(c.birth),z=c.bday?c.bday(y-new Date(c.bday(0)).getFullYear()):+d;if(z>=c.bday?.(0))put(z+DAY/2,'Sun','Your birthday','ry')}
   return o.sort((x,y)=>x.day<y.day?-1:x.day>y.day?1:0)}
+
+// its symbol. The words of an event are enough to find it
+export const symbol=e=>e.kind==='back'?Sm.turns(['Mercury','Venus','Mars'].indexOf(e.p)+2,0,noon(e.day)):Sm.read(e.t,noon(e.day));

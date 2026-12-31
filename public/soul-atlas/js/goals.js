@@ -1,0 +1,64 @@
+// A goal or an intention with a plan: what is done, what is planned, and a measure where there is one.
+// Everything new is an optional field on the seed itself, so a seed without them reads as it always did, and opening one writes nothing:
+// spec what will be different, reach what puts it within reach, mu the unit, m0 where it begins, mt where it should get to, ms [{d,v}] what was noted,
+// steps [{t, done}] things to do with no day yet, by 1 when 'to' is a date to reach it by. why, first, sign and log keep their names and meaning.
+// A step with a day is an ordinary entry of that day in 'plan-YYYY-MM-DD', with this seed named on it, so the calendar and the goal show one and the same thing.
+import * as Rd from './readings.js';
+import * as Pr from './practice.js';
+import * as Pn from './plan.js';
+import * as Cm from './compass.js';
+import * as Dv from './days.js';
+import {AREA} from './map.js';
+const {esc}=Rd,DAY=864e5,$=i=>document.getElementById(i),noon=k=>+new Date(k+'T12:00'),p2=n=>String(n).padStart(2,'0'),iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())},today=()=>iso(Date.now());
+const D=(k,o)=>new Date(noon(k)).toLocaleDateString('en-GB',o||{weekday:'short',day:'numeric',month:'short',...(k.slice(0,4)!==today().slice(0,4)&&{year:'numeric'})}),val=(i,f)=>String(Pr.val(i,f)??'').trim(),pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`,num=x=>{const n=parseFloat(String(x??'').replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:null},nice=n=>String(Math.round(n*100)/100);
+const steps=a=>Array.isArray(a.steps)?a.steps:[],plan=k=>{const d=Pr.all().find(([i])=>i==='plan-'+k)?.[1];return Array.isArray(d?.items)?d.items.map(i=>({...i})):[]},put=(k,L)=>{Pr.also('plan-'+k,{kind:'plan'});Pr.set('plan-'+k,'items',L)};
+// everything done or planned for a seed, from every day that names it
+export function acts(a){const o=[];for(const [id,d] of Pr.all())if(d.kind==='plan'&&/^plan-\d{4}-\d\d-\d\d$/.test(id)&&Array.isArray(d.items))d.items.forEach((e,i)=>{if(e.seed===a.id&&!e.moved&&e.t)o.push({k:id.slice(5),i,t:e.t,done:!!e.done,h:e.h})});o.sort((x,y)=>x.k<y.k?-1:x.k>y.k?1:0);
+  const S=steps(a).map((s,n)=>({...s,n}));return{done:[...o.filter(e=>e.done),...S.filter(s=>s.done)],plan:o.filter(e=>!e.done),open:S.filter(s=>!s.done),prac:Dv.practices().filter(p=>p.aim===a.id)}}
+export function measure(a){const to=num(a.mt),from=num(a.m0)??0,L=Array.isArray(a.ms)?a.ms:[];if(to===null||to===from)return null;const now=L.length?L.at(-1).v:from;return{to,from,now,L,unit:val(a.id,'mu'),p:Math.max(0,Math.min(1,(now-from)/(to-from)))}}
+const bar=(p,l)=>`<span class="gbar" role="img" aria-label="${esc(l)}"><i style="width:${Math.round(p*100)}%"></i></span>`;
+const when=a=>a.from?a.by||a.years||a.from===a.to?Pn.label(a):`Until ${D(a.to,{day:'numeric',month:'long',year:'numeric'})}`:'No date yet';
+// one line on Homebase
+export function line(a){const A=acts(a),m=measure(a),n=A.plan.length+A.open.length,T=A.plan.find(e=>e.k>=today())||A.plan.at(-1),nx=T||A.open[0],goal=a.type!=='intention';
+  return`<button class="gl1" data-k="am:${esc(a.id)}" style="--c:${AREA[a.area]?.[1]||'#7d8a8c'}"><b>${esc(a.title)}</b><small>${a.type==='project'?'Project. ':a.type==='goal'?'Goal. ':''}${esc(when(a))}.</small>${m?bar(m.p,`${nice(m.now)} of ${nice(m.to)} ${m.unit}`)+`<small>${nice(m.now)} of ${nice(m.to)} ${esc(m.unit)}</small>`:''}<span class="gn">${A.done.length||n?`${A.done.length} done, ${n} planned. `:''}${nx?`Next: ${esc(nx.t)}${nx.k?`, ${D(nx.k)}`:''}`:A.prac.length?`Carried by ${esc(A.prac[0].title)}`:goal?'No plan yet. Add a first step':'Add something that carries it'}</span></button>`}
+const open=a=>(a.state||'open')==='open',by=k=>(a,b)=>k(a)-k(b)||Cm.rank(a.area)-Cm.rank(b.area)||(String(a.to||'9')<String(b.to||'9')?-1:1);
+// the names alone, soonest first, for the top of Homebase
+export function names(k){const W=new Set(Pn.due().map(a=>a.id)),N=new Set(Pn.now().map(a=>a.id));return Pn.aims().filter(a=>open(a)&&!(a.rhythm==='day'&&a.to<today())&&((a.type||'intention')==='intention')===(k==='intention')).sort(by(a=>W.has(a.id)?0:N.has(a.id)?1:2))}
+export function cards(){const W=new Set(Pn.due().map(a=>a.id)),N=new Set(Pn.now().map(a=>a.id)),at=a=>W.has(a.id)?0:N.has(a.id)?1:2,O=Pn.aims().filter(a=>open(a)&&!(a.rhythm==='day'&&a.to<today())),
+  one=(k,t,L,none,go)=>{const n=L.length-5;return`<section class="cd ${k}"><header><h3>${t}</h3></header>${L.length?`${L.slice(0,5).map(line).join('')}${n>0?`<details class="mre"><summary>${pl(n,'more')}</summary>${L.slice(5).map(line).join('')}</details>`.replace('mores','more'):''}`:`<p>${none}</p>`}<p class="cdf">${go}</p></section>`},add=(k,t)=>`<button class="lk" data-gl="new|${k}">${t}</button>`;
+  return`<div class="dsg">${one('gg','Goals and projects',O.filter(a=>a.type==='goal'||a.type==='project').sort(by(at)),'Something you want to reach, with a day to reach it by.',add('goal','Add a goal')+'<button class="lk" data-k="wk">My work</button>')}${one('gi','Intentions',O.filter(a=>(a.type||'intention')==='intention').sort(by(at)),'How you want to live, and what you will do about it.',add('int','Add an intention')+'<button class="lk" data-k="hb">Practices</button>')}</div>`}
+
+/* ---------- on the page of one seed ---------- */
+const box=(id,k,l,h,r=2)=>Pr.field(id,[k,l,h],r),inp=(id,k,l,v,x='')=>`<label>${l}<input data-pf="${id}|${k}" value="${esc(v)}" ${x}></label>`;
+// the five things that make a goal clear enough to plan, as questions
+function clear(a){const i=a.id,m=measure(a),R=[['spec','What exactly will be different?',!!val(i,'spec'),box(i,'spec','What exactly will be different when you get there?','Say what someone else could see.')],
+  ['m','How will you measure it?',!!(m||val(i,'sign')),`<div class="g3">${inp(i,'mt','Get to',val(i,'mt'),'inputmode="decimal" maxlength="12" placeholder="10"')}${inp(i,'mu','Of what',val(i,'mu'),'maxlength="24" placeholder="kilometres"')}${inp(i,'m0','Starting from',val(i,'m0'),'inputmode="decimal" maxlength="12" placeholder="0"')}</div>${box(i,'sign','Or, if it has no number, how will you know it is done?','')}`],
+  ['reach','Is it within reach?',!!val(i,'reach'),box(i,'reach','What do you already have for this, and what is still missing?','Too big? Make the goal smaller, or give it longer.')],
+  ['why','Why does it matter to you?',!!val(i,'why'),box(i,'why','Why does this matter to you?','')],
+  ['by','By when?',!!(a.to&&a.from),`<label>The day you want to reach it by<input type="date" data-glby="${i}" min="${today()}" value="${a.to||''}"></label>`]],n=R.filter(r=>r[2]).length;
+  return`<section class="gclr"><h3>Make it clear</h3><p class="note">${n===5?'All five are answered. That is clear enough to plan by.':`${n} of 5 answered. A goal is easier to reach when these are clear. Skip what does not fit.`}</p><form class="pf">${R.map(r=>`<details><summary><i class="${r[2]?'w':''}" aria-hidden="true"></i>${r[1]}${r[2]?'<span class="vh">, answered</span>':''}</summary>${r[3]}</details>`).join('')}</form></section>`}
+const row=(a,e)=>{const go=e.k?`${e.k}|${e.i}`:`n|${e.n}`;return`<li class="${e.done?'dn':''}" style="--c:${AREA[a.area]?.[1]||'var(--hot)'}"><button class="dv-ck" role="checkbox" aria-checked="${!!e.done}" aria-label="${esc(e.t)}" data-gl="tick|${a.id}|${go}">${e.done?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>':''}</button><span>${esc(e.t)}${e.k?`<small>${D(e.k)}${!e.done&&e.k<today()?', this day has passed':''}</small>`:''}</span>${e.done?'':`<label class="gday">${e.k?'Move':'Give it a day'}<input type="date" data-glday="${a.id}|${go}" value="${e.k||''}" aria-label="A day for ${esc(e.t)}"></label>`}<button class="gx" data-gl="drop|${a.id}|${go}" aria-label="Take out ${esc(e.t)}">×</button></li>`};
+export function page(a){if(a.type==='idea')return`<h3>Plant</h3><form class="pf">${box(a.id,'why','Why does this matter to you?','')}${box(a.id,'first','The first small step','')}${box(a.id,'sign','How will you know it has grown?','')}</form>`;
+  const A=acts(a),m=measure(a),goal=a.type!=='intention',i=a.id,first=val(i,'first'),n=A.plan.length+A.open.length,all=[...A.plan,...A.open],hint=first&&![...all,...A.done].some(e=>e.t===first)?first:'';
+  return`<section class="gdash"><h3>${goal?'The plan':'What carries it'}</h3>${m?`<div class="gm">${bar(m.p,`${nice(m.now)} of ${nice(m.to)} ${m.unit}`)}<p><b>${nice(m.now)}</b> of ${nice(m.to)} ${esc(m.unit)}${m.L.length?`<small>Noted ${D(m.L.at(-1).d)}</small>`:''}</p></div><form id="glm" data-id="${esc(i)}"><label>Where are you now?<input id="glv" inputmode="decimal" maxlength="12"></label><button type="submit">Note it</button></form>${m.L.length>1?`<details class="mre"><summary>What you noted</summary><ul class="lst">${m.L.slice(-12).reverse().map(l=>`<li><time>${D(l.d)}</time> ${nice(l.v)} ${esc(m.unit)}</li>`).join('')}</ul></details>`:''}`:''}
+  <div class="g2"><p><b>${A.done.length}</b> done</p><p><b>${n}</b> planned</p></div>
+  ${n?`<h4>Planned</h4><ul class="gls">${all.map(e=>row(a,e)).join('')}</ul>`:`<p class="ctr">${goal?'No plan yet. What is the first step?':'Nothing planned for it yet.'}</p>`}
+  ${hint?`<div class="sg"><button data-gl="first|${i}">+ ${esc(hint)}</button></div>`:''}
+  <form id="glf" data-id="${esc(i)}"><label>${n?'Another step':goal?'The first step':'Something to do'}<input id="glt" maxlength="120" autocomplete="off"></label><label>On a day, if you know it<input id="gld" type="date"></label><button type="submit" class="big">Add</button></form><p class="note" id="gls" role="status"></p>
+  ${A.done.length?`<h4>Done</h4><ul class="gls">${A.done.slice(-8).reverse().map(e=>row(a,e)).join('')}</ul>${A.done.length>8?`<p class="note">And ${A.done.length-8} before those.</p>`:''}`:''}
+  <h4>Practices for it</h4>${A.prac.length?Dv.lines(A.prac):`<p class="note"><button class="lk" data-k="hb">Tie a practice to it</button>, something small you do again and again.</p>`}</section>
+  ${goal?clear(a):`<h3>Plant</h3><form class="pf">${box(i,'why','Why does this matter to you?','')}${box(i,'first','The first small step','')}${box(i,'sign','How will you know it has grown?','')}</form>`}`}
+export function init(){const lib=$('lib'),one=i=>Pn.aims().find(a=>a.id===i),again=(i,q)=>{const T=$('ltext'),y=T.scrollTop,o=[...T.querySelectorAll('details')].map(d=>d.open);Rd.show('am:'+i,1);T.querySelectorAll('details').forEach((d,n)=>{if(o[n])d.open=true});T.scrollTop=y;if(q)lib.querySelector(q)?.focus({preventScroll:true})};
+  const take=(a,k,n)=>{if(k==='n'){const S=steps(a).map(s=>({...s})),[s]=S.splice(+n,1);Pr.set(a.id,'steps',S);return s}const L=plan(k),[e]=L.splice(+n,1);put(k,L);return e};
+  lib.addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b)return;const [c,i,k,n]=b.dataset.gl.split('|');
+    if(c==='new'){const q=$('dvq');if(q){if(q.hidden||!q.closest('.dsy').dataset.pn)lib.querySelector('[data-dv=addday]')?.click();lib.querySelector(`[data-dv="kind|${i}"]`).click();q.scrollIntoView({block:'center'});return $('dvq1').focus({preventScroll:true})}return Rd.show('vis:intent')}
+    const a=one(i);if(!a)return;
+    if(c==='tick'){if(k==='n'){const S=steps(a).map(s=>({...s}));S[+n].done=S[+n].done?'':today();Pr.set(i,'steps',S)}else{const L=plan(k);if(!L[+n])return;L[+n].done=!L[+n].done;put(k,L)}return again(i,'#glt')}
+    if(c==='drop'){take(a,k,n);return again(i,'#glt')}
+    if(c==='first'){Pr.set(i,'steps',[...steps(a),{t:val(i,'first')}]);return again(i,'#glt')}});
+  lib.addEventListener('change',e=>{const d=e.target.dataset||{},v=e.target.value;if(d.glday&&/^\d{4}-\d\d-\d\d$/.test(v)){const [i,k,n]=d.glday.split('|'),a=one(i);if(!a||v===k)return;const s=take(a,k,n);if(s)put(v,[...plan(v),{...s,done:false,seed:i,...(a.area&&!s.area&&{area:a.area})}]);again(i,'#glt')}
+    if(d.glby&&/^\d{4}-\d\d-\d\d$/.test(v)){const a=one(d.glby);if(!a)return;if(v<=(a.from||today()))return;Pr.also(a.id,{from:a.from||today(),to:v,rhythm:'',years:null});Pr.set(a.id,'by',1);again(a.id)}
+    if(/\|(mt|m0|mu)$/.test(d.pf||'')){const i=d.pf.split('|')[0];Pr.flush();setTimeout(()=>{if(!lib.querySelector('.gclr input:focus,.gclr textarea:focus')&&Rd.get().trail.at(-1)==='am:'+i)again(i)},300)}});
+  lib.addEventListener('submit',e=>{const f=e.target,i=f.dataset?.id;if(f.id!=='glf'&&f.id!=='glm')return;e.preventDefault();const a=one(i);if(!a)return;
+    if(f.id==='glm'){const v=num($('glv').value);if(v===null)return $('glv').focus();const L=Array.isArray(a.ms)?a.ms.filter(q=>q.d!==today()):[];Pr.set(i,'ms',[...L,{d:today(),v}]);return again(i,'#glv')}
+    const t=$('glt').value.trim(),k=$('gld').value;if(!t){$('gls').textContent='Give it a few words first.';return $('glt').focus()}if(k)put(k,[...plan(k),{t,seed:i,...(a.area&&{area:a.area})}]);else Pr.set(i,'steps',[...steps(a),{t}]);again(i,'#glt')})}

@@ -16,5 +16,5 @@ export async function outLife(id){const I=Pr.kept().inner?.docs||{};
   for(const n in I)if(I[n]?.src==='talk-one-'+id)await Pr.write('inner/'+n,{change:{src:'talk-one'}});
   await Pr.wipe('life/'+id)}
 
-export const view=()=>'';
+export {view} from './gate.js';
 export function init(){}
